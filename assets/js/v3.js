@@ -9,6 +9,34 @@
   const estreito = () => matchMedia('(max-width: 760px)').matches;
   const br = (v, c) => v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
 
+  /* ---------------- O fio vermelho das curvas vai até o fim em qualquer largura (01/12/2026) ----------------
+     As curvas esticam o desenho (preserveAspectRatio="none") e o traço não engrossa (non-scaling-stroke). Nessa
+     combinação, o navegador mede o tracejado pelo comprimento do desenho, não pelo da tela: em monitor largo o fio
+     parava no meio. Aqui o pathLength de cada fio é recalibrado para o comprimento real na tela. */
+  const calibraFio = (svg) => {
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    const w = svg.clientWidth, h = svg.clientHeight;
+    if (!vb || !vb.width || !w || !h) return;
+    const sx = w / vb.width, sy = h / vb.height;
+    $$('path[data-fio-medido], path[pathLength]', svg).forEach((p) => {
+      if (!p.dataset.fioMedido) p.dataset.fioMedido = p.getAttribute('pathLength') || '1';
+      const L = p.getTotalLength();
+      if (!L) return;
+      let tela = 0, ant = p.getPointAtLength(0);
+      for (let i = 1; i <= 120; i++) {
+        const q = p.getPointAtLength((L * i) / 120);
+        tela += Math.hypot((q.x - ant.x) * sx, (q.y - ant.y) * sy);
+        ant = q;
+      }
+      if (tela) p.setAttribute('pathLength', String((Number(p.dataset.fioMedido) * L) / tela));
+    });
+  };
+  const curvas = $$('svg[preserveAspectRatio="none"]').filter((s) => s.querySelector('path[pathLength]'));
+  if (curvas.length) {
+    const ro = 'ResizeObserver' in window ? new ResizeObserver((es) => es.forEach((e) => calibraFio(e.target))) : null;
+    curvas.forEach((s) => { calibraFio(s); if (ro) ro.observe(s); });
+  }
+
   /* ---------------- Faixa de indicadores ---------------- */
   const faixa = $('[data-faixa]');
   const pausaF = $('[data-faixa-pausa]');
