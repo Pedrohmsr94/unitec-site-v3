@@ -89,10 +89,6 @@
 .u-pilula__item.saiu { opacity: 0; transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { .u-pilula { display: none; } .u-pilula-frase .sr { position: static; width: auto; height: auto; clip: auto; margin: 0; overflow: visible; white-space: normal; } }
 
-/* ---------- A saudação local, na abertura da home ---------- */
-.u-saudacao { margin-bottom: 18px; font-size: .9375rem; font-weight: 700; color: rgba(255, 255, 255, .9); }
-@media (prefers-reduced-motion: no-preference) { .u-saudacao:not([hidden]) { animation: u-surge .8s var(--ease) both; animation-timeline: auto; } }
-
 /* ---------- Os dois regimes trocando de lugar ---------- */
 .u-regimes { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(20px, 3vw, 48px); row-gap: 14px; align-items: center; margin-top: 40px; padding: 24px; border: 1px solid var(--fio-papel); border-radius: 10px; background: #fff; }
 .u-regimes__ano { grid-row: span 2; font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--marinho); min-width: 4.2ch; }

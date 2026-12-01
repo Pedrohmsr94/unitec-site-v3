@@ -37,7 +37,6 @@
 .u-linha-reforma__marcos li::before { content: ""; position: absolute; left: 0; top: -29px; width: 2px; height: 14px; background: var(--marinho); }
 .u-linha-reforma__marcos b { display: block; margin-bottom: 4px; font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--marinho); }
 .u-linha-reforma__marcos li:last-child b { color: var(--vermelho); }
-.u-linha-reforma__fonte { margin-top: 28px; font-size: .8125rem; color: var(--grafite-2); }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -76,7 +75,7 @@
 .u-crede__frases { display: grid; gap: clamp(56px, 7vw, 96px); }
 .u-crede__frase { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 8px; max-width: 980px; }
 .u-crede__n { grid-row: span 3; padding-top: .9em; font-size: .9375rem; font-weight: 800; color: var(--vermelho); }
-.u-crede__grande { max-width: 16ch; font-size: clamp(2.625rem, 1.3rem + 5vw, 6.25rem); font-weight: 300; line-height: .98; letter-spacing: -.04em; color: #fff; text-wrap: balance; }
+.u-crede__grande { max-width: 16ch; font-size: clamp(2.375rem, 1.2rem + 4.2vw, 5.25rem); font-size: clamp(2.25rem, min(1.2rem + 4.2vw, 10svh), 5.25rem); font-weight: 300; line-height: 1.04; letter-spacing: -.035em; color: #fff; text-wrap: balance; }
 .u-crede__grande b { font-weight: 800; color: #fff; }
 .u-crede__apoio { max-width: 48ch; margin-top: 24px; font-size: var(--f-lead, 1.1875rem); line-height: 1.5; color: rgba(255, 255, 255, .8); }
 .u-crede__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 34px; }
@@ -94,7 +93,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .u-crede.vivo { height: 420vh; }
   .u-crede.vivo .u-crede__palco { position: sticky; top: 0; height: 100svh; }
-  .u-crede.vivo .u-crede__conteudo { height: 100%; padding-top: calc(var(--faixa-h) + 40px); padding-bottom: 48px; }
+  /* "safe center": se a tela for baixa e o conteúdo não couber, ele sobra para baixo, nunca corta em cima */
+  .u-crede.vivo .u-crede__conteudo { height: 100%; padding-top: calc(var(--faixa-h) + 40px); padding-bottom: 48px; justify-content: center; justify-content: safe center; }
   .u-crede.vivo .u-crede__frases { display: grid; gap: 0; }
   .u-crede.vivo .u-crede__frase { grid-area: 1 / 1; opacity: 0; transform: translateY(40px); pointer-events: none;
     transition: opacity .8s var(--ease), transform 1s var(--ease); }
@@ -105,6 +105,12 @@
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
   .u-crede.vivo .u-crede__conteudo { padding-bottom: 96px; }
+}
+/* telas baixas (notebook de 768 px, celular pequeno): menos respiro para a frase caber inteira */
+@media (prefers-reduced-motion: no-preference) and (max-height: 760px) {
+  .u-crede.vivo .u-crede__conteudo { gap: 20px; padding-top: calc(var(--faixa-h) + 20px); }
+  .u-crede.vivo .u-crede__apoio { margin-top: 14px; }
+  .u-crede.vivo .u-crede__acoes { margin-top: 20px; }
 }
 @media (max-width: 760px) {
   .u-crede__frase { grid-template-columns: minmax(0, 1fr); }
@@ -123,13 +129,11 @@
     transition: opacity .7s var(--ease), transform .9s var(--ease), filter .8s var(--ease);
     transition-delay: calc(var(--i) * 60ms); }
   .u-palavras.acesa .u-pal { opacity: 1; transform: none; filter: none; }
-  .u-palavras b .u-pal {
-    background: linear-gradient(100deg, var(--tinta) 0 42%, var(--vermelho) 50%, var(--tinta) 58% 100%);
-    background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .u-palavras.acesa b .u-pal { animation: u-brilho 1.6s var(--ease) both; animation-delay: calc(var(--i) * 60ms + .55s); }
+  /* o negrito acende em vermelho e assenta na cor do texto, em cor sólida (01/12/2026). O brilho antigo recortava o
+     texto pelo fundo e cortava a ponta do ç, do õ, do g e do p */
+  .u-palavras.acesa b .u-pal { animation: u-brilho 1.4s var(--ease) both; animation-delay: calc(var(--i) * 60ms + .45s); }
 }
-@keyframes u-brilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes u-brilho { 0% { color: var(--tinta); } 35% { color: var(--vermelho); } 100% { color: var(--tinta); } }
 
 /* =====================================================================================
    As três frentes: um caminho com três paradas

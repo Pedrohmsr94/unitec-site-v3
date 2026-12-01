@@ -357,21 +357,6 @@
     }, 2600);
   });
 
-  // A saudação local: a hora de quem lê e o tempo em Jataí, que já vem na faixa
-  const saudacao = $('[data-saudacao]');
-  if (saudacao) {
-    const h = new Date().getHours();
-    const oi = h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
-    const escreve = () => {
-      const t = $('[data-faixa-tempo="jatai"] [data-faixa-temp]');
-      const c = $('[data-faixa-tempo="jatai"] [data-faixa-chuva]');
-      const temp = t ? t.textContent.trim() : '';
-      saudacao.textContent = /\d/.test(temp) ? `${oi}. Em Jataí agora, ${temp}${c && /\d/.test(c.textContent) ? `, ${c.textContent.trim()}` : ''}.` : `${oi}.`;
-      saudacao.hidden = false;
-    };
-    escreve(); setTimeout(escreve, 4000);   // a faixa atualiza o tempo ao vivo logo depois de abrir
-  }
-
   // Os dois regimes trocando de lugar, ano a ano, conforme a linha da reforma passa pela tela
   const regimes = $('[data-regimes]');
   if (regimes) {
