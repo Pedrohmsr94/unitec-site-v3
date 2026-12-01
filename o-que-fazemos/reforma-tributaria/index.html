@@ -19,7 +19,13 @@
 <link rel="stylesheet" href="../../assets/css/v3-zap.css">
 <link rel="stylesheet" href="../../assets/css/v3-narrativa.css">
 <link rel="stylesheet" href="../../assets/css/v3-detalhes.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>(function (d, w) { var h = d.documentElement; h.classList.add('js');
+  /* a entrada do título espera a Mulish chegar (até 1,8 s), para nunca aparecer na fonte provisória */
+  var pronto = function () { h.classList.add('fontes'); };
+  w.unitecFontes = (d.fonts && d.fonts.load)
+    ? Promise.race([Promise.all([d.fonts.load('300 1em Mulish'), d.fonts.load('800 1em Mulish')]), new Promise(function (r) { setTimeout(r, 1800); })]).then(pronto, pronto)
+    : Promise.resolve(pronto());
+})(document, window);</script>
 </head>
 <body class="pg-o-que-fazemos">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -103,7 +109,7 @@
   <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
   <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
-<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h45</span></li></ul>
+<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h55</span></li></ul>
       <ul class="u-faixa__lista" aria-hidden="true"><li class="u-faixa__item">
   <span class="u-faixa__nome">Soja Paranaguá</span>
   <span class="u-faixa__valor tab" data-faixa-valor>R$ 165,10</span><span class="u-faixa__un">/sc 60 kg</span>  <span class="u-faixa__fonte">Cepea/Esalq, 30/11</span>
@@ -160,7 +166,7 @@
   <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
   <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
-<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h45</span></li></ul>
+<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h55</span></li></ul>
     </div>
   </div>
   <button class="u-faixa__pausa" type="button" data-faixa-pausa aria-pressed="false">

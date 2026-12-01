@@ -287,7 +287,7 @@
     el.classList.add('u-palavras');
     if (el.closest('[data-crede-frase]')) return;   // na prévia do manifesto, quem acende é a rolagem
     const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { el.classList.add('acesa'); io.disconnect(); }
+      if (e.isIntersecting) { (window.unitecFontes || Promise.resolve()).then(() => el.classList.add('acesa')); io.disconnect(); }
     }), { threshold: 0.4 });
     io.observe(el);
   });

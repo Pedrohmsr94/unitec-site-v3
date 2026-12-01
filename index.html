@@ -19,7 +19,13 @@
 <link rel="stylesheet" href="assets/css/v3-zap.css">
 <link rel="stylesheet" href="assets/css/v3-narrativa.css">
 <link rel="stylesheet" href="assets/css/v3-detalhes.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>(function (d, w) { var h = d.documentElement; h.classList.add('js');
+  /* a entrada do título espera a Mulish chegar (até 1,8 s), para nunca aparecer na fonte provisória */
+  var pronto = function () { h.classList.add('fontes'); };
+  w.unitecFontes = (d.fonts && d.fonts.load)
+    ? Promise.race([Promise.all([d.fonts.load('300 1em Mulish'), d.fonts.load('800 1em Mulish')]), new Promise(function (r) { setTimeout(r, 1800); })]).then(pronto, pronto)
+    : Promise.resolve(pronto());
+})(document, window);</script>
 </head>
 <body class="pg-inicio u-home">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -103,7 +109,7 @@
   <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
   <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
-<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h45</span></li></ul>
+<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h55</span></li></ul>
       <ul class="u-faixa__lista" aria-hidden="true"><li class="u-faixa__item">
   <span class="u-faixa__nome">Soja Paranaguá</span>
   <span class="u-faixa__valor tab" data-faixa-valor>R$ 165,10</span><span class="u-faixa__un">/sc 60 kg</span>  <span class="u-faixa__fonte">Cepea/Esalq, 30/11</span>
@@ -160,7 +166,7 @@
   <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
   <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
-<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h45</span></li></ul>
+<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h55</span></li></ul>
     </div>
   </div>
   <button class="u-faixa__pausa" type="button" data-faixa-pausa aria-pressed="false">
@@ -211,7 +217,7 @@
   </div>
 
   <div class="u-abertura__conteudo env">
-    <h1 class="u-display u-entra" id="ab-titulo"><span class="u-l"><span style="--i: 0">Crescemos</span></span> <span class="u-l"><span style="--i: 1">junto</span></span> <span class="u-l"><span style="--i: 2">com</span></span> <b><span class="u-l"><span style="--i: 3">quem</span></span> <span class="u-l"><span style="--i: 4">produz.</span></span></b></h1>
+    <h1 class="u-display u-entra" id="ab-titulo"><span class="u-l"><span style="--i: 0">Crescemos</span></span><br class="u-q-cel" aria-hidden="true"> <span class="u-l"><span style="--i: 1">junto</span></span><br class="u-q-pc" aria-hidden="true"> <span class="u-l"><span style="--i: 2">com</span></span><br class="u-q-cel" aria-hidden="true"> <b><span class="u-l"><span style="--i: 3">quem</span></span> <span class="u-l"><span style="--i: 4">produz.</span></span></b></h1>
     <p class="u-abertura__lead">Contabilidade rural em Jataí desde 1991. Organizamos os números da fazenda antes das decisões importantes, para que quem construiu e quem vai continuar decidam com clareza.</p>
     <div class="u-abertura__acoes">
       <a class="btn btn--vermelho btn--grande" href="https://wa.me/556436323900?text=Ol%C3%A1%2C%20Unitec.%20Vim%20pelo%20site%20e%20quero%20conversar%20com%20voc%C3%AAs." target="_blank" rel="noopener" data-whats ><svg class="ico ico--whats" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg><span>Conversar com a Unitec</span></a>
