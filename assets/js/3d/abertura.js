@@ -1,7 +1,6 @@
-/* Fundo vivo da abertura (three.js). Trechos reais das visitas e do escritório se trocam por um campo de círculos que
-   nasce de um ponto e cobre a tela (o círculo do brandbook, como os pivôs vistos de cima); cada trecho ganha um empurrão
-   lento de câmera; um meio-tom marinho dá textura ao véu do texto. Cena sem vídeo usa foto. Para quando a abertura sai
-   da tela, quando a aba fica oculta e no botão de pausa. */
+/* Fundo vivo da abertura (three.js). Trechos reais das visitas e do escritório se trocam numa varredura macia; cada
+   trecho ganha um empurrão lento de câmera. Sem pontos nem meio-tom (pedido de 30/11/2026: o mais limpo possível).
+   Cena sem vídeo usa foto. Para quando a abertura sai da tela, quando a aba fica oculta e no botão de pausa. */
 import * as THREE from '../vendor/three.module.min.js';
 
 const VERT = /* glsl */`
@@ -21,10 +20,6 @@ uniform vec2 uFocoB;
 uniform float uZoomA;
 uniform float uZoomB;
 uniform float uProg;
-uniform float uCel;
-uniform vec2 uOrigem;
-uniform vec3 uMarinho;
-uniform float uPontos;
 
 // o mesmo recorte do object-fit: cover + object-position da foto estática de baixo, para a troca não dar salto
 vec2 cobrir(vec2 uv, float aspTex, vec2 foco, float zoom) {
@@ -36,31 +31,18 @@ vec2 cobrir(vec2 uv, float aspTex, vec2 foco, float zoom) {
 }
 
 void main() {
-  vec2 px = vUv * uView;
   vec3 a = texture2D(uA, cobrir(vUv, uAspA, uFocoA, uZoomA)).rgb;
   vec3 b = texture2D(uB, cobrir(vUv, uAspB, uFocoB, uZoomB)).rgb;
 
-  // a troca: círculos que crescem a partir da origem até a cena nova cobrir tudo
-  vec2 cel = (floor(px / uCel) + 0.5) * uCel;
-  float d = distance(cel, uOrigem * uView) / length(uView);
-  float p = clamp(uProg * 1.85 - d * 0.85, 0.0, 1.0);
-  p = p * p * (3.0 - 2.0 * p);
-  float raio = p * uCel * 0.74;
-  float dentro = 1.0 - smoothstep(raio - 1.0, raio + 1.0, distance(px, cel));
-  vec3 cor = mix(a, b, dentro);
-
-  // o véu em meio-tom: pontos marinho densos embaixo e à esquerda, que vão rareando
-  float g = clamp((0.6 - vUv.y) * 1.45 + (0.36 - vUv.x) * 0.5, 0.0, 1.0);
-  float c2 = uCel * 0.42;
-  vec2 cel2 = (floor(px / c2) + 0.5) * c2;
-  float r2 = g * c2 * 0.64;
-  float ponto = 1.0 - smoothstep(r2 - 0.8, r2 + 0.8, distance(px, cel2));
-  cor = mix(cor, uMarinho, ponto * uPontos);
+  // a troca: a cena nova acende por cima da velha, numa varredura macia da esquerda para a direita
+  float frente = uProg * 1.6 - 0.3;
+  float k = smoothstep(frente - 0.3, frente + 0.3, 1.0 - vUv.x * 0.6 - (1.0 - vUv.y) * 0.4);
+  vec3 cor = mix(a, b, 1.0 - k);
 
   gl_FragColor = vec4(cor, 1.0);
 }`;
 
-const TROCA = 1500;          // ms da troca em círculos
+const TROCA = 1400;          // ms da troca
 const MOSTRA_FOTO = 5600;    // ms de cada foto parada
 const EMPURRAO_FOTO = 0.065;
 const EMPURRAO_VIDEO = 0.025;
@@ -83,10 +65,6 @@ export function iniciar(secao, slides, opcoes = {}) {
     uFocoA: { value: new THREE.Vector2(0.5, 0.5) }, uFocoB: { value: new THREE.Vector2(0.5, 0.5) },
     uZoomA: { value: 1 }, uZoomB: { value: 1 },
     uProg: { value: 0 },
-    uCel: { value: 30 * dpr },
-    uOrigem: { value: new THREE.Vector2(0.8, 0.66) },
-    uMarinho: { value: new THREE.Vector3(10 / 255, 15 / 255, 81 / 255) },
-    uPontos: { value: opcoes.estreito ? 0.7 : 0.92 },
   };
   const cena = new THREE.Scene();
   const camera = new THREE.Camera();
@@ -150,7 +128,6 @@ export function iniciar(secao, slides, opcoes = {}) {
     renderer.setSize(w, h, false);
     const buf = renderer.getDrawingBufferSize(new THREE.Vector2());
     u.uView.value.copy(buf);
-    u.uCel.value = (w < 700 ? 22 : 30) * dpr;
   }
   tamanho();
   const ro = new ResizeObserver(() => { tamanho(); desenha(); });
@@ -225,7 +202,6 @@ export function iniciar(secao, slides, opcoes = {}) {
       inicioTroca = relogio;
       inicioB = relogio;
       u.uProg.value = 0;
-      u.uOrigem.value.set(0.6 + Math.random() * 0.32, 0.42 + Math.random() * 0.4);
       if (opcoes.aoTrocar) opcoes.aoTrocar(i);
       roda();
     }).catch(() => { esperando = false; proxima = (i + 1) % slides.length; });

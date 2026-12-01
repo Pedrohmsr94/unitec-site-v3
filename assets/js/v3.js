@@ -161,12 +161,16 @@
   /* ---------------- Unitec News: filtro por editoria (o endereço guarda a escolha) ---------------- */
   const filtros = $$('[data-filtro]');
   if (filtros.length) {
-    const materias = $$('[data-ed]');
+    // só a lista filtra; as manchetes do alto ficam. Em "Todas", a lista não repete o que já está nas manchetes
+    const materias = $$('.u-cartoes-news [data-ed], .u-lista-news [data-ed]');
     const vazio = $('[data-filtro-vazio]');
     function filtra(id, empurra) {
       filtros.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.filtro === id)));
       let n = 0;
-      materias.forEach((m) => { const ve = id === 'todas' || m.dataset.ed === id; m.hidden = !ve; if (ve) n++; });
+      materias.forEach((m) => {
+        const ve = id === 'todas' ? !m.hasAttribute('data-na-capa') : m.dataset.ed === id;
+        m.hidden = !ve; if (ve) n++;
+      });
       if (vazio) vazio.hidden = n > 0;
       if (empurra) {
         const u = new URL(location.href);
@@ -353,16 +357,6 @@
     }).catch(() => {});
     if (document.readyState === 'complete') setTimeout(iniciar, 120); else addEventListener('load', () => setTimeout(iniciar, 120));
   }
-
-  $$('[data-vitrine-fundo]').forEach((tela) => {
-    const secao = tela.closest('[data-vitrine]');
-    const io = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      modulo('circulos').then((m) => { if (m.iniciar(secao, tela)) secao.classList.add('fundo-vivo'); }).catch(() => {});
-    }, { rootMargin: '400px 0px' });
-    io.observe(secao);
-  });
 
   const mapa = $('[data-mapa]');
   const dadosMapa = $('#dados-mapa');

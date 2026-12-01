@@ -186,5 +186,41 @@
   "ab-trecho-10": {
     "origem": "real",
     "nota": "No escritório, em Jataí: Escritório da Unitec em Jataí, sessão DP-ITR."
+  },
+  "nota-visita-fazenda-galpao-chuva": {
+    "origem": "real",
+    "nota": "Foto da Unitec."
+  },
+  "nota-visita-fazenda-barracao": {
+    "origem": "real",
+    "nota": "Foto da Unitec."
+  },
+  "nota-ia-momento-carregamento-armazem": {
+    "origem": "ia",
+    "nota": "Imagem gerada por IA, ilustrativa."
+  },
+  "nota-diretoria-telao-trio-9992": {
+    "origem": "real",
+    "nota": "Foto da Unitec."
+  },
+  "nota-visita-fazenda-colheitadeira-galpao": {
+    "origem": "real",
+    "nota": "Foto da Unitec."
+  },
+  "nota-equipe-dpitr-027": {
+    "origem": "real",
+    "nota": "Foto da Unitec."
+  },
+  "nota-equipe-dpitr-013": {
+    "origem": "real",
+    "nota": "Foto da Unitec."
+  },
+  "nota-visita-fazenda-sede-arvores": {
+    "origem": "real",
+    "nota": "Foto da Unitec."
+  },
+  "nota-visita-fazenda-lavoura-plantada": {
+    "origem": "real",
+    "nota": "Foto da Unitec."
   }
 }
