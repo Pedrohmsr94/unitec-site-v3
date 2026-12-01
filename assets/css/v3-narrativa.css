@@ -1,6 +1,7 @@
 /* Unitec, site v3: a narrativa da home (terceira rodada, 01/12/2026, depois da conversa de 30/11 com o Pedro Paulo).
    - A reforma: a frase do deck, três tensões ao lado, uma linha vermelha até 2033 e o botão do diagnóstico.
-   - O que a Unitec acredita: a tese limpa, os pares e as três frentes. Saiu o pivô ("o termômetro").
+   - O que a Unitec acredita (01/12): a prévia do manifesto, quatro frases sobre o relevo em curvas de nível.
+   - As três frentes: um caminho com três paradas, cada uma aberta pela frase do produtor.
    - As passagens entre seções: a curva da marca com o fio vermelho, variando de desenho. Saíram as bolinhas (meio-tom).
    Com "reduzir movimento", nada se mexe. */
 
@@ -60,53 +61,165 @@
 }
 
 /* =====================================================================================
-   O que a Unitec acredita
+   O que a Unitec acredita: a prévia do manifesto sobre o relevo em curvas de nível
    ===================================================================================== */
-.u-crenca { position: relative; background: var(--papel); padding: calc(var(--curva-h) + clamp(56px, 7vw, 104px)) 0 var(--secao); }
-.u-crenca__grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 44px clamp(40px, 6vw, 112px); align-items: end; }
-.u-crenca__frase { max-width: 17ch; font-size: clamp(2.375rem, 1.3rem + 4vw, 5rem); font-weight: 300; line-height: 1.0; letter-spacing: -.036em; color: var(--marinho); text-wrap: balance; }
-.u-crenca__frase b { font-weight: 800; }
-.u-crenca .u-lead { max-width: 50ch; margin-top: 26px; }
-.u-crenca__pares { display: grid; gap: 0; border-top: 2px solid var(--marinho); }
-.u-crenca__pares li { display: grid; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--fio-papel); font-size: clamp(1.0625rem, .95rem + .45vw, 1.375rem); line-height: 1.3; }
-.u-crenca__pares s { color: var(--grafite-2); font-size: .82em; text-decoration: line-through; text-decoration-color: var(--vermelho); text-decoration-thickness: 2px; }
-.u-crenca__pares b { font-weight: 800; color: var(--marinho); }
-@media (max-width: 900px) {
-  .u-crenca__grade { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.u-crede { --tinta: #fff; position: relative; background: var(--marinho); color: rgba(255, 255, 255, .86); }
+.u-crede__palco { position: relative; overflow: clip; isolation: isolate; }
+.u-crede__tela { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s var(--ease); }
+.u-crede.relevo-vivo .u-crede__tela { opacity: 1; }
+.u-crede__veu { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 15, 81, .82) 0%, rgba(10, 15, 81, .5) 42%, rgba(10, 15, 81, 0) 70%),
+              linear-gradient(0deg, rgba(10, 15, 81, .7) 0%, rgba(10, 15, 81, 0) 30%); }
+.u-crede__conteudo { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding-top: clamp(96px, 11vw, 160px); padding-bottom: clamp(72px, 8vw, 120px); }
+.u-crede__sobre { display: flex; align-items: center; gap: 14px; font-size: .875rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #fff; }
+.u-crede__sobre-linha { width: 44px; height: 2px; background: var(--vermelho); }
+.u-crede__frases { display: grid; gap: clamp(56px, 7vw, 96px); }
+.u-crede__frase { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 8px; max-width: 980px; }
+.u-crede__n { grid-row: span 3; padding-top: .9em; font-size: .9375rem; font-weight: 800; color: var(--vermelho); }
+.u-crede__grande { max-width: 16ch; font-size: clamp(2.625rem, 1.3rem + 5vw, 6.25rem); font-weight: 300; line-height: .98; letter-spacing: -.04em; color: #fff; text-wrap: balance; }
+.u-crede__grande b { font-weight: 800; color: #fff; }
+.u-crede__apoio { max-width: 48ch; margin-top: 24px; font-size: var(--f-lead, 1.1875rem); line-height: 1.5; color: rgba(255, 255, 255, .8); }
+.u-crede__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 34px; }
+.u-crede__acoes .btn .ico { width: 18px; height: 18px; }
+.u-crede__regua { position: relative; max-width: 720px; margin-top: 8px; }
+.u-crede__regua::before, .u-crede__regua-fio { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(255, 255, 255, .22); }
+.u-crede__regua-fio { background: var(--vermelho); transform-origin: left center; transform: scaleX(var(--p, 1)); }
+.u-crede__regua ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 14px; font-size: .875rem; font-weight: 800; letter-spacing: .04em; color: rgba(255, 255, 255, .45); }
+.u-crede__regua li { transition: color .5s var(--ease); }
+.u-crede[data-i="0"] .u-crede__regua li:nth-child(1), .u-crede[data-i="1"] .u-crede__regua li:nth-child(2),
+.u-crede[data-i="2"] .u-crede__regua li:nth-child(3), .u-crede[data-i="3"] .u-crede__regua li:nth-child(4) { color: #fff; }
+.u-crede:not(.vivo) .u-crede__regua { display: none; }
+
+/* com movimento: a tela fica e as frases se montam uma de cada vez */
+@media (prefers-reduced-motion: no-preference) {
+  .u-crede.vivo { height: 420vh; }
+  .u-crede.vivo .u-crede__palco { position: sticky; top: 0; height: 100svh; }
+  .u-crede.vivo .u-crede__conteudo { height: 100%; padding-top: calc(var(--faixa-h) + 40px); padding-bottom: 48px; }
+  .u-crede.vivo .u-crede__frases { display: grid; gap: 0; }
+  .u-crede.vivo .u-crede__frase { grid-area: 1 / 1; opacity: 0; transform: translateY(40px); pointer-events: none;
+    transition: opacity .8s var(--ease), transform 1s var(--ease); }
+  .u-crede.vivo .u-crede__frase.passou { transform: translateY(-48px) scale(.98); }
+  .u-crede.vivo .u-crede__frase.ativa { opacity: 1; transform: none; pointer-events: auto; }
+  .u-crede.vivo .u-crede__apoio, .u-crede.vivo .u-crede__acoes { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease) .45s, transform .8s var(--ease) .45s; }
+  .u-crede.vivo .u-crede__frase.ativa .u-crede__apoio, .u-crede.vivo .u-crede__frase.ativa .u-crede__acoes { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  .u-crede.vivo .u-crede__conteudo { padding-bottom: 96px; }
+}
+@media (max-width: 760px) {
+  .u-crede__frase { grid-template-columns: minmax(0, 1fr); }
+  .u-crede__n { grid-row: auto; padding: 0 0 10px; }
+  .u-crede__veu { background: linear-gradient(0deg, rgba(10, 15, 81, .85) 0%, rgba(10, 15, 81, .45) 60%, rgba(10, 15, 81, .2) 100%); }
+  .u-crede__regua ol { font-size: .6875rem; letter-spacing: .02em; }
 }
 
 /* =====================================================================================
-   Passagens: a curva da marca, com o fio vermelho que se desenha quando a seção entra
+   Frases que se montam: cada palavra sobe e entra em foco; a parte em negrito ganha um brilho que passa uma vez
    ===================================================================================== */
-.u-passagem { position: absolute; z-index: 0; top: -1px; left: 0; width: 100%; height: var(--curva-h); pointer-events: none; }
+.u-reforma, .u-caminho, .u-conversa { --tinta: var(--marinho); }
+.u-territorio, .u-vitrine { --tinta: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .u-palavras .u-pal { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(1.5deg); filter: blur(10px);
+    transition: opacity .7s var(--ease), transform .9s var(--ease), filter .8s var(--ease);
+    transition-delay: calc(var(--i) * 60ms); }
+  .u-palavras.acesa .u-pal { opacity: 1; transform: none; filter: none; }
+  .u-palavras b .u-pal {
+    background: linear-gradient(100deg, var(--tinta) 0 42%, var(--vermelho) 50%, var(--tinta) 58% 100%);
+    background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .u-palavras.acesa b .u-pal { animation: u-brilho 1.6s var(--ease) both; animation-delay: calc(var(--i) * 60ms + .55s); }
+}
+@keyframes u-brilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* =====================================================================================
+   As três frentes: um caminho com três paradas
+   ===================================================================================== */
+.u-caminho { position: relative; background: var(--papel); padding: calc(var(--curva-h) + clamp(56px, 7vw, 104px)) 0 var(--secao); }
+.u-caminho > :not(.u-passagem) { position: relative; z-index: 1; }
+.u-caminho__cabeca { max-width: 760px; }
+.u-caminho__titulo { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem); font-weight: 300; line-height: 1.02; letter-spacing: -.035em; color: var(--marinho); text-wrap: balance; }
+.u-caminho__titulo b { font-weight: 800; }
+.u-caminho .u-lead { margin-top: 20px; max-width: 48ch; }
+.u-caminho__trilha { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(12px, 1.6vw, 24px); margin-top: clamp(48px, 6vw, 80px); }
+.u-caminho__trilha::before, .u-caminho__trilha::after { content: ""; position: absolute; left: 0; right: 0; top: 49px; height: 2px; background: var(--fio-papel); }
+.u-caminho__trilha::after { background: var(--vermelho); transform-origin: left center; transform: scaleX(1); }
+.u-parada { position: relative; display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 28px 24px 32px; border-radius: 6px; color: var(--grafite); text-decoration: none;
+  transition: background-color .35s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease); }
+.u-parada__marco { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border: 2px solid var(--marinho); border-radius: 50%; background: var(--papel);
+  font-size: .875rem; font-weight: 800; color: var(--marinho); transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+.u-parada__pergunta { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); font-weight: 300; line-height: 1.18; letter-spacing: -.02em; color: var(--marinho); text-wrap: balance; }
+.u-parada__nome { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--fio-papel); font-size: 1.125rem; font-weight: 800; color: var(--marinho); }
+.u-parada__frase { font-size: 1rem; line-height: 1.55; }
+.u-parada__ir { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; font-weight: 800; color: var(--marinho); }
+.u-parada__ir .ico { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+.u-parada:hover, .u-parada:focus-visible { background: #fff; box-shadow: 0 18px 40px -24px rgba(10, 15, 81, .35); }
+.u-parada:hover .u-parada__marco, .u-parada:focus-visible .u-parada__marco { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+.u-parada:hover .u-parada__ir, .u-parada:focus-visible .u-parada__ir { text-decoration: underline; text-decoration-color: var(--vermelho); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+@media (hover: hover) and (pointer: fine) {
+  .u-parada:hover { transform: translateY(-6px); }
+  .u-parada:hover .u-parada__ir .ico { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .u-caminho__trilha::after { animation: u-linha linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+    .u-caminho__parada { animation: u-surge linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--k) * 12%) cover calc(35% + var(--k) * 8%); }
+  }
+}
+@media (max-width: 900px) {
+  .u-caminho__trilha { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .u-caminho__trilha::before, .u-caminho__trilha::after { left: 45px; right: auto; top: 28px; bottom: 28px; width: 2px; height: auto; }
+  .u-caminho__trilha::after { transform-origin: center top; }
+  .u-parada { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; row-gap: 8px; padding: 20px 24px; }
+  .u-parada__marco { grid-row: span 5; margin: 0; }
+  .u-parada__pergunta, .u-parada__nome, .u-parada__frase, .u-parada__ir { grid-column: 2; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  @supports (animation-timeline: view()) {
+    .u-caminho__trilha::after { animation-name: u-linha-v; }
+  }
+}
+@keyframes u-linha-v { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* =====================================================================================
+   Passagens: a curva da marca se assenta enquanto o fio vermelho se desenha, com uma luz correndo por ele
+   ===================================================================================== */
+.u-passagem { position: absolute; z-index: 0; top: -1px; left: 0; width: 100%; height: var(--curva-h); pointer-events: none; overflow: visible; transform-origin: center top; }
 .u-passagem--papel .u-passagem__campo { fill: var(--papel); }
 .u-passagem--marinho .u-passagem__campo { fill: var(--marinho); }
 .u-passagem__fio { fill: none; stroke: var(--vermelho); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.u-territorio, .u-crenca, .u-conversa, .u-vitrine { position: relative; }
-.u-territorio > :not(.u-passagem), .u-crenca > :not(.u-passagem), .u-conversa > :not(.u-passagem), .u-vitrine > :not(.u-passagem) { position: relative; z-index: 1; }
+.u-passagem__luz { fill: none; stroke: #ff5a5e; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: .07 .93; stroke-dashoffset: .07; opacity: 0; filter: drop-shadow(0 0 6px rgba(212, 29, 34, .9)); }
+.u-territorio, .u-conversa, .u-vitrine { position: relative; }
+.u-territorio > :not(.u-passagem), .u-conversa > :not(.u-passagem), .u-vitrine > :not(.u-passagem) { position: relative; z-index: 1; }
 .u-territorio { padding-top: calc(var(--curva-h) + clamp(48px, 6vw, 96px)); }
 .u-home .u-vitrine { padding-top: calc(var(--curva-h) + clamp(48px, 6vw, 96px)); }
-.u-conversa { padding-top: calc(var(--curva-h) + clamp(48px, 6vw, 96px)); }
+.u-home .u-conversa { padding-top: calc(var(--curva-h) + clamp(48px, 6vw, 96px)); }
 @media (prefers-reduced-motion: no-preference) {
   .js .u-passagem__fio { stroke-dasharray: 1; stroke-dashoffset: 1; }
   @supports (animation-timeline: view()) {
+    .js .u-passagem { animation: u-assenta linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     .js .u-passagem__fio { animation: u-fio linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .js .u-passagem__luz { animation: u-luz linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
   }
   @supports not (animation-timeline: view()) {
     .js .u-passagem__fio { stroke-dashoffset: 0; }
   }
 }
+@keyframes u-assenta { from { transform: scaleY(2.1); } to { transform: scaleY(1); } }
+@keyframes u-luz { 0% { stroke-dashoffset: .07; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: -.93; opacity: 0; } }
 
 /* =====================================================================================
-   A seção que sai recua de leve
+   A seção que entra sobe e entra em foco; a que sai recua de leve
    ===================================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .u-territorio__grade, .u-crenca__grade, .u-frentes, .u-vitrine__grade, .u-vitrine__mais {
-      animation: u-recua linear both; animation-timeline: view(); animation-range: exit 15% exit 100%;
+    .u-reforma__grade, .u-territorio__grade, .u-vitrine__grade, .u-conversa__grade {
+      animation: u-entra-secao linear both, u-recua linear both; animation-timeline: view(), view();
+      animation-range: entry 0% entry 70%, exit 15% exit 100%;
     }
+    .u-vitrine__mais { animation: u-recua linear both; animation-timeline: view(); animation-range: exit 15% exit 100%; }
   }
 }
+@keyframes u-entra-secao { from { opacity: 0; transform: translateY(56px) scale(.985); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes u-recua { to { opacity: .2; transform: translateY(-24px) scale(.97); } }
 
 /* =====================================================================================
@@ -115,14 +228,13 @@
 .u-numeros .u-numero:first-child { grid-column: 1 / -1; }
 .u-numeros .u-numero:first-child .u-numero__valor { font-size: clamp(4rem, 2.4rem + 5.4vw, 7.5rem); }
 
-/* a abertura: só o botão de pausar, discreto */
-.u-cena--so-pausa { justify-content: flex-end; }
-.u-cena--so-pausa .u-cena__pausa { opacity: .72; transition: opacity .2s var(--ease); }
-.u-cena--so-pausa .u-cena__pausa:hover, .u-cena--so-pausa .u-cena__pausa:focus-visible { opacity: 1; }
-
 /* páginas fora do menu por ora (A Unitec, Da Porteira pra Dentro): um aviso discreto, fixo no pé */
 .u-em-desenvolvimento { position: fixed; z-index: 40; left: 16px; bottom: 16px; max-width: calc(100% - 32px); }
 .u-em-desenvolvimento .env { display: block; width: auto; padding: 10px 16px; border-radius: 999px; background: var(--marinho); color: rgba(255, 255, 255, .9); font-size: .875rem; box-shadow: 0 6px 24px rgba(10, 15, 81, .25); }
 .u-em-desenvolvimento b { color: #fff; }
 .u-em-desenvolvimento a { margin-left: 6px; color: #fff; text-decoration: underline; text-decoration-color: var(--vermelho); text-underline-offset: .2em; }
 @media (max-width: 900px) { .u-em-desenvolvimento { bottom: 84px; } }
+
+/* as paradas ficam por cima da linha do caminho (a animação de entrada cria um contexto de empilhamento próprio) */
+.u-caminho__trilha::before, .u-caminho__trilha::after { z-index: 0; }
+.u-caminho__parada { position: relative; z-index: 1; }

@@ -147,43 +147,75 @@
     "origem": "real",
     "nota": "A sede da Unitec na Av. Goiás, em Jataí. Banco de Imagens › Ambiente (Drive MARKETING UNITEC)."
   },
+  "ig-01": {
+    "origem": "real",
+    "nota": "Capa de carrossel da Unitec."
+  },
+  "ig-02": {
+    "origem": "real",
+    "nota": "Capa de carrossel da Unitec."
+  },
+  "ig-03": {
+    "origem": "real",
+    "nota": "Capa de carrossel da Unitec."
+  },
+  "ig-04": {
+    "origem": "real",
+    "nota": "Capa de carrossel da Unitec."
+  },
+  "ig-05": {
+    "origem": "real",
+    "nota": "Capa de carrossel da Unitec."
+  },
+  "ig-06": {
+    "origem": "real",
+    "nota": "Capa de carrossel da Unitec."
+  },
   "ab-trecho-01": {
     "origem": "real",
     "nota": "Primeiro quadro do trecho 01 da abertura: Na mesa da decisão (Visita à Fazenda Condor, take C4234)."
   },
   "ab-trecho-02": {
     "origem": "real",
-    "nota": "Primeiro quadro do trecho 02 da abertura: A caminho do cliente (Visita à Fazenda Condor, take C4220)."
+    "nota": "Primeiro quadro do trecho 02 da abertura: Com o produtor, na sala dele (Visita à Fazenda Condor, take C4233 (o Valdecir com o time))."
   },
   "ab-trecho-03": {
     "origem": "real",
-    "nota": "Primeiro quadro do trecho 03 da abertura: Um aperto de mão na chegada (Visita à Fazenda Vista Alegre, take C4744)."
+    "nota": "Primeiro quadro do trecho 03 da abertura: A caminho do cliente (Visita à Fazenda Condor, take C4220)."
   },
   "ab-trecho-04": {
     "origem": "real",
-    "nota": "Primeiro quadro do trecho 04 da abertura: Andando pela fazenda (Visita à Fazenda Vista Alegre, take C4795)."
+    "nota": "Primeiro quadro do trecho 04 da abertura: Um aperto de mão na chegada (Visita à Fazenda Vista Alegre, take C4744)."
   },
   "ab-trecho-05": {
     "origem": "real",
-    "nota": "Primeiro quadro do trecho 05 da abertura: Na lavoura, com o cliente (Visita à Fazenda Condor, take C4303)."
+    "nota": "Primeiro quadro do trecho 05 da abertura: A história contada por quem fez (Visita à Fazenda Condor, take C4287 (o Valdecir mostra a fazenda))."
   },
   "ab-trecho-06": {
     "origem": "real",
-    "nota": "Primeiro quadro do trecho 06 da abertura: A safra que vem (Visita à Fazenda Vista Alegre, take C4771)."
+    "nota": "Primeiro quadro do trecho 06 da abertura: Andando pela fazenda (Visita à Fazenda Vista Alegre, take C4795)."
   },
   "ab-trecho-07": {
     "origem": "real",
-    "nota": "Primeiro quadro do trecho 07 da abertura: Na fazenda, com a família (Visita à Fazenda Vista Alegre, take C4748)."
+    "nota": "Primeiro quadro do trecho 07 da abertura: Na lavoura, com o cliente (Visita à Fazenda Condor, take C4303)."
   },
   "ab-trecho-08": {
     "origem": "real",
-    "nota": "Primeiro quadro do trecho 08 da abertura: Na mesa da família (Visita à Fazenda Vista Alegre, take C4760)."
+    "nota": "Primeiro quadro do trecho 08 da abertura: A safra que vem (Visita à Fazenda Vista Alegre, take C4771)."
   },
   "ab-trecho-09": {
     "origem": "real",
-    "nota": "Primeiro quadro do trecho 09 da abertura: Uma conversa na cerca (Visita à Fazenda Vista Alegre, take C4807)."
+    "nota": "Primeiro quadro do trecho 09 da abertura: Na fazenda, com a família (Visita à Fazenda Vista Alegre, take C4748)."
   },
   "ab-trecho-10": {
+    "origem": "real",
+    "nota": "Primeiro quadro do trecho 10 da abertura: Na mesa da família (Visita à Fazenda Vista Alegre, take C4760)."
+  },
+  "ab-trecho-11": {
+    "origem": "real",
+    "nota": "Primeiro quadro do trecho 11 da abertura: Uma conversa na cerca (Visita à Fazenda Vista Alegre, take C4807)."
+  },
+  "ab-trecho-12": {
     "origem": "real",
     "nota": "No escritório, em Jataí: Escritório da Unitec em Jataí, sessão DP-ITR."
   },

@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../../assets/css/v3-paginas.css">
 <link rel="stylesheet" href="../../assets/css/v3-zap.css">
 <link rel="stylesheet" href="../../assets/css/v3-narrativa.css">
+<link rel="stylesheet" href="../../assets/css/v3-detalhes.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="pg-o-que-fazemos">
@@ -38,6 +39,10 @@
   <symbol id="i-pausa" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></symbol>
   <symbol id="i-chuva" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M7 15.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.4A3.4 3.4 0 0 1 17 15.5z"/><path d="M8.5 18.5l-1 2M12.5 18.5l-1 2M16.5 18.5l-1 2"/></g></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8z"/><path fill="#fff" d="M10 15.1V8.9l5.2 3.1z"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></g></symbol>
+  <symbol id="i-certo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 <div class="u-faixa" data-faixa role="region" aria-label="Indicadores do dia para o produtor">
   <div class="u-faixa__janela">
@@ -68,37 +73,37 @@
 </li>
 <li class="u-faixa__item">
   <span class="u-faixa__nome">Soja Chicago</span>
-  <span class="u-faixa__valor tab" data-faixa-valor>US$ 12,73</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,97%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
+  <span class="u-faixa__valor tab" data-faixa-valor>US$ 12,73</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,18%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
 </li>
 <li class="u-faixa__item">
   <span class="u-faixa__nome">Milho Chicago</span>
-  <span class="u-faixa__valor tab" data-faixa-valor>US$ 4,61</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,82%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
+  <span class="u-faixa__valor tab" data-faixa-valor>US$ 4,61</span><span class="u-faixa__un">/bushel</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="jatai" data-lat="-17.8814" data-lon="-51.7144">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Jataí</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 37% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>24°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 49% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="rio-verde" data-lat="-17.7923" data-lon="-50.9192">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Rio Verde</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>28°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 39% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="mineiros" data-lat="-17.5654" data-lon="-52.5537">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Mineiros</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>28°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 31% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 39% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="chapadao-do-ceu" data-lat="-18.4073" data-lon="-52.5486">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Chapadão do Céu</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>27°</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
   <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
-<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 18h10</span></li></ul>
+<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h24</span></li></ul>
       <ul class="u-faixa__lista" aria-hidden="true"><li class="u-faixa__item">
   <span class="u-faixa__nome">Soja Paranaguá</span>
   <span class="u-faixa__valor tab" data-faixa-valor>R$ 165,10</span><span class="u-faixa__un">/sc 60 kg</span>  <span class="u-faixa__fonte">Cepea/Esalq, 30/11</span>
@@ -125,37 +130,37 @@
 </li>
 <li class="u-faixa__item">
   <span class="u-faixa__nome">Soja Chicago</span>
-  <span class="u-faixa__valor tab" data-faixa-valor>US$ 12,73</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,97%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
+  <span class="u-faixa__valor tab" data-faixa-valor>US$ 12,73</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,18%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
 </li>
 <li class="u-faixa__item">
   <span class="u-faixa__nome">Milho Chicago</span>
-  <span class="u-faixa__valor tab" data-faixa-valor>US$ 4,61</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,82%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
+  <span class="u-faixa__valor tab" data-faixa-valor>US$ 4,61</span><span class="u-faixa__un">/bushel</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="jatai" data-lat="-17.8814" data-lon="-51.7144">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Jataí</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 37% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>24°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 49% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="rio-verde" data-lat="-17.7923" data-lon="-50.9192">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Rio Verde</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>28°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 39% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="mineiros" data-lat="-17.5654" data-lon="-52.5537">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Mineiros</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>28°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 31% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 39% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="chapadao-do-ceu" data-lat="-18.4073" data-lon="-52.5486">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Chapadão do Céu</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>27°</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
   <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
-<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 18h10</span></li></ul>
+<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h24</span></li></ul>
     </div>
   </div>
   <button class="u-faixa__pausa" type="button" data-faixa-pausa aria-pressed="false">
@@ -211,6 +216,10 @@
         <a class="btn btn--vermelho btn--grande" href="https://wa.me/556436323900?text=Ol%C3%A1%2C%20Unitec.%20Vim%20pelo%20site%20e%20quero%20organizar%20o%20imposto%20e%20o%20caixa%20da%20fazenda." target="_blank" rel="noopener" data-whats ><svg class="ico ico--whats" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg><span>Conversar sobre gestão contábil rural</span></a>
         <a class="link-seta" href="#dores">Ver se é o seu caso <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg></a>
       </div>
+      <div class="u-atende u-atende--claro">
+  <span class="u-atende__rostos" aria-hidden="true"><img class="u-atende__foto" src="../../assets/img/lider-antonio-34-640.webp" srcset="../../assets/img/lider-antonio-34-320.webp 320w, ../../assets/img/lider-antonio-34-640.webp 640w" sizes="48px" width="640" height="853" alt="" loading="lazy" decoding="async"></span>
+  <span class="u-atende__texto">Sua conversa começa com <b>Antônio</b><small>Sócio da Unitec</small></span>
+</div>
     </div>
     <aside class="lp-ficha" aria-label="Ficha técnica do serviço">
       <p class="lp-ficha__titulo">Ficha técnica</p>
@@ -352,10 +361,10 @@
 </section>
 
 <section class="u-conversa" id="conversar" aria-labelledby="conversa-titulo">
-  <svg class="u-passagem u-passagem--marinho" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V30 C 900 120, 360 130, 0 60 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/></svg>
+  <svg class="u-passagem u-passagem--marinho" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V30 C 900 120, 360 130, 0 60 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/><path class="u-passagem__luz" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/></svg>
   <div class="env u-conversa__grade">
     <div class="u-conversa__texto">
-      <h2 class="u-titulo" id="conversa-titulo">Antes de decidir, <b>converse com a Unitec.</b></h2>
+      <h2 class="u-titulo" id="conversa-titulo" data-palavras>Antes de decidir, <b>converse com a Unitec.</b></h2>
       <p class="u-lead">Conte o que está para acontecer na fazenda. A equipe responde pelo WhatsApp ou liga para você, em horário comercial.</p>
       <figure class="u-sede"><img class="" src="../../assets/img/sede-1000.webp" srcset="../../assets/img/sede-640.webp 640w, ../../assets/img/sede-1000.webp 1000w, ../../assets/img/sede-1400.webp 1400w" sizes="(max-width: 999px) 92vw, 36vw" width="1400" height="962" alt="A sede da Unitec na Avenida Goiás, em Jataí: prédio de vidro entre palmeiras" loading="lazy" decoding="async"></figure>
       <ul class="u-canais">
@@ -376,11 +385,36 @@
           <input type="tel" name="telefone" autocomplete="tel" inputmode="tel" data-conversa-tel>
         </label>
       </div>
-      <label class="u-campo">
-        <span>Assunto</span>
-        <select name="assunto" data-conversa-assunto>
-<option value="caixa" data-msg="Olá, Unitec. Vim pelo site e quero organizar o imposto e o caixa da fazenda." selected>Organizar o imposto e o caixa</option><option value="sucessao" data-msg="Olá, Unitec. Vim pelo site e quero conversar sobre a sucessão da fazenda.">Passar a fazenda para os filhos</option><option value="reforma" data-msg="Olá, Unitec. Vim pelo site e quero entender o que a reforma tributária e o CNPJ de 2027 mudam na fazenda.">Reforma e CNPJ de 2027</option><option value="terra" data-msg="Olá, Unitec. Vim pelo site. Vou comprar, vender ou arrendar terra e quero fazer a conta antes.">Comprar, vender ou arrendar terra</option><option value="outro" data-msg="Olá, Unitec. Vim pelo site e quero conversar com vocês.">Outro assunto</option>        </select>
-      </label>
+      <fieldset class="u-assuntos" data-conversa-assunto>
+        <legend>Assunto</legend>
+        <div class="u-assuntos__grade">
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="caixa" data-msg="Olá, Unitec. Vim pelo site e quero organizar o imposto e o caixa da fazenda." checked>
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Organizar o imposto e o caixa</span>
+          </label>
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="sucessao" data-msg="Olá, Unitec. Vim pelo site e quero conversar sobre a sucessão da fazenda.">
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Passar a fazenda para os filhos</span>
+          </label>
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="reforma" data-msg="Olá, Unitec. Vim pelo site e quero entender o que a reforma tributária e o CNPJ de 2027 mudam na fazenda.">
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Reforma e CNPJ de 2027</span>
+          </label>
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="terra" data-msg="Olá, Unitec. Vim pelo site. Vou comprar, vender ou arrendar terra e quero fazer a conta antes.">
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Comprar, vender ou arrendar terra</span>
+          </label>
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="outro" data-msg="Olá, Unitec. Vim pelo site e quero conversar com vocês.">
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Outro assunto</span>
+          </label>
+        </div>
+      </fieldset>
       <label class="u-campo">
         <span>Mensagem</span>
         <textarea name="text" rows="4" data-conversa-msg>Olá, Unitec. Vim pelo site e quero organizar o imposto e o caixa da fazenda.</textarea>
@@ -418,7 +452,7 @@
         <h2>Escritório</h2>
         <p><a href="../../contato/">Contato e como chegar</a></p>
         <p>Av. Goiás, 440, Centro<br>Jataí-GO, CEP 75800-012</p>
-        <p><a href="tel:+556436323900">(64) 3632-3900</a><br><a href="mailto:unitec@unitec.cnt.br">unitec@unitec.cnt.br</a></p>
+        <p><a href="tel:+556436323900">(64) 3632-3900</a><button class="u-copiar" type="button" data-copiar="(64) 3632-3900" aria-label="Copiar o telefone"><svg class="ico" aria-hidden="true"><use href="#i-copiar"></use></svg><span class="u-copiar__ok" aria-hidden="true"><svg class="ico"><use href="#i-certo"></use></svg>copiado</span></button><br><a href="mailto:unitec@unitec.cnt.br">unitec@unitec.cnt.br</a></p>
         <a href="https://www.instagram.com/unitecjatai/" rel="noopener">Instagram @unitecjatai</a>
       </div>
     </div>

@@ -219,18 +219,55 @@
 .btn--zap { justify-self: start; background: #25D366; color: #0B141A; }
 .btn--zap:hover { background: #1EBE5A; }
 
-/* os canais */
+/* os canais (01/12/2026): logos, a prévia do perfil no Instagram e como vai ficar o canal no YouTube */
 .u-chega { background: var(--papel); padding: clamp(56px, 7vw, 104px) 0; }
-.u-chega__titulo { margin-bottom: 26px; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); font-weight: 300; letter-spacing: -.025em; color: var(--marinho); }
+.u-chega__titulo { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); font-weight: 300; letter-spacing: -.025em; color: var(--marinho); }
 .u-chega__titulo b { font-size: inherit; font-weight: 800; }
-.u-chega__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--marinho); }
-.u-chega__canal { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 6px 16px; height: 100%; padding: 24px 24px 26px 0; color: var(--grafite); text-decoration: none; }
-.u-chega__lista li + li .u-chega__canal { padding-left: 24px; border-left: 1px solid var(--fio-papel); }
-.u-chega__nome { font-size: 1.375rem; font-weight: 800; color: var(--marinho); }
-.u-chega__texto { grid-column: 1; font-size: 1rem; line-height: 1.5; }
-.u-chega__canal .ico { grid-column: 2; grid-row: 1; color: var(--marinho); }
-.u-chega__canal--breve .u-chega__nome { color: var(--grafite-2); }
-a.u-chega__canal:hover .u-chega__nome { text-decoration: underline; text-decoration-color: var(--vermelho); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.u-chega .u-lead { margin-top: 10px; }
+.u-chega__grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: 32px; }
+.u-chega__canal { display: flex; flex-direction: column; gap: 22px; padding: 24px; border: 1px solid var(--fio-papel); border-radius: 10px; background: #fff; color: var(--grafite); text-decoration: none;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+a.u-chega__canal:hover, a.u-chega__canal:focus-visible { border-color: transparent; box-shadow: 0 24px 48px -28px rgba(10, 15, 81, .45); }
+@media (hover: hover) and (pointer: fine) { a.u-chega__canal:hover { transform: translateY(-6px); } }
+.u-chega__marca { display: flex; align-items: center; gap: 14px; }
+.u-chega__marca b { display: block; font-size: 1.25rem; font-weight: 800; color: var(--marinho); }
+.u-chega__marca small { display: block; font-size: .875rem; color: var(--grafite-2); }
+.u-chega__logo { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; color: #fff; }
+.u-chega__logo .ico { width: 26px; height: 26px; }
+.u-chega__logo--zap { background: #25D366; }
+.u-chega__logo--insta { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+.u-chega__logo--yt { background: #fff; border: 1px solid var(--fio-papel); color: #FF0000; }
+.u-chega__logo--yt .ico { width: 30px; height: 30px; }
+.u-chega__acao { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; font-weight: 800; color: var(--marinho); }
+.u-chega__acao .ico { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+a.u-chega__canal:hover .u-chega__acao { text-decoration: underline; text-decoration-color: var(--vermelho); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.u-chega__acao--breve { color: var(--grafite-2); font-weight: 700; }
+
+/* WhatsApp: três mensagens no fundo da conversa */
+.u-chega__zap { display: grid; gap: 8px; padding: 14px; border-radius: 8px; background: #EFEAE2; }
+.u-chega__bolha { position: relative; max-width: 92%; padding: 8px 10px; border-radius: 0 8px 8px 8px; background: #fff; font-size: .8125rem; line-height: 1.4; color: #111B21; box-shadow: 0 1px .5px rgba(11, 20, 26, .13); }
+.u-chega__bolha b { display: block; color: #008069; font-size: .8125rem; }
+
+/* Instagram: a grade do perfil */
+.u-chega__feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; overflow: hidden; border-radius: 6px; }
+.u-chega__post { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--papel); }
+.u-chega__post img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+@media (hover: hover) and (pointer: fine) { a.u-chega__canal:hover .u-chega__post img { transform: scale(1.05); } }
+
+/* YouTube: como o canal vai ficar */
+.u-chega__yt { display: grid; gap: 12px; }
+.u-chega__video { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: center; }
+.u-chega__miniatura { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--marinho); }
+.u-chega__miniatura img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); }
+.u-chega__miniatura::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 15, 81, .55), rgba(10, 15, 81, 0) 60%); }
+.u-chega__tempo { position: absolute; z-index: 1; right: 5px; bottom: 5px; padding: 1px 5px; border-radius: 3px; background: rgba(0, 0, 0, .78); font-size: .6875rem; font-weight: 700; color: #fff; }
+.u-chega__play { position: absolute; z-index: 1; left: 50%; top: 50%; display: grid; place-items: center; width: 30px; height: 22px; margin: -11px 0 0 -15px; border-radius: 6px; background: #FF0000; color: #fff; }
+.u-chega__play .ico { width: 12px; height: 12px; }
+.u-chega__vtitulo { font-size: .875rem; font-weight: 700; line-height: 1.35; color: var(--marinho); }
+
+@media (max-width: 1000px) {
+  .u-chega__grade { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (max-width: 900px) {
   .u-manchetes__grade { grid-template-columns: minmax(0, 1fr); }
@@ -242,7 +279,115 @@ a.u-chega__canal:hover .u-chega__nome { text-decoration: underline; text-decorat
   .u-submanchete { grid-template-columns: minmax(0, 1fr) 92px; }
   .u-submanchete__foto { width: 92px; height: 72px; }
   .u-cartoes-news { grid-template-columns: minmax(0, 1fr); }
-  .u-chega__lista { grid-template-columns: minmax(0, 1fr); }
-  .u-chega__lista li + li .u-chega__canal { padding-left: 0; border-left: 0; border-top: 1px solid var(--fio-papel); }
   .btn--zap { justify-self: stretch; justify-content: center; }
 }
+.u-passagem--branco .u-passagem__campo { fill: #fff; }
+.u-chega { position: relative; padding-top: calc(var(--curva-h) + clamp(40px, 5vw, 80px)); }
+.u-chega > :not(.u-passagem) { position: relative; z-index: 1; }
+
+/* =====================================================================================
+   O que fazemos (01/12/2026): o relevo na abertura, o método em camadas, as três frentes em linhas inteiras
+   ===================================================================================== */
+.u-oqf-topo { --tinta: #fff; position: relative; display: flex; align-items: flex-end; min-height: min(82svh, 760px); overflow: clip; isolation: isolate; background: var(--marinho); color: rgba(255, 255, 255, .86); }
+.u-oqf-topo__tela { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s var(--ease); }
+.u-oqf-topo.relevo-vivo .u-oqf-topo__tela { opacity: 1; }
+.u-oqf-topo__veu { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 15, 81, .85) 0%, rgba(10, 15, 81, .45) 50%, rgba(10, 15, 81, 0) 78%); }
+.u-oqf-topo__texto { padding-top: calc(var(--faixa-h) + var(--topo-h) + 56px); padding-bottom: calc(var(--curva-h) + clamp(48px, 6vw, 88px)); }
+.u-oqf-topo__titulo { max-width: 14ch; margin-top: 22px; font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem); font-weight: 300; line-height: .98; letter-spacing: -.04em; color: #fff; text-wrap: balance; }
+.u-oqf-topo__titulo b { font-weight: 800; }
+.u-oqf-topo__lead { max-width: 46ch; margin-top: 24px; font-size: var(--f-lead, 1.1875rem); line-height: 1.5; }
+.u-oqf-topo__atalhos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.u-oqf-topo__atalhos a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; color: #fff; font-weight: 800; text-decoration: none; transition: background-color .25s var(--ease), border-color .25s var(--ease); }
+.u-oqf-topo__atalhos a span { font-size: .75rem; color: var(--vermelho); }
+.u-oqf-topo__atalhos a:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
+
+/* o método: o desenho fica e as camadas passam ao lado */
+.u-camadas { --tinta: var(--marinho); background: var(--papel); padding: clamp(40px, 5vw, 72px) 0 var(--secao); }
+.u-camadas__cabeca { max-width: 760px; }
+.u-camadas__titulo { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem); font-weight: 300; line-height: 1.02; letter-spacing: -.035em; color: var(--marinho); text-wrap: balance; }
+.u-camadas__titulo b { font-weight: 800; }
+.u-camadas .u-lead { margin-top: 20px; max-width: 52ch; }
+.u-camadas__grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); margin-top: clamp(40px, 5vw, 72px); align-items: start; }
+.u-camadas__palco { position: sticky; top: calc(var(--faixa-h) + 24px); }
+.u-camadas__placas { position: relative; aspect-ratio: 10 / 7; overflow: hidden; border-radius: 10px; background: var(--marinho); box-shadow: 0 30px 60px -36px rgba(10, 15, 81, .6); }
+.u-camadas .placa { position: absolute; inset: 0; transform: scale(1.04); opacity: 0; transition: opacity .7s var(--ease), transform 1.1s var(--ease); }
+.u-camadas .placa.ativa, .u-camadas:not(.vivo) .placa:first-child { opacity: 1; transform: none; }
+.u-camadas__marcador { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; border-top: 2px solid var(--fio-papel); font-size: .8125rem; font-weight: 800; color: var(--grafite-2); }
+.u-camadas__marcador li { position: relative; padding-top: 10px; transition: color .3s var(--ease); }
+.u-camadas__marcador li::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--vermelho); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.u-camadas__marcador li.ativa { color: var(--marinho); }
+.u-camadas__marcador li.ativa::before, .u-camadas__marcador li.passou::before { transform: scaleX(1); }
+.u-camadas__lista { display: grid; }
+.u-camada { min-height: 62vh; padding: 8px 0 48px; display: flex; flex-direction: column; justify-content: center; opacity: .32; transition: opacity .5s var(--ease); }
+.u-camada.ativa, .u-camadas:not(.vivo) .u-camada { opacity: 1; }
+.u-camada__n { display: flex; align-items: center; gap: 12px; font-size: .9375rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--marinho); }
+.u-camada__n span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--vermelho); color: #fff; font-size: .8125rem; letter-spacing: 0; }
+.u-camada__titulo { margin-top: 18px; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.625rem); font-weight: 800; line-height: 1.08; letter-spacing: -.025em; color: var(--marinho); }
+.u-camada__texto { margin-top: 14px; max-width: 44ch; font-size: 1.0625rem; line-height: 1.6; color: var(--grafite); }
+.u-camada__itens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.u-camada__itens li { padding: 6px 12px; border: 1px solid var(--fio-papel); border-radius: 999px; background: #fff; font-size: .875rem; font-weight: 700; color: var(--marinho); }
+
+/* as três frentes */
+.u-oqf-frentes { --tinta: #fff; position: relative; background: var(--marinho); color: rgba(255, 255, 255, .86); padding: calc(var(--curva-h) + clamp(48px, 6vw, 96px)) 0 var(--secao); }
+.u-oqf-frentes > :not(.u-passagem) { position: relative; z-index: 1; }
+.u-oqf-frentes .u-camadas__titulo { color: #fff; }
+.u-oqf-frentes__cabeca { max-width: 760px; margin-bottom: clamp(40px, 5vw, 72px); }
+.u-oqf-frente { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 88px); align-items: center; padding: clamp(28px, 4vw, 56px) 0; scroll-margin-top: calc(var(--faixa-h) + 24px); }
+.u-oqf-frente + .u-oqf-frente { border-top: 1px solid rgba(255, 255, 255, .14); }
+.u-oqf-frente--inversa .u-oqf-frente__foto { order: 2; }
+.u-oqf-frente__foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: var(--marinho-2, #141A6B); }
+.u-oqf-frente__foto img { width: 100%; height: 100%; object-fit: cover; }
+.u-oqf-frente__n { font-size: .8125rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--vermelho); }
+.u-oqf-frente__pergunta { margin-top: 16px; font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem); font-weight: 300; line-height: 1.15; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.u-oqf-frente__nome { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--vermelho); font-size: 1.375rem; font-weight: 800; color: #fff; }
+.u-oqf-frente__frase { margin-top: 10px; max-width: 46ch; font-size: 1.0625rem; line-height: 1.6; color: rgba(255, 255, 255, .82); }
+.u-oqf-frente__itens { display: grid; gap: 8px; margin-top: 18px; }
+.u-oqf-frente__itens li { position: relative; padding-left: 20px; font-size: .9375rem; color: rgba(255, 255, 255, .9); }
+.u-oqf-frente__itens li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--vermelho); }
+.u-oqf-frente__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
+.u-oqf-frente__acoes .btn--marinho { background: #fff; color: var(--marinho); }
+.u-oqf-frente__acoes .btn--marinho:hover { background: var(--papel); }
+.u-oqf-frente__acoes .btn .ico { width: 18px; height: 18px; }
+.u-oqf-frente__acoes .u-link { color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .u-oqf-frente__foto { animation: u-abre-foto linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .u-oqf-frente__foto img { animation: u-foto-assenta linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    .u-oqf-frente__texto > * { animation: u-surge linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+  }
+}
+@keyframes u-abre-foto { from { clip-path: inset(14% 10% 14% 10% round 10px); } to { clip-path: inset(0 0 0 0 round 10px); } }
+@keyframes u-foto-assenta { from { transform: scale(1.18) translateY(-3%); } to { transform: scale(1.02) translateY(3%); } }
+
+/* perguntas */
+.u-oqf-faq { background: var(--papel); padding: var(--secao) 0; }
+.u-oqf-faq__grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 112px); align-items: start; }
+.u-oqf-faq__titulo { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
+.u-oqf-faq__lista { border-top: 2px solid var(--marinho); }
+.u-oqf-faq__lista details { border-bottom: 1px solid var(--fio-papel); }
+.u-oqf-faq__lista summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; list-style: none; font-size: 1.125rem; font-weight: 800; color: var(--marinho); }
+.u-oqf-faq__lista summary::-webkit-details-marker { display: none; }
+.u-oqf-faq__lista summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1.5px solid var(--marinho); border-radius: 50%; font-size: 1.125rem; line-height: 1; transition: transform .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease); }
+.u-oqf-faq__lista details[open] summary::after { transform: rotate(45deg); background: var(--marinho); color: #fff; }
+.u-oqf-faq__lista details p { max-width: 60ch; padding: 0 0 22px; font-size: 1.0625rem; line-height: 1.6; color: var(--grafite); }
+
+@media (max-width: 900px) {
+  .u-camadas__grade { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .u-camadas__palco { z-index: 3; top: calc(var(--faixa-h) + 6px); padding: 10px 0 12px; background: var(--papel); }
+  .u-camadas__placas { border-radius: 8px; }
+  .u-camadas__marcador { font-size: .6875rem; }
+  .u-camada { min-height: 54vh; padding: 28px 0 36px; justify-content: flex-start; }
+  .u-oqf-frente, .u-oqf-frente--inversa { grid-template-columns: minmax(0, 1fr); }
+  .u-oqf-frente--inversa .u-oqf-frente__foto { order: 0; }
+  .u-oqf-faq__grade { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .u-oqf-topo { min-height: 0; }
+  .u-oqf-topo__veu { background: linear-gradient(0deg, rgba(10, 15, 81, .9) 0%, rgba(10, 15, 81, .5) 60%, rgba(10, 15, 81, .3) 100%); }
+  .u-oqf-topo__atalhos a { width: 100%; }
+  .u-oqf-frente__acoes .btn { width: 100%; justify-content: center; }
+}
+
+/* a curva no alto da conversa só existe na home, onde a seção de cima é escura; nas outras páginas ela sobrava como uma faixa azul */
+.u-conversa .u-passagem { display: none; }
+.u-home .u-conversa .u-passagem { display: block; }

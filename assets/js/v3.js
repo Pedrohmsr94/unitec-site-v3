@@ -146,7 +146,12 @@
     const assunto = $('[data-conversa-assunto]', form), msg = $('[data-conversa-msg]', form);
     let escreveu = false;
     msg.addEventListener('input', () => { escreveu = true; });
-    assunto.addEventListener('change', () => { if (!escreveu) msg.value = assunto.selectedOptions[0].dataset.msg || ''; });
+    // o assunto vem de cartões (rádio); o menu suspenso antigo continua funcionando se voltar
+    assunto.addEventListener('change', (e) => {
+      if (escreveu) return;
+      const alvo = e.target.matches('input[type=radio]') ? e.target : (assunto.selectedOptions || [])[0];
+      if (alvo) msg.value = alvo.dataset.msg || '';
+    });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const nome = $('[data-conversa-nome]', form).value.trim();
@@ -226,37 +231,238 @@
     }
   }
 
-  /* ---------------- O tempo: a tela fica e a rolagem troca os três atos ---------------- */
-  const tempo = $('[data-travessia]');
-  if (tempo && !reduz) {
-    tempo.classList.add('vivo');
-    const cenas = $$('[data-cena-t]', tempo);
-    const vozes = $$('[data-voz]', tempo);
-    const pares = $$('[data-par]', tempo);
-    const virada = cenas[cenas.length - 1];
-    const faixas = [[0, 0.27], [0.27, 0.6], [0.6, 1.01]];
-    let pedidoT = false;
-    function quadroTempo() {
-      pedidoT = false;
-      const r = tempo.getBoundingClientRect();
+  /* ---------------- Frases que se montam: palavra por palavra, com foco e subida (01/12/2026) ---------------- */
+  // cada palavra vira um span com o índice; o leitor de tela lê a frase inteira pelo aria-label
+  $$('[data-palavras]').forEach((el) => {
+    if (reduz) return;
+    let i = 0;
+    const parte = (no) => {
+      [...no.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach((t) => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            const s = document.createElement('span');
+            s.className = 'u-pal'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i++); s.textContent = t;
+            frag.appendChild(s);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) parte(c);
+      });
+    };
+    const texto = el.textContent.replace(/\s+/g, ' ').trim();
+    parte(el);
+    const sr = document.createElement('span');
+    sr.className = 'sr'; sr.textContent = texto;
+    el.appendChild(sr);
+    el.classList.add('u-palavras');
+    if (el.closest('[data-crede-frase]')) return;   // na prévia do manifesto, quem acende é a rolagem
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { el.classList.add('acesa'); io.disconnect(); }
+    }), { threshold: 0.4 });
+    io.observe(el);
+  });
+
+  /* ---------------- O que a Unitec acredita: a tela fica e a rolagem monta as quatro frases ---------------- */
+  const crede = $('[data-crede]');
+  let relevoCtl = null;
+  if (crede && !reduz) {
+    crede.classList.add('vivo');
+    const frases = $$('[data-crede-frase]', crede);
+    let pedidoC = false, ultimoI = -1;
+    function quadroCrede() {
+      pedidoC = false;
+      const r = crede.getBoundingClientRect();
       const total = Math.max(1, r.height - innerHeight);
       const p = Math.min(1, Math.max(0, -r.top / total));
-      tempo.style.setProperty('--p', p.toFixed(4));
-      cenas.forEach((c, i) => {
-        const [a, b] = faixas[i] || [0, 1];
-        c.classList.toggle('ativa', p >= a && p < b);
-        c.classList.toggle('passou', p >= b);
-      });
-      const lv = (p - faixas[1][0]) / (faixas[1][1] - faixas[1][0]);
-      const iv = Math.min(vozes.length - 1, Math.max(0, Math.floor(lv * vozes.length)));
-      vozes.forEach((v, k) => v.classList.toggle('ativa', k === iv));
-      const lc = (p - faixas[2][0]) / (1 - faixas[2][0]);
-      pares.forEach((q, k) => q.classList.toggle('ativo', lc > 0.06 + k * 0.15));
-      if (virada) virada.classList.toggle('fim', lc > 0.58);
+      crede.style.setProperty('--p', p.toFixed(4));
+      const i = Math.min(frases.length - 1, Math.floor(p * frases.length * 0.999));
+      if (i !== ultimoI) {
+        frases.forEach((f, k) => {
+          f.classList.toggle('ativa', k === i);
+          f.classList.toggle('passou', k < i);
+          const g = $('[data-palavras]', f);
+          if (g) g.classList.toggle('acesa', k === i);
+        });
+        ultimoI = i;
+        crede.dataset.i = String(i);
+      }
+      if (relevoCtl) relevoCtl.progresso(p);
     }
-    addEventListener('scroll', () => { if (!pedidoT) { pedidoT = true; requestAnimationFrame(quadroTempo); } }, { passive: true });
-    addEventListener('resize', quadroTempo);
-    quadroTempo();
+    addEventListener('scroll', () => { if (!pedidoC) { pedidoC = true; requestAnimationFrame(quadroCrede); } }, { passive: true });
+    addEventListener('resize', quadroCrede);
+    quadroCrede();
+  }
+
+  /* ---------------- O que fazemos: o desenho da fazenda acende a camada que está sendo lida ---------------- */
+  const camadas = $('[data-camadas]');
+  if (camadas) {
+    const itens = $$('[data-camada]', camadas);
+    const placas = $$('[data-placa]', camadas);
+    const marcas = $$('[data-marca]', camadas);
+    camadas.classList.add('vivo');
+    const ativa = (i) => {
+      itens.forEach((el, k) => el.classList.toggle('ativa', k === i));
+      placas.forEach((el, k) => el.classList.toggle('ativa', k === i));
+      marcas.forEach((el, k) => { el.classList.toggle('ativa', k === i); el.classList.toggle('passou', k < i); });
+    };
+    ativa(0);
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) ativa(Number(e.target.dataset.camada)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    itens.forEach((el) => io.observe(el));
+  }
+
+  /* ================= Detalhes de cuidado (01/12/2026: uizze, raivcoo e a ideia do Personalité) ================= */
+
+  // Copiar com um toque: o valor vai para a área de transferência e o botão confirma
+  $$('[data-copiar]').forEach((bt) => bt.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(bt.dataset.copiar); } catch (e) {
+      const t = document.createElement('textarea'); t.value = bt.dataset.copiar; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (x) {} t.remove();
+    }
+    bt.classList.add('copiou'); clearTimeout(bt._t); bt._t = setTimeout(() => bt.classList.remove('copiou'), 1800);
+  }));
+
+  // Filtros da Unitec News: a pílula marinho desliza até a editoria escolhida
+  $$('.u-filtros').forEach((grupo) => {
+    const pilula = document.createElement('span');
+    pilula.className = 'u-filtros__pilula'; pilula.setAttribute('aria-hidden', 'true');
+    grupo.prepend(pilula); grupo.classList.add('com-pilula');
+    const poe = () => {
+      const at = $('[aria-pressed="true"]', grupo);
+      if (!at) return;
+      pilula.style.width = `${at.offsetWidth}px`; pilula.style.height = `${at.offsetHeight}px`;
+      pilula.style.transform = `translate(${at.offsetLeft}px, ${at.offsetTop}px)`;
+    };
+    new MutationObserver(poe).observe(grupo, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
+    addEventListener('resize', poe); poe();
+    requestAnimationFrame(() => grupo.classList.add('pronta'));
+  });
+
+  // A palavra que troca dentro da pílula (o imposto, o caixa, a terra, a sucessão)
+  $$('[data-pilula]').forEach((p) => {
+    const itens = $$('.u-pilula__item', p);
+    const largura = () => { const a = $('.u-pilula__item.ativo', p); if (a) p.style.width = `${a.scrollWidth}px`; };
+    largura(); addEventListener('resize', largura);
+    if (reduz || itens.length < 2) return;
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      itens[i].classList.remove('ativo'); itens[i].classList.add('saiu');
+      const velho = itens[i]; setTimeout(() => velho.classList.remove('saiu'), 700);
+      i = (i + 1) % itens.length;
+      itens[i].classList.add('ativo'); largura();
+    }, 2600);
+  });
+
+  // A saudação local: a hora de quem lê e o tempo em Jataí, que já vem na faixa
+  const saudacao = $('[data-saudacao]');
+  if (saudacao) {
+    const h = new Date().getHours();
+    const oi = h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+    const escreve = () => {
+      const t = $('[data-faixa-tempo="jatai"] [data-faixa-temp]');
+      const c = $('[data-faixa-tempo="jatai"] [data-faixa-chuva]');
+      const temp = t ? t.textContent.trim() : '';
+      saudacao.textContent = /\d/.test(temp) ? `${oi}. Em Jataí agora, ${temp}${c && /\d/.test(c.textContent) ? `, ${c.textContent.trim()}` : ''}.` : `${oi}.`;
+      saudacao.hidden = false;
+    };
+    escreve(); setTimeout(escreve, 4000);   // a faixa atualiza o tempo ao vivo logo depois de abrir
+  }
+
+  // Os dois regimes trocando de lugar, ano a ano, conforme a linha da reforma passa pela tela
+  const regimes = $('[data-regimes]');
+  if (regimes) {
+    // parte do imposto de hoje que ainda vale, por ano (LC 214/2025)
+    const anos = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033];
+    const fed = [100, 0, 0, 0, 0, 0, 0, 0];
+    const est = [100, 100, 100, 90, 80, 70, 60, 0];
+    const ano = $('[data-regimes-ano]', regimes);
+    const vf = $('[data-regime-velho="fed"]', regimes), ve = $('[data-regime-velho="est"]', regimes);
+    const poe = (k) => { ano.textContent = anos[k]; vf.style.width = `${fed[k]}%`; ve.style.width = `${est[k]}%`; };
+    if (reduz) { poe(anos.length - 1); ano.textContent = '2026 → 2033'; }
+    else {
+      let pedido = false;
+      const quadro = () => {
+        pedido = false;
+        const r = regimes.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.6)));
+        poe(Math.min(anos.length - 1, Math.floor(p * anos.length)));
+      };
+      addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
+      quadro();
+    }
+  }
+
+  // Como começa: os cartões entram um a um e o fio vermelho liga ao próximo
+  $$('[data-comeca]').forEach((lista) => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { lista.classList.add('ligado'); io.disconnect(); } }), { threshold: 0.35 });
+    io.observe(lista);
+  });
+
+  // Termos técnicos explicados na hora (notícias e guias): a primeira vez que o termo aparece vira um botão com a definição
+  const dadosGlossario = $('#dados-glossario');
+  const prosa = $('.prosa');
+  if (dadosGlossario && prosa) {
+    const termos = JSON.parse(dadosGlossario.textContent);
+    let id = 0;
+    const balao = document.createElement('div');
+    balao.className = 'u-termo-balao'; balao.setAttribute('role', 'tooltip'); balao.id = 'u-termo-balao'; balao.hidden = true;
+    document.body.appendChild(balao);
+    let aberto = null;
+    const fecha = () => { if (aberto) aberto.setAttribute('aria-expanded', 'false'); aberto = null; balao.hidden = true; };
+    const abre = (bt) => {
+      if (aberto === bt) return fecha();
+      fecha(); aberto = bt; bt.setAttribute('aria-expanded', 'true');
+      balao.innerHTML = `<b>${bt.dataset.termo}</b>${bt.dataset.texto}`;
+      balao.hidden = false;
+      const r = bt.getBoundingClientRect();
+      const w = Math.min(320, innerWidth - 32);
+      balao.style.width = `${w}px`;
+      balao.style.left = `${Math.min(innerWidth - w - 16, Math.max(16, r.left + r.width / 2 - w / 2)) + scrollX}px`;
+      balao.style.top = `${r.bottom + scrollY + 10}px`;
+    };
+    termos.forEach((t) => {
+      const re = new RegExp(`(^|[^\\p{L}\\d])(${t.termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=[^\\p{L}\\d]|$)`, 'iu');
+      const anda = document.createTreeWalker(prosa, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => (n.parentElement.closest('a,button,h1,h2,h3,code') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      });
+      let no;
+      while ((no = anda.nextNode())) {
+        const m = re.exec(no.textContent);
+        if (!m) continue;
+        const ini = m.index + m[1].length;
+        const depois = no.splitText(ini);
+        depois.splitText(m[2].length);
+        const bt = document.createElement('button');
+        bt.type = 'button'; bt.className = 'u-termo'; bt.textContent = depois.textContent;
+        bt.dataset.termo = t.termo; bt.dataset.texto = t.texto;
+        bt.setAttribute('aria-expanded', 'false'); bt.setAttribute('aria-describedby', 'u-termo-balao');
+        bt.id = `termo-${id++}`;
+        depois.replaceWith(bt);
+        bt.addEventListener('click', (e) => { e.stopPropagation(); abre(bt); });
+        break;
+      }
+    });
+    document.addEventListener('click', (e) => { if (!balao.contains(e.target)) fecha(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecha(); });
+    addEventListener('resize', fecha);
+  }
+
+  // WhatsApp com contexto: a mensagem padrão já diz de qual página a pessoa veio
+  if (!document.body.classList.contains('u-home')) {
+    const pagina = (document.title.split('·')[0] || '').trim();
+    const padrao = 'Olá, Unitec. Vim pelo site e quero conversar com vocês.';
+    if (pagina) $$('a[data-whats]').forEach((a) => {
+      try {
+        const u = new URL(a.href);
+        if (u.searchParams.get('text') !== padrao) return;
+        u.searchParams.set('text', `Olá, Unitec. Vim pelo site, pela página "${pagina}", e quero conversar com vocês.`);
+        a.href = u.toString();
+      } catch (e) {}
+    });
   }
 
   /* ---------------- Números que contam ao aparecer (o valor final já está no HTML) ---------------- */
@@ -357,6 +563,28 @@
     }).catch(() => {});
     if (document.readyState === 'complete') setTimeout(iniciar, 120); else addEventListener('load', () => setTimeout(iniciar, 120));
   }
+
+  const telaCrede = $('[data-crede-tela]');
+  if (crede && telaCrede) {
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      modulo('relevo').then((m) => { relevoCtl = m.iniciar(crede, telaCrede); }).catch(() => {});
+    }, { rootMargin: '600px 0px' });
+    io.observe(crede);
+  }
+
+  // o mesmo relevo em outras aberturas (O que fazemos), parado no meio da leitura
+  $$('[data-relevo]').forEach((secao) => {
+    const tela = $('[data-relevo-tela]', secao);
+    if (!tela) return;
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      modulo('relevo').then((m) => { const c = m.iniciar(secao, tela); if (c) c.progresso(0.45); }).catch(() => {});
+    }, { rootMargin: '200px 0px' });
+    io.observe(secao);
+  });
 
   const mapa = $('[data-mapa]');
   const dadosMapa = $('#dados-mapa');

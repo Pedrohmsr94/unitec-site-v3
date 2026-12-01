@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="assets/css/v3-paginas.css">
 <link rel="stylesheet" href="assets/css/v3-zap.css">
 <link rel="stylesheet" href="assets/css/v3-narrativa.css">
+<link rel="stylesheet" href="assets/css/v3-detalhes.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="pg-inicio u-home">
@@ -38,6 +39,10 @@
   <symbol id="i-pausa" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></symbol>
   <symbol id="i-chuva" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M7 15.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.4A3.4 3.4 0 0 1 17 15.5z"/><path d="M8.5 18.5l-1 2M12.5 18.5l-1 2M16.5 18.5l-1 2"/></g></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8z"/><path fill="#fff" d="M10 15.1V8.9l5.2 3.1z"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></g></symbol>
+  <symbol id="i-certo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 <div class="u-faixa" data-faixa role="region" aria-label="Indicadores do dia para o produtor">
   <div class="u-faixa__janela">
@@ -68,37 +73,37 @@
 </li>
 <li class="u-faixa__item">
   <span class="u-faixa__nome">Soja Chicago</span>
-  <span class="u-faixa__valor tab" data-faixa-valor>US$ 12,73</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,97%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
+  <span class="u-faixa__valor tab" data-faixa-valor>US$ 12,73</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,18%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
 </li>
 <li class="u-faixa__item">
   <span class="u-faixa__nome">Milho Chicago</span>
-  <span class="u-faixa__valor tab" data-faixa-valor>US$ 4,61</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,82%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
+  <span class="u-faixa__valor tab" data-faixa-valor>US$ 4,61</span><span class="u-faixa__un">/bushel</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="jatai" data-lat="-17.8814" data-lon="-51.7144">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Jataí</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 37% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>24°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 49% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="rio-verde" data-lat="-17.7923" data-lon="-50.9192">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Rio Verde</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>28°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 39% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="mineiros" data-lat="-17.5654" data-lon="-52.5537">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Mineiros</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>28°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 31% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 39% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="chapadao-do-ceu" data-lat="-18.4073" data-lon="-52.5486">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Chapadão do Céu</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>27°</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
   <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
-<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 18h10</span></li></ul>
+<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h24</span></li></ul>
       <ul class="u-faixa__lista" aria-hidden="true"><li class="u-faixa__item">
   <span class="u-faixa__nome">Soja Paranaguá</span>
   <span class="u-faixa__valor tab" data-faixa-valor>R$ 165,10</span><span class="u-faixa__un">/sc 60 kg</span>  <span class="u-faixa__fonte">Cepea/Esalq, 30/11</span>
@@ -125,37 +130,37 @@
 </li>
 <li class="u-faixa__item">
   <span class="u-faixa__nome">Soja Chicago</span>
-  <span class="u-faixa__valor tab" data-faixa-valor>US$ 12,73</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,97%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
+  <span class="u-faixa__valor tab" data-faixa-valor>US$ 12,73</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,18%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
 </li>
 <li class="u-faixa__item">
   <span class="u-faixa__nome">Milho Chicago</span>
-  <span class="u-faixa__valor tab" data-faixa-valor>US$ 4,61</span><span class="u-faixa__un">/bushel</span><span class="u-faixa__var u-faixa__var--sobe tab" data-faixa-var><svg class="ico" aria-hidden="true"><use href="#i-sobe"></use></svg><span class="sr">subiu</span>0,82%</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
+  <span class="u-faixa__valor tab" data-faixa-valor>US$ 4,61</span><span class="u-faixa__un">/bushel</span>  <span class="u-faixa__fonte">CBOT, com atraso, 01/12</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="jatai" data-lat="-17.8814" data-lon="-51.7144">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Jataí</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 37% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>24°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 49% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="rio-verde" data-lat="-17.7923" data-lon="-50.9192">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Rio Verde</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>28°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 39% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="mineiros" data-lat="-17.5654" data-lon="-52.5537">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Mineiros</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>28°</span>
-  <span class="u-faixa__un" data-faixa-chuva>chuva 31% hoje</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
+  <span class="u-faixa__un" data-faixa-chuva>chuva 39% hoje</span>
 </li>
 <li class="u-faixa__item u-faixa__item--tempo" data-faixa-tempo="chapadao-do-ceu" data-lat="-18.4073" data-lon="-52.5486">
   <svg class="u-faixa__gota" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 6 1, 1 7.5, 1 10.5 a5 5 0 0 0 10 0 C 11 7.5, 6 1, 6 1 Z"/></svg>
   <span class="u-faixa__nome">Chapadão do Céu</span>
-  <span class="u-faixa__valor tab" data-faixa-temp>27°</span>
+  <span class="u-faixa__valor tab" data-faixa-temp>25°</span>
   <span class="u-faixa__un" data-faixa-chuva>chuva 33% hoje</span>
 </li>
-<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 18h10</span></li></ul>
+<li class="u-faixa__item u-faixa__item--fontes"><span class="u-faixa__fonte">Cepea/Esalq, Banco Central, CBOT com atraso e Open-Meteo · atualizado 01/12, 20h24</span></li></ul>
     </div>
   </div>
   <button class="u-faixa__pausa" type="button" data-faixa-pausa aria-pressed="false">
@@ -206,6 +211,7 @@
   </div>
 
   <div class="u-abertura__conteudo env">
+    <p class="u-saudacao" data-saudacao hidden></p>
     <h1 class="u-display u-entra" id="ab-titulo"><span class="u-l"><span style="--i: 0">Crescemos</span></span> <span class="u-l"><span style="--i: 1">junto</span></span> <span class="u-l"><span style="--i: 2">com</span></span> <b><span class="u-l"><span style="--i: 3">quem</span></span> <span class="u-l"><span style="--i: 4">produz.</span></span></b></h1>
     <p class="u-abertura__lead">Contabilidade rural em Jataí desde 1991. Organizamos os números da fazenda antes das decisões importantes, para que quem construiu e quem vai continuar decidam com clareza.</p>
     <div class="u-abertura__acoes">
@@ -213,9 +219,6 @@
     </div>
   </div>
 
-  <div class="u-cena u-cena--so-pausa env" data-cena hidden>
-    <button class="u-cena__pausa" type="button" data-cena-pausa aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pausa"></use></svg><span class="sr" data-cena-pausa-rotulo>Pausar as fotos</span></button>
-  </div>
 
   <svg class="u-selo" viewBox="0 0 200 200" role="img" aria-label="35 anos de contabilidade rural, desde 1991, em Jataí">
     <defs>
@@ -242,7 +245,7 @@
   <div class="env u-reforma__grade">
     <div class="u-reforma__texto">
       <p class="u-sobretitulo">Reforma tributária</p>
-      <h2 class="u-reforma__frase" id="reforma-titulo">A fazenda é a mesma. <b>O que cerca ela mudou.</b></h2>
+      <h2 class="u-reforma__frase" id="reforma-titulo" data-palavras>A fazenda é a mesma. <b>O que cerca ela mudou.</b></h2>
       <p class="u-lead">A maior mudança de imposto em sessenta anos chegou ao campo. Até 2033, dois regimes convivem, e cada decisão da fazenda passa a mexer no imposto de um jeito novo. Quem se organiza antes decide melhor.</p>
       <div class="u-reforma__acoes">
         <a class="btn btn--vermelho btn--grande" href="https://wa.me/556436323900?text=Ol%C3%A1%2C%20Unitec.%20Quero%20fazer%20o%20diagn%C3%B3stico%20da%20minha%20fazenda%20para%20a%20reforma%20tribut%C3%A1ria." target="_blank" rel="noopener" data-whats ><svg class="ico ico--whats" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg><span>Fazer o diagnóstico da fazenda</span></a>
@@ -276,15 +279,27 @@
       <li><b class="tab">2029 a 2032</b>ICMS cai aos poucos, o IBS sobe</li>
       <li><b class="tab">2033</b>Só o sistema novo</li>
     </ol>
+    <div class="u-regimes" data-regimes>
+      <p class="u-regimes__ano tab" aria-hidden="true"><span data-regimes-ano>2026</span></p>
+      <div class="u-regime">
+        <p class="u-regime__nome"><span>PIS e Cofins</span><span>CBS</span></p>
+        <div class="u-regime__barra" aria-hidden="true"><span class="u-regime__velho" data-regime-velho="fed"></span><span class="u-regime__novo"></span></div>
+      </div>
+      <div class="u-regime">
+        <p class="u-regime__nome"><span>ICMS e ISS</span><span>IBS</span></p>
+        <div class="u-regime__barra" aria-hidden="true"><span class="u-regime__velho" data-regime-velho="est"></span><span class="u-regime__novo"></span></div>
+      </div>
+      <p class="sr">Em 2027 a CBS substitui o PIS e a Cofins. De 2029 a 2032, o ICMS e o ISS caem para 90, 80, 70 e 60% da alíquota, e o IBS sobe na mesma medida. Em 2033, só o sistema novo.</p>
+    </div>
     <p class="u-linha-reforma__fonte">Fontes: Emenda Constitucional 132/2023 e Lei Complementar 214/2025 · Sebrae, Hábitos Financeiros 2025 · IBGE, Censo Agro</p>
   </div>
 </section>
 
 <section class="u-territorio" id="territorio" aria-labelledby="ter-titulo">
-  <svg class="u-passagem u-passagem--papel" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V30 C 900 120, 360 130, 0 60 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/></svg>
+  <svg class="u-passagem u-passagem--papel" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V30 C 900 120, 360 130, 0 60 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/><path class="u-passagem__luz" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/></svg>
   <div class="env u-territorio__grade">
     <div class="u-territorio__texto">
-      <h2 class="u-titulo" id="ter-titulo">Do sudoeste goiano <b>para o Brasil.</b></h2>
+      <h2 class="u-titulo" id="ter-titulo" data-palavras>Do sudoeste goiano <b>para o Brasil.</b></h2>
       <p class="u-lead">Nascemos em Jataí, o 10º município agrícola do país. Crescemos junto com os clientes e fomos com eles aonde a produção foi.</p>
       <dl class="u-numeros">
         <div class="u-numero">
@@ -336,58 +351,95 @@
   <script type="application/json" id="dados-mapa">{"viewBox": "0 0 1000 1031", "ufs": [{"uf": "AC", "nome": "Acre", "d": "M175 395l-10-3-29-14-36-31-64-8-31-12 2 5-4 2-3 0 2 3-2 2 7 6 0 2-1 0 3 5 2 8 6 3-1 4 9 8 2 4-7 9 12 0 10 3 2 3 0 3 3 1-1 6 25-1 18-15-3 5 2 3-2 3 0 31 2-2 3 3 3 1 9-4 5 1 8-1 18 2 0 4 5-1 8-4 6-8 7 1 4-5 6-3 0-2 4 0 14-11-13-6z", "cx": 90, "cy": 383}, {"uf": "AL", "nome": "Alagoas", "d": "M918 381l-2 1-4 4 1 2 28 13 4 3 3 5 3 2 2-1 2 5 4 2 4-6 23-28 5-8-10-3-4 3-3-1-5 1-9 8-7 3-6-2-1 3-8-4-4-5-3-2-3 1-3-4-7 8z", "cx": 954, "cy": 391}, {"uf": "AM", "nome": "Amazonas", "d": "M404 333l-1-4-6-7-1-4 1-4 4-4 48-106-2 0 2-4 5-3 2-4-8 4-2-1-4 2-2-1 0-5-3 1-4-3-2-4-4-2-3 1-15-9-1-2 1-4-2-2-3 4-3-3-1 1-3-4 0-3-8-8 0-4-3-3-1-16-29 0-9 22 2 4-5 2-1 2-3 1-3-1-4-8-7-1-1 1-5 3-2 2-1 6 1 2-3 7 1 2 2 1 1 4-3-3-8-2-3-7-12-10 0-2 4 1 2-2-1-2 3-6-1-1 0-3-5-7-1-8-1-1-1-7 2-2 1-5-1-3-1 0-3-10-5-4 2-3 1-6-4-2-4 0-3-4-4 0-2-1-1 2-4 0-7 4-4 0-2 1 0 7-7 6-1 1 0-3-10 8-1-1-3 1-2 3-4 0 0 4-4 1-3 6-3 1-1-2 3-3-3-4-4 0-4 3-1 2-9 2-14-13-6 1 0-14-2-4-3 0-3-10-3 2-3 4-4 0-4 5-5-4-2 1-1 3 3 3-32 0-3-2-8 2 0 17 3-1 0 1 10 0 2 1 3 4-2 4 2 2-6 1-3-3-4 3-1-1-10 2 0 20 4 4 8 5 1 3-2 3 5 7 1 4-14 82-2 3-3-3-1 2-3-2 0-3-6 0-2 1-4-1-4 6-9 0 0 1-6 1-3 2-4-1-3 1-1 2-11 5-1 3-12 7 0 3-2 6 0 4-5 5-2 8 3 7-2 4-4 1-7 4-4 9 31 12 64 8 36 31 29 14 5 1 13 6 8-5 3-4-1-2 12 0 6 4 1-3 2-1 4 1 0-4 1 1 3-2 2 0 2 5 5-6 0-3 3-3 5 1 8-3 0 2 4-1 0-6 6-5-2-2 1-4 2-1 2 1 4-9 20 0 4 3 1 4 4 4 1-1 3 1 1 7 1-2 2 0 2 6 2 0 1 2 2-1 2-3 3-1 3 3 81 0 3-2-3-1 4-16-3-7 5-5 0-5 1-3z", "cx": 238, "cy": 249}, {"uf": "AP", "nome": "Amapá", "d": "M595 83l-7-19-4-16 1-11-2-1-4-9-9-7 0 12-3 3-15 22 1 1-6 15-9 8-10 1 2-2-3-3-4 3-7-2 0-2-4 4-7 2-6-1-7-4-1-3-3 1 3 6-2 4 2 2 0 5 9 1 7 4 1 3 14 4 0 3 2 0 1 8 8 6-2 8 6 14 7 5-1 4 2 3 2-1 1 8 1-1 1 6 3 2 5 1 0 1 4-2 2 1 3-1 2-2 0-7 12-18 15-8 6-11 4-2 9-8-1-18-6-4-7 1-6-9zM599 82l0 2 2-1-2-1zM601 84l-2 2 2 3 3-1-1-3-2-1z", "cx": 562, "cy": 101}, {"uf": "BA", "nome": "Bahia", "d": "M884 365l-8 3 0 3-6 2 1 2-3 4-4 1-4-1-2 8-1-1-6 4-3-1 2-7-4-3 0-3-3-3-4-2 0-2-7 0-4 7-5 1-3 6-12 2-4 5-7 3-5-2 0-3-8 0-4-4-3 1-8 7 2 5 3 2-1 2 0 4-2 1-2 6-3 3-3 4-2 2-5-3-4 3-1-1-3 2 0 2-7 4-8-3-4-4-1-4 2-2-6-9-3 2 1 2-3 2 0 4-8 4-2 5-1 0-1 3-2 0-5 9 0 3 3 4 2-1 7 3-7 1 1 1-1 2 1 1-2 2 2 2-2 3 1 8 2 0 0 4 2 0-2 2-1 10 5-1-4 3-1 5 1 2 5-1 0 1-4 3 1 1-1 3 2 1-2 3-1 6 3 5 7 6-3 2-1 11 2 3-3 8 3-3 6-1 13-10 3 0 6-4 1-3 7-4 7-2 8 0 5 2-3 8 9 5 6-4 3-1 6 2 18 11 2-1 5 2 4-2 12 11 0 6 5 1 9-3 1 2 1-2 5 4 2-1 1 1 4 0 6 5 3 0 1 3-2 5-4 4-2 3-3 0-1 3 1 6-5 0-2 6 0 4-1 2 5 7 5 3 0 6 14 10 4-9 9-8-2-14 6-24 4-11-2-5-4-24 4-22-2-5 3-2-1-3 1-2-2-2 1-5 7-5 4 0 5-3 13-17 11-21-8 3-3-1-5-5 0-4-2 0-1-4-3-3 0-6 4 0 2 2 4-2-1-7 3-3-1-8-3-3-3 0-1-8 1-2-5-3-3-11-2 1-3-2 1-2-2-1-1 3-6-5-3 1-7-3-1-3-2-1z", "cx": 823, "cy": 469}, {"uf": "CE", "nome": "Ceará", "d": "M858 214l-24 2 1 4-4 8 3 1 0 3-2 1 1 4 3 0 0 7 3 6-3 10 1 3-2 5 5 6 4 2 0 23 5 17 9 3-4 14 2 1 5-1 2 1 11-1 5 4 2 0 0 2 8 4 1 4 2-1 2 1 6-6 4-8-3-7-2-2 0-2 4-3-2-3 4-7-1-3 4-7 3 1 3-4 3-5-1-2 5-4 7-16 9-2-1-4-7-2-14-13-8-11-5 0-16-13-17-9-11-1z", "cx": 877, "cy": 274}, {"uf": "DF", "nome": "Distrito Federal", "d": "M663 563l18 0-2-1 0-3 2-4 0-4-5-2-18 0-2 14 7 0z", "cx": 668, "cy": 556}, {"uf": "ES", "nome": "Espírito Santo", "d": "M835 666l-4 7-8 0-3 5 1 2-1 8 2 1 2 8 19 5 5-11 5-3 5-6 8-19 6-4 3-10-1-15 2-10-18-11-4-1-4 3-3-1-3 1 4 3-7 1-3 4-1 4 4 0 0 5 2 1 1 3-8 0 0 1 4 3 0 3 3 2 0 10-5 4-1 6-2 1z", "cx": 850, "cy": 657}, {"uf": "GO", "nome": "Goiás", "d": "M657 553l1-4 18 0 5 2 0 4-2 4 0 3 2 1 4-3 9-1-2-7-2-1 0-4 3-1-3-5 1-4 1-1 6 2 3-1-1-6 1-3 5 3 0 2 4 1 3-2 1-11 3-2-7-6-3-5 1-6 2-3-2-1 1-3-1-1 4-3 0-1-5 1-1-2 1-5 4-3-6 2-1-5-1 4-8 0-3 3-13 5-5-4-2 3 1 4-2 2-3-4-4 0-3-2-2 2 0-4-8 3-1-4-2 5 0-5-1-3-6-5-3 4-3-5-3 3-4 10-24-13 5-10-8 7-4 17-4 6-2 4-1 1 1 10-2 1-2 7 1 3-4 11-4 3-2-2-5 2-3 3-1 8-2 2 0 3-3 4-3 2-6 0-3 5-8 6 1 6-3 2 1 1-3 3-5 3-1 6-4 5 0 11 1 2 3 7-2 1 1 6 7 0 2 2-6 4 6 4 6 0 5 4 3 0 3 3 25 9 4 5 3 0-1-1 1-3 2-4 5-2 2-5 5-6 5 0 1-2 6 1 8-3 3 3 4-6 4 0 4-3 14 2 2-1 8 4 5-2 4-3 0-2 8-5-2-6 3-5-1-2-4 0-2-2 1-4 9-9-2-3 0-4-5-4-1-3 3-6 1-5-25 0 1-10z", "cx": 622, "cy": 563}, {"uf": "MA", "nome": "Maranhão", "d": "M663 266l-19 15 4-1 1-3 5-1 4 2 7 0 3 4 6 2 2 4 3 16-4 21-3 3-2 1 2 3 3-1 1 2-2 3 2 0 12 16 11-4 2 2 1 3-2 6-6 1-3 6 0 7-4 6 3 0 3 4 0 2 2 3 3 0 2 4-2 5 3 1 2 8 3 2 8 0 0 2 2 0 2-8 0-10 2-2-3-4-3-11 2-4 2-1 7-15 3-13 3-2 9-3 4-3 4 1 3-5 6-3 5-8 10-3 3 1 4 3 12-2 2-3 2-10-5-4-2-6 0-7 7-8 1-4-4-13 3-5-3-3-1-4 7-9 1-5 5-7 0 1 7-1 2-4 4-2 4-6 0-2 0-5-10-1-1 2-6-1-21-10-5 1 1 3-2-2-1 3-3 0-1-2 2-1 2-3-4 0-1 3-2 0 0 3-8 6-3 0 6-5 0-4-7 2-3 12-3 3-3-1 1-6 7-12-3-5-5 4 5-7-2 0 2-1-2-3 1-2-2-1-4 0 1-1-2-1 4-2-2-2-4 2 0-5-2 4-1-2-5 0-2 3-2-1 1-6-4 3-1-4-5-1-3-2-1 0 0-4-3 4-1-4-4 6 2 2-2 3 0 4-1 3-3 0 0 2 3 1-2 8-3 3-3 9-2 1-2 3 2 2-2 2 0 5-4 6-3 2 0 2-2 2-2 8-6 7-1 3-6 9-5 1-5 5zM753 211l-3 3-1 4 2 1 2-2 0-6zM741 173l-2 1 1 2 3-2-2-1z", "cx": 732, "cy": 274}, {"uf": "MG", "nome": "Minas Gerais", "d": "M671 624l-7 4-8-4-2 1-14-2-4 3-4 0-4 6-3-3-8 3-6-1-1 2-5 0-5 6-2 5-5 2-2 4-1 3 1 1-3 0 0 3-2 3 1 10 14-8 3 2 7 2 20 1-1 4 1 4 2 1 3-4 2 0 1 6 2 1 0-4 1-3 16-1 0-2 3 3 3-3 2 2 1-4 5 2 4-2 7 7-2 5 4 3 1 4-2 1-1 3 3 9 3 5-1 1 7-1 3 0 3 3-1 4-3 5 1 4-2 3 3 1-3 5 2 3 5 2 1 4-2 1 4 2-1 1 0 3 13-1 4-3-3-1 3-2-1-1 1-1 1 2 4-2 3 2 7-4 11-3 6-4 5 1 12-6 9 0 2-1 5 0 0 2 23-10-3-3 3-3 1-9 3-3-2-2 5-1 3-4 1-8-1-2 3-5 8 0 3-7 3-1 1-6 5-4 0-10-3-2 0-3-4-3 0-1 8 0-1-3-2-1 0-5-4 0 1-4 3-4 7-1-4-3 3-1 3 1 4-3 8 2 0-6-5-3-5-7 1-2 0-4 2-6 5 0-1-6 1-3 3 0 2-3 4-4 2-5-1-3-3 0-6-5-4 0-1-1-2 1-5-4-1 2-1-2-9 3-5-1 0-6-12-11-4 2-5-2-2 1-18-11-6-2-3 1-6 4-9-5 3-8-5-2-8 0-7 2-7 4-1 3-6 4-3 0-13 10-6 1-3 3 3-8-2-3-3 2-4-1 0-2-5-3-1 3 1 6-3 1-6-2-1 1-1 4 3 5-3 1 0 4 2 1 2 7-9 1-4 3-1 5-3 6 1 3 5 4 0 4 2 3-9 9-1 4 2 2 4 0 1 2-3 5 2 6-8 5 0 2-2 1z", "cx": 748, "cy": 627}, {"uf": "MS", "nome": "Mato Grosso do Sul", "d": "M525 615l-2 1-3-2-4 1-5-2 3-6 4-1 0-11-3 1-6 5-1 4-6 1-5-5-6 1-3 3-7 1-9-5-3-3-10-3-1-2-10 4-7 0-11 12-8 3-4-2-4-7-1 2 6 13 3 3-3 0-5 18 1 3-2 0-8 19 7 6-8 5 2 6 2 1 0 5 3 3-2 2 3 1-2 1 2 2 0 10-3 6 2 3-2 4 1 1-2 6 6 1 4-1 7 4 7 0 5 2 7-3 2-3 3 0 1 2 4 3 9 0 6 11-1 4 4 14-2 3 1 4 2 2 0 5 1 2 9 0 10-4 6 3 4 3 3-2 5-14 5-2 6-13 7-4 5-5 15-9 11-14-2-3 4-2 3-4-1-4 7-6-1-5 2-4 6-7 6-2 3-5-1-10 2-3 0-3-4-5-25-9-3-3-3 0-5-4-6 0-3-1-3-3 6-4-2-2-7 0-1-6 2-1-9-1z", "cx": 488, "cy": 676}, {"uf": "MT", "nome": "Mato Grosso", "d": "M452 388l-10-1-2 1-2-4-6-2 0-2-4-5-5-2 0-1-5-1-2-10 1-5-5-6-1-8-5-7-2-1-1 2 0 5-5 5 3 7-4 16 3 1-3 2-81 0 3 3-2 5 1 4-3 0 4 10-2 2 1 4-2 5 1 7 3 3-1 9-2 6 28 0 2 2 10 1 2 6 0 2-5 4 0 7 3 2 3 9 3 2-5 7-2 1-2 9-4 3-3 10-6 3-2 3 6 3 0 4 2 1-2 3 0 6 5 8 1 12-9 0 9 10 1 21 45 2 3-2-1 7-2 2-1 9 2 3 0 3 4 5 6 4 3-2 5 5 2 5 4 2 8-3 11-12 7 0 10-4 1 2 10 3 3 3 9 5 7-1 3-3 6-1 5 5 6-1 1-4 6-5 3-1 0 11-4 1-3 6 5 2 4-1 3 2 2-1 9 1-3-7-1-2 0-11 4-5 1-6 5-3 3-3-1-1 3-2-1-6 8-6 3-5 6 0 3-2 3-4 0-3 2-2 1-8 3-3 5-2 2 2 4-3 4-11-1-3 2-7 2-1-1-10 1-1 2-4 4-6 2-12-3-1-1-4 1-6 0-6-1 0 1-9-2-4 1-4-2-1 4-12 0-11 4-8 1-5 4-9-154-11z", "cx": 461, "cy": 481}, {"uf": "PA", "nome": "Pará", "d": "M658 269l10-8 5-1 6-9 1-3 6-7 2-8 2-2 0-2 3-2 4-6 0-5 2-2-2-2 2-3 2-1 3-9 3-3 2-8-3-1 0-2 3 0 1-3 0-4 2-3-2-2 3-4-1-3-3 2 0-5-3 3-4 0 0-4-1 2-3 1 0-5-4 2-1-3-3 3-1-4-2 2-1-3-1 2-1-2-5-2-1 2-1-2-1 4-2-4-1 3 0-3-8-1-1 3-2 0-6 7-3-1-2-1-1-3 4-12-2-2-12 0-7-2-5 1-2-1 2-3 0-2-6-1-2-2 5-5-2-2-8 3-7-1 0-1 3-4-1-3-4-1-4 2-6 11-15 8-12 18 0 7-2 2-3 1-2-1-4 2 0-1-5-1-3-2-1-6-1 1-1-8-2 1-2-3 1-4-7-5-6-14 2-8-8-6-1-8-2 0 0-3-14-4-1-3-7-4-9-1 0-5-2-2 2-4-5-10-10 2-1 2-9 1-5-4-6 7 3 1 2 4 1 5-2 2-11-3-7 0-2 2-3-2-3 1-2-3-4 2-1-1-4 2 0 3-3 3-6-1 0 1-5 0 0 5-8-2-2 2-3 1 1 2-1 3-5-1-1 2-2 1-2-1 1 41 3 3 0 4 8 8 0 3 7 6 3-4 2 2-1 4 1 2 15 9 3-1 4 2 2 4 4 3 3-1 0 5 2 1 4-2 2 1 8-4-2 4-5 3-2 4 2 0-14 32-34 74-4 4-1 4 1 4 6 7 1 4 2 2 5 7 1 8 5 6-1 5 2 10 5 1 0 1 5 2 4 5 0 2 6 2 2 4 2-1 164 12 5-14 9-12 3 0 9-17 2-11-5-3-1-5 5-8-1-7 14-7 1-5 3-3 4 0-2-4 4-3-1-2 2-2-1-2 0-3 3-1 1-3-5-2-1-3-6 1-4-2 14-12z", "cx": 534, "cy": 245}, {"uf": "PB", "nome": "Paraíba", "d": "M929 337l8-5 7 3 0 2-5 4 1 4-5 4 5 2 0 4 5 4 8-5 2-5 3-1 1-2 4 0 1-2 5 2 9-3 4-2 0-4 6-2 3 0 8 4 1-8-4-20-5 1-13-2-8 1-3-2-3 0-2-1 0-2-1 0-4 2-1 3 2 3-2 0 0 6-3 2-3 0 1-2-3-3-3 2-1-2-6 3-2-4-4 1 2-9 6-6-1-3-2 0-6 3-5 1-6 6-5 3-4-1-4-3 0-1-3 0 1 2-4 7 2 3-4 3 0 2 2 2 1 3 2 2 0 2-4 8 3 3 6-2 4 4 2 0 9-4 5-5z", "cx": 948, "cy": 327}, {"uf": "PE", "nome": "Pernambuco", "d": "M833 369l6 0 0 2 7 5 0 3 4 3-2 7 3 1 6-4 1 1 2-8 4 1 4-1 3-4-1-2 6-2 0-3 8-3 2 1 1 3 7 3 3-1 6 5 1-3 2 1-1 2 3 2 2-1 2 9 8-6 5-7 3 4 3-1 3 2 4 5 6 4 2 0 1-3 6 2 9-4 7-7 5-1 3 1 4-3 10 3 8-25 0-11-8-4-3 0-6 2 0 4-4 2-9 3-5-2-1 2-4 0-1 2-3 1-2 5-8 5-5-4 0-4-5-2 5-4-1-4 5-4 0-2-7-3-4 2-9 8-9 4-2 0-4-4-6 2-3-3-6 6-2-1-2 1-1-4-8-4 0-2-2 0-5-4-11 1-2-1-5 1-2-1-1 2-4 2 2 5-1 2 3 2-1 7-8 9-2-1-5 6-4 2z", "cx": 918, "cy": 359}, {"uf": "PI", "nome": "Piauí", "d": "M848 357l4-4 1-3 0-4-3-2 1-2-2-5 4-2 5-16-9-3-5-17 0-23-4-2-5-6 2-5-1-3 3-10-3-6 0-7-3 0-1-4 2-1 0-3-3-1 4-8 0-2-10-3-4-3 0 6-4 6-4 2-2 4-7 1 0-1-5 7-1 5-7 9 1 4 3 3-3 5 4 13-1 4-7 8 0 7 2 6 5 4-2 10-2 3-12 2-4-3-3-1-10 3-5 8-6 3-3 5-4-1-4 3-9 3-3 2-3 13-7 15-2 1-2 4 3 11 3 4-2 2 0 10-2 8-2 0 2 3 1-2 4-1 0-2 3-2 6 9-2 2 1 4 4 4 8 3 7-4 0-2 3-2 1 1 4-3 5 3 8-9 2-6 2-1 0-4 1-2-3-2-2-5 2-3 9-5 4 4 8 0 0 3 5 2 7-3 4-5 7-1 4 0 4-5 0-2 5-1 4-7 5-2 5-6 2 1 4-5z", "cx": 792, "cy": 334}, {"uf": "PR", "nome": "Paraná", "d": "M634 791l-4 0 1-9-2-3 0-2-4-3-3-5 1-1-1-14-3-3-8-6-4 1-10-2-5 2-4-4-9-4-11 0-8-3-2 0-2 3-9-1-1-1-4 1-5-1-15 8-6 13-5 2-3 11-7 8 2 5-5 18 1 3-5 8 1 4 4 1 3-2 4 0 0-1 8 4 0 8 3 1 2 6 8 0 8 3 8 0 23 6 8 0 2 3 1-1 4-1-2-6 2-3 4-2 4 2 5-3 4-5 5 3 2-2 9 0 8 5 6-2 4-3 16-1 3-7 10-11-4-8-2 1-2-2-4 3-1-2 1-7-1-2-14 0z", "cx": 571, "cy": 790}, {"uf": "RJ", "nome": "Rio de Janeiro", "d": "M749 745l-4 2-1 4-1 1 4 5 3-1 2-1-3-3-2 0 1-4 8-3 0 3 5 0 7-3 8 3 7-1 4-2-3-3 1-2 5-1-2 7 27-1 2-3 0-7 7-6 18-8 0-3-2-11 3-5-19-5-2-8-2-1-3 4-5 1 2 2-3 3-1 9-3 3 3 3-23 10 0-2-5 0-2 1-9 0-12 6-5-1-6 4-3 0 4 6 10 0 2 1-4 5-4 0-4 2zM756 753l6-2-3-2-3 2 0 2zM771 749l-5-1 0 1 8-1-3 1z", "cx": 799, "cy": 726}, {"uf": "RN", "nome": "Rio Grande do Norte", "d": "M957 308l5-2 0 2 2 1 3 0 3 2 8-1 13 2 5-1-8-26-6-9-10-3-21 1-6-5-5 1-3-3-9 2-7 16-5 4 1 2-3 5-3 4-3-1-4 7 0 1 3 0 0 1 4 3 4 1 5-3 6-6 5-1 6-3 2 0 1 3-6 6-2 9 4-1 2 4 6-3 1 2 3-2 3 3-1 2 3 0 3-2 0-6 2 0-2-3 1-3z", "cx": 952, "cy": 294}, {"uf": "RO", "nome": "Rondônia", "d": "M295 486l4 1 1-1 3 1 0 3 8 7 6-1 2 1 6-1 1 1 5-1 8 5 2-3 6-3 3-10 4-3 2-9 2-1 5-7-3-2-3-9-3-2 0-7 5-4 0-2-2-6-10-1-2-2-28 0 2-6 1-9-3-3-1-7 2-5-1-4 2-2-4-10 3 0-1-4 2-5-6-6-3 1-2 3-2 1-1-2-2 0-2-6-2 0-1 2-1-7-3-1-1 1-4-4-1-4-4-3-20 0-4 9-2-1-2 1-1 4 2 2-6 5 0 6-4 1 0-2-8 3-5-1-3 3 0 3-5 6-2-5-2 0-3 2-1-1 0 4-4-1-2 1-1 3-6-4-12 0 1 2-3 4-8 5 5 2 12-3 4 0 3-1 8 2 3-4 2 1 2 4-1 2 1 7-4 7 1 4 2 2-1 3 2 2 1 3-3 4 1 9 3 1 0 6 3-1 2 7 4 1 4 2 0 2 5 1 0 3 2 3 12 2 2-2 5 0 10 6 5-1 2 6 3 0 3 4 3-1 1 2 5 2z", "cx": 284, "cy": 428}, {"uf": "RR", "nome": "Roraima", "d": "M250 47l2 4-3 7 5 7 1 4-2 4 15 3 2-2 1 2 0 5 2 1 4 0 3 4 4 0 4 2-1 6-2 3 5 4 3 10 1 0 1 3-1 5-2 2 1 7 1 1 1 8 5 7 0 3 1 1-3 6 1 2-2 2-4-1 0 2 12 10 3 7 8 2 3 3-1-4-2-1-1-2 3-7-1-2 1-6 2-2 5-3 1-1 7 1 4 8 3 1 3-1 1-2 5-2-2-4 9-22 29 0-1-28-8-1-7-9-4-1 1-3-3 0 1-11-3-1-4-10 2-14 3-3 0-4-2-2 6-4 3-5-5-7 0-3 1-2-1-2-11-2 3-5 2-10-4-2-1-2-2-1-2 2-10-1 3 7-4 6-5 2-2 4-3 1-4-2-2 4-2-1-3 5-4 0-3 2-4 0-4 3-6-3-4 2 0 1-5 1-1 3 1 3 0 3-2-1-4 3-3-2 1-2-4-1 0-4-6 0 1 1-3 2-4-5-1 3-5 0-1 1-6-7-10 1-5-5-1 3 9 10 4 3 3 5z", "cx": 321, "cy": 84}, {"uf": "RS", "nome": "Rio Grande do Sul", "d": "M511 984l6 3 2 8 5 4 7 3 5-2 0-2 5-1 2-2-3-1 3-5 2 0-1 4 2 4-1 5-2 5-3 2-4-3-4 0-1 5-2 3-2-1-3 5 1 5-2 2-1 4 4 2 15-12 4-5 9-20 5-5-1-6-3-2 2-4 3 0 3-10 8-1 0-4 4-1-1-3 1-3 2 0 0-6 1 0 2-4 3-1-2-4-3-2 1-5 2 4 4 2 0 3 3 2 1-3 6-1 1-3 2 2-1 6-3-3 1 9-2 3-6 2 1 3-6 3 1 4-2 5-4 1-1-1-6 8-5 1-1 1-5 0 2 2-2 6 6-6 11-6 15-14 13-18 8-19 7-12-6-3-4 1 2 3-3-2 1-2 3-1 1-3 1-9 2 0 2-3 2 1-1-3-6-2-3 1-14-2-11-14-13-8-2-2-5 1-4-4-6-2-1-1-1 1-2-1-1-2-7 2-4-3-3 1-1-3-8 3 1-2-2 0-3 2-12-1-4 4-2-1-2 5-3-2-2 2-3 0-1 2-5 0-6 8-4 0-6 6-8 5 2 2 0 2-4-1-1 3-4 1 1 1-5 6-3 0-3 8-4 1-2 4-8 10-4 3-3 0-2 3 0 2-7 6 1 2 9 1 3-5 6-1 5 3 3 5 9 6 1 3 3 2 1 8 3-1 6-3 2-3 6 5 2 6 5 2 1-1 5 4 6 0 3 6 10 7 3 1z", "cx": 527, "cy": 924}, {"uf": "SC", "nome": "Santa Catarina", "d": "M550 838l-7-2-12 0-4-3-8 0-2 9 1 9-4 6 9 1 3-2 2 0-1 2 8-3 1 3 3-1 4 3 7-2 0 2 3 1 1-1 1 1 6 2 4 4 5-1 2 2 13 8 11 14 14 2 3-1 6 2 1 3-2-1-2 3-2 0-1 9-1 3-3 1-1 2 3 2-2-3 4-1 6 3 9-10 16-12 3-14 7-13-1-2-3 1-2-3 0-3 3 0-1-2-2 1-1-9-1-3 5-13-2-1-1-5-16 1-4 3-6 2-8-5-9 0-2 2-5-3-4 5-5 3-4-2-4 2-2 3 2 6-4 1-1 1-2-3-8 0-9-3-7-1z", "cx": 600, "cy": 859}, {"uf": "SE", "nome": "Sergipe", "d": "M946 407l-1-3-4-3-20-10-3 0-1 2 1 8 3 0 3 3 1 8-3 3 1 7-4 2-2-2-4 0-1 3 1 3 3 3 1 4 2 0 0 4 5 5 3 1 8-3 13-19 11-6-4-2-2-5-2 1-5-4z", "cx": 933, "cy": 419}, {"uf": "SP", "nome": "São Paulo", "d": "M697 716l3-5 1-4-3-3-3 0-7 1 1-1-3-5-3-9 1-3 2-1-1-4-4-3 2-5-7-7-4 2-5-2-1 4-2-2-3 3-3-3 0 2-16 1-1 3 0 4-2-1-1-6-2 0-3 4-2-1-1-4 1-4-20-1-7-2-3-2-11 6-6 7-6 2-6 7-2 4 1 5-7 6 1 4-3 4-4 2 2 3-9 12-17 11-1 2 4-1 5 1 4-1 1 1 9 1 2-3 10 3 11 0 9 4 4 4 5-2 10 2 4-1 8 6 3 3 1 14-1 1 3 5 4 3 0 2 2 3-1 9 2 1 16-1 1 2-1 7 1 2 4-3 2 2 2-1 4 8 4-4 0-3 5-4 26-20 9-4 4 0 2-3 7-3 8 1 1 1 3-1-1-4 9-4 4-4 2 1 3 0-4-5 1-1 1-4 8-4 4 0 4-5-2-1-10 0-4-6-8 3-7 4-3-2-4 2-1-2-1 1 1 1-3 2 3 1-4 3-13 1 0-3 1-1-4-2 2-1-1-4-5-2-2-3 3-5-3-1 2-3-1-4zM732 770l2-2-3-2-3 6 5-1-1-1z", "cx": 644, "cy": 728}, {"uf": "TO", "nome": "Tocantins", "d": "M678 309l1-5-3-16-2-4-6-2-3-4-7 0-4-2-5 1-1 3-4 1 4 2 6-1 1 3 5 2-1 3-3 1 0 3 1 2-2 2 1 2-4 3 2 4-4 0-3 3-1 5-14 7 1 7-5 8 1 5 5 3-4 16-7 12-3 0-9 12-1 6-8 17-1 5-4 8 0 11-4 12 2 1-1 4 2 4-1 9 1 0 0 6-1 6 1 4 3 1 2-5 8-7-5 10 24 13 4-10 3-3 3 5 3-4 7 8 0 5 2-5 1 4 8-3 0 4 2-2 3 2 4 0 3 4 2-2-1-4 2-3 5 4 13-5 3-3 8 0 1-4 1 5 6-2-5 1 1-10 2-2-2 0 0-4-2 0-1-8 2-3-2-2 2-2-1-1 1-2-1-1 7-1-7-3-2 1-3-4 0-3 5-9 2 0 1-3 1 0 2-5 8-4 0-4 3-2-1-2 0 2-4 1-1 2-2-5-8 0-3-2-2-8-3-1 2-5-2-4-3 0-2-3 0-2-3-4-3 0 4-6 0-7 3-6 6-1 2-6-3-5-11 4-12-16-2 0 2-3-1-2-3 1-2-3 2-1 3-3 3-16z", "cx": 655, "cy": 407}], "atendidos": ["GO", "MT", "MS", "TO", "PA", "MG", "SP"], "jatai": [568, 612]}</script>
 </section>
 
-<section class="u-crenca" id="o-que-acreditamos" aria-labelledby="crenca-titulo">
-  <svg class="u-passagem u-passagem--marinho" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V80 C 1000 140, 420 20, 0 30 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 30 C 420 20, 1000 140, 1440 80"/></svg>
-  <div class="env u-crenca__grade">
-    <div class="u-crenca__tese">
-      <p class="u-sobretitulo">O que a Unitec acredita</p>
-      <h2 class="u-crenca__frase" id="crenca-titulo">A contabilidade que só olha para trás <b>chega depois.</b></h2>
-      <p class="u-lead">Registrar o que aconteceu é obrigação. Decidir o que vai acontecer é gestão. A Unitec entra antes: antes de comprar a terra, de vender a safra, de pegar o crédito, de passar a área para os filhos. Quem decide continua sendo a família.</p>
+<section class="u-crede" id="o-que-acreditamos" data-crede aria-labelledby="crede-titulo">
+  <div class="u-crede__palco" data-crede-palco>
+    <canvas class="u-crede__tela" data-crede-tela aria-hidden="true"></canvas>
+    <div class="u-crede__veu" aria-hidden="true"></div>
+    <div class="env u-crede__conteudo">
+      <p class="u-crede__sobre"><span class="u-crede__sobre-linha" aria-hidden="true"></span>O que a Unitec acredita</p>
+      <h2 class="sr" id="crede-titulo">O que a Unitec acredita</h2>
+      <ol class="u-crede__frases">
+        <li class="u-crede__frase" data-crede-frase>
+          <span class="u-crede__n tab" aria-hidden="true">01</span>
+          <p class="u-crede__grande" data-palavras>Quem organiza melhor, <b>decide melhor.</b></p>
+          <p class="u-crede__apoio">Os números da fazenda em ordem antes da hora de decidir: comprar a terra, vender a safra, pegar o crédito.</p>
+        </li>
+        <li class="u-crede__frase" data-crede-frase>
+          <span class="u-crede__n tab" aria-hidden="true">02</span>
+          <p class="u-crede__grande" data-palavras>Decisões melhores geram <b>negócios melhores.</b></p>
+          <p class="u-crede__apoio">Custo por hectare, o imposto de cada caminho e o caixa de cada escolha, lado a lado, antes de assinar.</p>
+        </li>
+        <li class="u-crede__frase" data-crede-frase>
+          <span class="u-crede__n tab" aria-hidden="true">03</span>
+          <p class="u-crede__grande" data-palavras>Negócios bem decididos <b>atravessam gerações.</b></p>
+          <p class="u-crede__apoio">Quem construiu e quem vai continuar sentam na mesma mesa, com o mesmo número. A família segue no controle.</p>
+        </li>
+        <li class="u-crede__frase u-crede__frase--fim" data-crede-frase>
+          <div class="u-crede__u" aria-hidden="true"><svg class="u-simbolo" viewBox="0 0 222 255" aria-hidden="true" focusable="false">
+<path class="u-simbolo__marinho" fill-rule="evenodd" pathLength="1" d="M112.0 252.6 111.8 252.4 108.5 252.6 107.8 252.1 97.8 251.9 95.0 251.1 91.2 250.9 87.8 249.9 86.2 249.9 83.5 248.9 82.0 248.9 79.8 247.9 78.5 247.9 77.2 247.1 75.5 246.9 73.5 245.9 72.5 245.9 70.8 244.9 69.8 244.9 68.2 243.9 67.5 243.9 66.5 243.1 65.0 242.9 64.2 242.1 63.0 241.9 59.0 239.9 58.2 239.1 57.2 238.9 56.5 238.1 55.0 237.6 54.8 237.1 53.8 236.9 46.2 231.9 42.8 229.1 37.2 224.1 36.2 223.6 31.9 219.2 24.9 211.0 24.6 210.2 18.9 202.5 17.9 200.2 15.1 196.0 11.1 188.0 10.9 186.8 9.9 185.0 9.9 184.2 8.9 182.8 7.6 178.5 6.9 177.2 6.6 175.5 5.9 174.2 5.9 173.0 4.9 170.8 4.6 168.5 3.9 167.0 3.9 165.2 2.9 162.5 2.9 160.2 1.9 156.5 1.9 154.0 0.9 147.0 0.6 138.2 -0.1 137.0 0.1 136.8 0.1 111.0 -0.1 110.8 0.6 109.5 0.6 96.5 0.9 96.2 0.9 59.5 1.1 59.2 1.1 25.2 0.9 24.5 1.4 23.2 1.4 6.2 1.9 4.8 3.8 2.9 4.8 2.6 7.2 2.9 9.2 3.9 11.2 5.6 13.5 6.9 24.8 15.9 28.4 19.5 28.9 20.8 28.9 32.8 28.4 34.2 28.4 45.5 28.6 46.2 28.1 47.2 28.1 57.2 27.9 57.5 27.9 76.5 27.4 78.0 27.4 89.8 27.1 90.0 27.1 122.0 27.6 123.8 27.4 124.0 27.4 129.5 27.9 131.0 28.1 142.5 28.6 143.8 28.4 144.5 28.9 146.0 28.9 149.8 29.1 151.8 29.6 152.5 29.9 156.5 30.6 158.5 30.9 161.0 31.9 163.5 31.9 164.5 32.9 166.5 32.9 167.5 33.6 168.8 33.9 170.2 34.9 171.8 34.9 172.8 35.9 174.2 35.9 175.0 38.1 179.5 38.9 180.2 39.1 181.2 45.1 190.5 46.9 192.2 49.9 196.2 54.2 200.9 63.5 208.6 64.2 208.9 67.8 211.6 68.8 211.9 69.5 212.6 74.0 214.9 74.8 215.6 76.0 215.9 82.0 218.9 83.0 218.9 84.0 219.6 85.8 219.9 87.0 220.6 89.0 220.9 91.5 221.9 93.0 221.9 96.0 222.9 98.0 222.9 103.0 223.9 118.8 223.9 120.8 223.6 121.5 223.1 126.8 222.6 127.5 222.1 130.0 221.9 132.5 220.9 134.5 220.6 135.8 219.9 136.8 219.9 148.5 214.6 149.2 213.9 150.2 213.6 154.2 210.9 154.8 210.9 159.5 207.1 160.2 206.9 169.6 198.2 177.6 188.5 180.9 183.5 180.9 183.0 181.6 182.2 182.9 179.5 183.6 178.8 185.9 174.0 186.1 172.8 186.9 171.8 186.9 171.0 187.6 170.0 187.9 168.5 188.9 166.5 188.9 165.5 189.9 163.5 189.9 162.2 190.6 160.8 191.1 156.5 191.9 154.8 191.9 152.2 192.9 146.8 192.9 142.2 193.4 141.2 193.1 139.5 193.6 138.8 193.9 126.2 194.4 124.8 194.4 118.0 194.6 117.8 194.6 105.5 194.9 105.2 194.6 46.0 194.1 45.2 194.4 44.5 194.4 30.2 194.1 29.5 194.6 28.8 194.6 21.2 194.9 20.5 200.0 15.9 214.5 5.1 217.0 4.1 218.8 4.1 220.2 4.9 221.9 6.5 221.9 69.2 221.6 69.5 221.6 130.5 221.9 131.0 221.1 132.0 221.1 138.0 220.9 138.2 220.9 143.2 220.6 143.5 220.9 145.2 220.4 146.2 219.9 154.0 218.9 158.0 218.9 160.0 217.9 163.5 217.9 165.0 217.1 166.8 216.9 169.2 215.9 171.8 215.9 173.0 214.9 175.0 214.9 176.2 212.9 181.0 212.9 182.0 211.9 183.5 211.6 185.0 209.9 188.2 209.9 189.0 206.6 195.5 205.1 197.8 204.9 198.8 204.1 199.5 203.9 200.5 198.9 208.0 193.9 214.5 181.5 226.9 176.5 230.9 175.8 231.1 173.8 232.9 173.2 232.9 172.2 233.9 171.8 233.9 170.8 234.9 170.2 234.9 169.2 235.9 168.2 236.1 166.2 237.6 165.2 237.9 164.5 238.6 163.0 239.1 162.8 239.6 158.2 241.9 157.5 241.9 152.0 244.6 149.8 245.1 148.8 245.9 147.8 245.9 145.8 246.9 144.0 247.1 142.8 247.9 141.5 247.9 139.2 248.9 137.8 248.9 136.0 249.6 132.0 250.1 130.0 250.9 126.0 251.1 123.5 251.9 113.8 252.1 112.0 252.6Z M116.5 212.9 105.2 212.9 103.8 212.4 98.0 211.9 94.8 210.9 93.2 210.9 91.8 210.1 89.8 209.9 84.8 207.9 84.0 207.9 83.0 207.1 81.8 206.9 80.2 205.9 79.5 205.9 77.5 204.9 76.8 204.1 75.8 203.9 75.0 203.1 72.0 201.6 71.8 201.1 70.5 200.6 63.2 194.9 57.9 189.5 53.9 184.5 48.1 175.2 46.9 172.8 46.9 172.0 44.9 168.2 44.6 166.8 43.9 165.8 43.9 164.8 43.1 163.5 42.6 160.8 41.1 156.5 40.9 154.0 39.9 150.5 39.9 148.2 38.9 143.8 38.9 138.0 38.6 137.8 38.9 46.0 39.4 44.5 39.4 30.2 39.1 30.0 39.9 28.0 42.5 25.9 44.5 25.9 47.2 27.1 50.5 29.9 51.2 30.1 57.5 34.9 58.0 35.6 63.5 39.9 65.9 42.8 65.9 132.5 66.1 132.8 66.1 137.5 66.6 138.5 66.4 140.2 66.9 141.8 67.1 147.5 67.6 148.5 67.9 151.0 68.6 152.2 70.1 157.0 71.9 160.5 74.9 164.8 74.9 165.2 77.9 169.0 81.5 172.9 86.2 176.6 91.0 179.6 96.0 181.9 97.0 181.9 99.0 182.9 100.5 182.9 102.0 183.6 106.8 183.9 108.2 184.4 112.8 184.4 114.2 183.9 117.5 183.9 120.8 182.9 123.2 182.6 124.5 181.9 125.5 181.9 127.2 180.9 128.0 180.9 129.5 179.9 130.2 179.9 131.0 179.1 133.8 177.9 140.5 172.6 143.6 169.2 147.6 163.8 150.6 158.2 150.9 156.8 151.9 155.2 151.9 154.2 152.6 153.0 152.9 151.2 153.9 149.0 153.9 147.2 154.6 145.5 154.9 141.2 155.4 140.2 155.6 137.8 155.9 50.2 156.4 48.8 156.1 44.5 156.6 43.5 160.2 39.9 176.2 27.9 178.5 26.9 180.8 26.9 182.4 28.0 183.6 29.8 183.9 30.8 183.9 57.5 183.4 59.0 183.4 80.5 183.6 81.2 183.1 82.2 182.9 141.5 182.4 142.5 181.9 149.0 180.9 152.5 180.9 154.5 180.1 156.0 179.9 158.2 179.1 159.8 178.6 162.5 177.9 163.8 177.6 165.5 176.1 168.5 175.9 170.0 172.6 176.5 171.9 177.2 171.6 178.2 167.9 184.0 162.6 190.5 158.2 194.9 152.0 199.9 146.2 203.6 143.2 204.9 142.5 205.6 141.2 205.9 139.8 206.9 139.0 206.9 135.5 208.6 134.0 208.9 131.8 209.9 129.8 210.1 128.2 210.9 126.8 210.9 123.5 211.9 117.5 212.4 116.5 212.9Z"/>
+<path class="u-simbolo__vermelho" fill-rule="evenodd" pathLength="1" d="M125.0 165.6 124.2 165.6 124.1 165.2 127.8 162.6 131.9 158.5 136.9 151.5 139.9 144.8 140.1 142.2 140.9 140.2 141.1 134.5 140.6 130.8 138.6 124.5 134.6 117.2 130.8 112.6 126.2 108.9 121.2 105.9 118.0 104.9 117.0 104.1 115.5 103.9 115.1 103.5 115.5 102.9 118.8 102.9 119.1 102.5 118.8 102.1 115.0 101.9 108.2 102.9 106.2 103.9 105.2 103.9 103.8 104.9 103.0 104.9 101.8 105.9 97.8 107.9 93.9 111.0 90.9 114.0 88.1 117.5 84.9 123.5 84.9 124.2 83.9 126.2 83.6 128.0 82.5 129.9 82.1 129.5 81.9 125.5 82.1 123.5 82.9 121.8 82.9 120.5 83.6 119.2 83.9 117.8 84.9 116.2 84.9 115.5 85.6 114.8 85.9 113.8 88.1 110.2 94.2 103.9 96.5 102.1 100.5 99.9 102.8 98.9 103.5 98.9 105.2 97.9 109.2 97.4 110.2 96.9 115.5 96.9 117.2 97.1 118.0 97.6 121.0 97.9 126.0 99.9 126.8 99.9 127.5 100.6 128.8 100.9 131.2 102.6 132.2 102.9 138.5 107.9 141.6 111.8 143.9 115.5 143.9 116.5 143.2 116.6 142.6 115.5 138.2 111.1 131.0 106.1 128.5 104.9 127.8 104.9 126.2 103.9 124.6 104.0 124.8 104.6 126.2 104.9 128.8 106.1 135.5 110.9 139.9 115.8 143.9 122.5 143.9 123.2 144.9 125.0 145.1 127.0 145.9 128.5 146.1 131.0 145.9 139.5 145.1 141.2 144.6 144.0 144.1 144.5 143.9 146.0 141.9 150.2 138.1 155.8 133.5 160.6 129.2 163.6 126.5 165.1 125.5 165.1 125.0 165.6Z M107.8 150.1 101.5 150.1 100.9 149.2 100.9 144.2 101.1 144.0 100.9 143.2 100.5 142.9 94.2 142.9 93.9 142.5 93.9 136.2 93.5 135.9 87.2 135.9 86.9 135.5 86.9 128.8 87.5 128.1 88.5 128.4 93.4 128.2 93.9 127.8 93.9 121.8 94.5 121.1 100.2 121.4 100.9 121.0 100.9 115.0 101.2 114.1 102.0 113.9 107.5 113.9 108.0 114.1 108.4 114.5 108.4 120.5 108.8 121.1 109.5 121.4 114.2 121.4 115.1 121.0 115.4 120.5 115.4 114.5 115.8 114.1 116.2 113.9 122.5 114.1 122.9 115.0 122.9 121.0 123.5 121.4 129.2 121.1 129.9 121.8 129.9 127.8 130.5 128.4 136.2 128.1 136.9 128.8 136.9 135.5 136.5 135.9 130.2 135.9 129.9 136.2 129.9 142.5 129.5 142.9 123.2 142.9 122.6 143.8 122.9 144.2 122.9 149.2 122.5 149.9 115.8 149.9 115.1 149.2 115.4 143.5 114.8 142.9 109.0 142.9 108.4 143.5 108.6 149.2 107.8 150.1Z M107.4 128.2 107.9 128.0 107.9 122.0 101.8 121.9 101.4 122.5 101.4 127.5 101.6 128.0 102.5 128.4 107.4 128.2Z M121.4 128.2 122.0 128.1 122.4 127.5 122.4 122.5 122.1 122.0 116.0 121.9 115.9 128.0 116.5 128.4 121.4 128.2Z M100.6 135.5 100.9 135.2 100.9 129.0 94.5 128.9 94.1 129.2 94.1 135.0 94.8 135.6 100.6 135.5Z M114.9 135.5 115.4 134.5 115.4 129.5 115.1 129.0 108.8 128.9 108.4 129.5 108.6 135.2 109.0 135.6 114.9 135.5Z M129.1 135.5 129.6 135.0 129.6 129.2 129.2 128.9 123.0 128.9 122.9 135.2 123.2 135.6 129.1 135.5Z M112.0 167.1 103.2 166.9 95.8 164.6 91.8 162.6 86.2 158.9 80.9 153.5 78.9 150.5 78.6 149.5 77.9 148.8 77.9 147.8 78.2 147.4 80.1 149.8 85.5 154.6 88.2 156.6 89.2 156.9 90.0 157.6 94.0 159.6 101.5 161.9 107.0 162.1 107.2 161.9 112.8 161.6 114.2 160.9 116.0 160.6 117.0 159.9 117.8 159.9 119.0 158.9 119.8 158.9 121.0 157.9 123.8 156.6 124.0 156.1 126.5 154.6 130.9 150.5 135.6 143.8 136.9 141.0 136.9 140.2 137.6 139.2 138.6 135.2 139.5 134.4 139.9 135.5 139.6 141.2 138.9 142.8 138.6 144.8 137.9 145.8 137.6 147.2 135.4 151.5 130.9 157.5 127.0 160.9 126.2 161.1 125.8 161.9 122.8 163.6 120.2 164.9 119.0 165.1 118.0 165.9 117.0 165.9 114.5 166.9 112.0 167.1Z M107.6 142.5 107.9 142.2 107.9 137.2 108.1 137.0 107.9 136.2 107.5 135.9 102.0 135.9 101.4 136.5 101.6 142.2 102.0 142.6 107.6 142.5Z M121.9 142.5 122.4 141.5 122.4 138.0 122.1 137.8 122.4 136.5 121.8 135.9 116.2 135.9 115.6 136.8 115.9 137.2 115.9 142.2 116.2 142.6 121.9 142.5Z"/>
+</svg></div>
+          <span class="u-crede__n tab" aria-hidden="true">04</span>
+          <p class="u-crede__grande" data-palavras>Organizar para decidir. <b>Decidir para perpetuar.</b></p>
+          <div class="u-crede__acoes">
+            <a class="btn btn--vermelho btn--grande" href="da-porteira-pra-dentro/"><span>Ler o manifesto</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg></a>
+            <a class="u-link u-link--claro" href="https://wa.me/556436323900?text=Ol%C3%A1%2C%20Unitec.%20Vim%20pelo%20site%20e%20quero%20conversar%20com%20voc%C3%AAs." target="_blank" rel="noopener" data-whats ><svg class="ico ico--whats" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg><span>Conversar com a Unitec</span></a>
+          </div>
+        </li>
+      </ol>
+      <div class="u-crede__regua" aria-hidden="true">
+        <span class="u-crede__regua-fio" data-crede-fio></span>
+        <ol><li>Organizar</li><li>Decidir</li><li>Proteger</li><li>Perpetuar</li></ol>
+      </div>
     </div>
-    <ul class="u-crenca__pares" aria-label="Da contabilidade que registra para a que orienta">
-      <li><s>Registrar fatos</s><b>Orientar decisões</b></li>
-      <li><s>Cumprir obrigações</s><b>Reduzir riscos antes que aconteçam</b></li>
-      <li><s>Fechar o mês</s><b>Preparar o futuro</b></li>
-      <li><s>Entregar informações</s><b>Gerar clareza</b></li>
-    </ul>
   </div>
+</section>
 
-  <div class="env u-frentes">
-    <h3 class="u-frentes__titulo">Três frentes. <b>A mesma conta da fazenda.</b></h3>
-    <ul class="u-frentes__lista">
-      <li>
-        <a class="u-frente" href="o-que-fazemos/gestao-contabil-rural/">
-          <span class="u-frente__nome">Gestão contábil rural</span>
-          <span class="u-frente__frase">O imposto e o caixa da fazenda com o número em dia, mês a mês.</span>
-          <span class="u-frente__etapas">Organizar e Decidir</span>
-          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg>
+<section class="u-caminho" id="frentes" aria-labelledby="frentes-titulo">
+  <svg class="u-passagem u-passagem--marinho" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V80 C 1000 140, 420 20, 0 30 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 30 C 420 20, 1000 140, 1440 80"/><path class="u-passagem__luz" pathLength="1" d="M0 30 C 420 20, 1000 140, 1440 80"/></svg>
+  <div class="env">
+    <div class="u-caminho__cabeca">
+      <p class="u-sobretitulo">O que fazemos</p>
+      <h2 class="u-caminho__titulo" id="frentes-titulo" data-palavras>Três frentes. <b>A mesma conta da fazenda.</b></h2>
+      <p class="u-lead">Escolha pela frase que mais parece com a sua. É por ela que a conversa começa.</p>
+    </div>
+    <ol class="u-caminho__trilha" data-caminho>
+      <li class="u-caminho__parada" style="--k: 0">
+        <a class="u-parada" href="o-que-fazemos/gestao-contabil-rural/">
+          <span class="u-parada__marco" aria-hidden="true"><span class="tab">01</span></span>
+          <span class="u-parada__pergunta">“Vendi bem esse ano. Só não sei quanto sobrou.”</span>
+          <span class="u-parada__nome">Gestão contábil rural</span>
+          <span class="u-parada__frase">O imposto e o caixa da fazenda com o número em dia, mês a mês.</span>
+          <span class="u-parada__ir">Começar por aqui <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg></span>
         </a>
       </li>
-      <li>
-        <a class="u-frente" href="o-que-fazemos/sucessao-e-holding/">
-          <span class="u-frente__nome">Sucessão e holding</span>
-          <span class="u-frente__frase">A fazenda passa inteira para a próxima geração, com a decisão combinada em vida.</span>
-          <span class="u-frente__etapas">Proteger e Perpetuar</span>
-          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg>
+      <li class="u-caminho__parada" style="--k: 1">
+        <a class="u-parada" href="o-que-fazemos/sucessao-e-holding/">
+          <span class="u-parada__marco" aria-hidden="true"><span class="tab">02</span></span>
+          <span class="u-parada__pergunta">“A terra ainda está no nome do meu pai.”</span>
+          <span class="u-parada__nome">Sucessão e holding</span>
+          <span class="u-parada__frase">A fazenda passa inteira para a próxima geração, com a decisão combinada em vida.</span>
+          <span class="u-parada__ir">Começar por aqui <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg></span>
         </a>
       </li>
-      <li>
-        <a class="u-frente" href="o-que-fazemos/reforma-tributaria/">
-          <span class="u-frente__nome">Reforma tributária</span>
-          <span class="u-frente__frase">A CBS e o IBS chegam em 2027. A conta do caixa vem antes da escolha do regime.</span>
-          <span class="u-frente__etapas">Decidir e Proteger</span>
-          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg>
+      <li class="u-caminho__parada" style="--k: 2">
+        <a class="u-parada" href="o-que-fazemos/reforma-tributaria/">
+          <span class="u-parada__marco" aria-hidden="true"><span class="tab">03</span></span>
+          <span class="u-parada__pergunta">“O que a reforma muda na conta da minha fazenda?”</span>
+          <span class="u-parada__nome">Reforma tributária</span>
+          <span class="u-parada__frase">A CBS e o IBS chegam em 2027. A conta do caixa vem antes da escolha do regime.</span>
+          <span class="u-parada__ir">Começar por aqui <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg></span>
         </a>
       </li>
-    </ul>
+    </ol>
   </div>
 </section>
 
 <section class="u-vitrine" data-vitrine aria-labelledby="vitrine-titulo">
-  <svg class="u-passagem u-passagem--papel" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V70 C 1360 84, 1260 88, 1080 60 C 760 10, 300 30, 0 90 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 90 C 300 30, 760 10, 1080 60 C 1260 88, 1360 84, 1440 70"/></svg>
+  <svg class="u-passagem u-passagem--papel" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V70 C 1360 84, 1260 88, 1080 60 C 760 10, 300 30, 0 90 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 90 C 300 30, 760 10, 1080 60 C 1260 88, 1360 84, 1440 70"/><path class="u-passagem__luz" pathLength="1" d="M0 90 C 300 30, 760 10, 1080 60 C 1260 88, 1360 84, 1440 70"/></svg>
   <div class="env u-vitrine__grade">
     <div class="u-vitrine__texto">
-      <h2 class="u-titulo" id="vitrine-titulo">A informação que move a fazenda, <b>no seu WhatsApp.</b></h2>
+      <h2 class="u-titulo" id="vitrine-titulo" data-palavras>A informação que move a fazenda, <b>no seu WhatsApp.</b></h2>
       <p class="u-lead">A Unitec News chega no celular: o que mudou, o que vence e o que isso muda na conta da fazenda. Só a equipe da Unitec envia.</p>
       <ul class="u-vitrine__itens">
         <li><span class="u-vitrine__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>O mercado do dia</li>
@@ -427,14 +479,14 @@
           </div>
           <div class="u-wa__msg u-wa__msg--destaque" data-wa-msg>
             <span class="u-wa__card">
-<img src="assets/img/ab-trecho-06-960.webp" width="480" height="270" alt="" loading="lazy" decoding="async">              <span><b>O Funrural foi julgado. Mas a sua nota de venda não muda.</b><small>Unitec News · A venda</small></span>
+<img src="assets/img/ab-trecho-08-960.webp" width="480" height="270" alt="" loading="lazy" decoding="async">              <span><b>O Funrural foi julgado. Mas a sua nota de venda não muda.</b><small>Unitec News · A venda</small></span>
             </span>
             <p>A decisão que esta notícia melhora é o que fazer com o passado. Antes de qualquer tese, saber em que situação a fazenda…</p>
             <span class="u-wa__hora">07:02</span>
           </div>
           <div class="u-wa__msg" data-wa-msg>
             <p class="u-wa__titulo">Chuva hoje</p>
-            <p class="tab">Jataí 37% · Rio Verde 39% · Mineiros 31%</p>
+            <p class="tab">Jataí 49% · Rio Verde 33% · Mineiros 39%</p>
             <span class="u-wa__hora">07:03</span>
           </div>
           <div class="u-wa__digitando" data-wa-digitando aria-hidden="true"><i></i><i></i><i></i></div>
@@ -493,10 +545,10 @@
 </section>
 
 <section class="u-conversa" id="conversar" aria-labelledby="conversa-titulo">
-  <svg class="u-passagem u-passagem--marinho" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V30 C 900 120, 360 130, 0 60 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/></svg>
+  <svg class="u-passagem u-passagem--marinho" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="u-passagem__campo" d="M0 0 H1440 V30 C 900 120, 360 130, 0 60 Z"/><path class="u-passagem__fio" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/><path class="u-passagem__luz" pathLength="1" d="M0 60 C 360 130, 900 120, 1440 30"/></svg>
   <div class="env u-conversa__grade">
     <div class="u-conversa__texto">
-      <h2 class="u-titulo" id="conversa-titulo">Antes de decidir, <b>converse com a Unitec.</b></h2>
+      <h2 class="u-titulo" id="conversa-titulo" data-palavras>Antes de decidir, <b>converse com a Unitec.</b></h2>
       <p class="u-lead">Conte o que está para acontecer na fazenda. A equipe responde pelo WhatsApp ou liga para você, em horário comercial.</p>
       <figure class="u-sede"><img class="" src="assets/img/sede-1000.webp" srcset="assets/img/sede-640.webp 640w, assets/img/sede-1000.webp 1000w, assets/img/sede-1400.webp 1400w" sizes="(max-width: 999px) 92vw, 36vw" width="1400" height="962" alt="A sede da Unitec na Avenida Goiás, em Jataí: prédio de vidro entre palmeiras" loading="lazy" decoding="async"></figure>
       <ul class="u-canais">
@@ -517,11 +569,36 @@
           <input type="tel" name="telefone" autocomplete="tel" inputmode="tel" data-conversa-tel>
         </label>
       </div>
-      <label class="u-campo">
-        <span>Assunto</span>
-        <select name="assunto" data-conversa-assunto>
-<option value="caixa" data-msg="Olá, Unitec. Vim pelo site e quero organizar o imposto e o caixa da fazenda." selected>Organizar o imposto e o caixa</option><option value="sucessao" data-msg="Olá, Unitec. Vim pelo site e quero conversar sobre a sucessão da fazenda.">Passar a fazenda para os filhos</option><option value="reforma" data-msg="Olá, Unitec. Vim pelo site e quero entender o que a reforma tributária e o CNPJ de 2027 mudam na fazenda.">Reforma e CNPJ de 2027</option><option value="terra" data-msg="Olá, Unitec. Vim pelo site. Vou comprar, vender ou arrendar terra e quero fazer a conta antes.">Comprar, vender ou arrendar terra</option><option value="outro" data-msg="Olá, Unitec. Vim pelo site e quero conversar com vocês.">Outro assunto</option>        </select>
-      </label>
+      <fieldset class="u-assuntos" data-conversa-assunto>
+        <legend>Assunto</legend>
+        <div class="u-assuntos__grade">
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="caixa" data-msg="Olá, Unitec. Vim pelo site e quero organizar o imposto e o caixa da fazenda." checked>
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Organizar o imposto e o caixa</span>
+          </label>
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="sucessao" data-msg="Olá, Unitec. Vim pelo site e quero conversar sobre a sucessão da fazenda.">
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Passar a fazenda para os filhos</span>
+          </label>
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="reforma" data-msg="Olá, Unitec. Vim pelo site e quero entender o que a reforma tributária e o CNPJ de 2027 mudam na fazenda.">
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Reforma e CNPJ de 2027</span>
+          </label>
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="terra" data-msg="Olá, Unitec. Vim pelo site. Vou comprar, vender ou arrendar terra e quero fazer a conta antes.">
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Comprar, vender ou arrendar terra</span>
+          </label>
+          <label class="u-assunto">
+            <input type="radio" name="assunto" value="outro" data-msg="Olá, Unitec. Vim pelo site e quero conversar com vocês.">
+            <span class="u-assunto__caixa"><svg class="u-assunto__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            <span class="u-assunto__rotulo">Outro assunto</span>
+          </label>
+        </div>
+      </fieldset>
       <label class="u-campo">
         <span>Mensagem</span>
         <textarea name="text" rows="4" data-conversa-msg>Olá, Unitec. Vim pelo site e quero organizar o imposto e o caixa da fazenda.</textarea>
@@ -560,7 +637,7 @@
         <h2>Escritório</h2>
         <p><a href="contato/">Contato e como chegar</a></p>
         <p>Av. Goiás, 440, Centro<br>Jataí-GO, CEP 75800-012</p>
-        <p><a href="tel:+556436323900">(64) 3632-3900</a><br><a href="mailto:unitec@unitec.cnt.br">unitec@unitec.cnt.br</a></p>
+        <p><a href="tel:+556436323900">(64) 3632-3900</a><button class="u-copiar" type="button" data-copiar="(64) 3632-3900" aria-label="Copiar o telefone"><svg class="ico" aria-hidden="true"><use href="#i-copiar"></use></svg><span class="u-copiar__ok" aria-hidden="true"><svg class="ico"><use href="#i-certo"></use></svg>copiado</span></button><br><a href="mailto:unitec@unitec.cnt.br">unitec@unitec.cnt.br</a></p>
         <a href="https://www.instagram.com/unitecjatai/" rel="noopener">Instagram @unitecjatai</a>
       </div>
     </div>
@@ -579,6 +656,6 @@
 <script type="application/json" id="dados-eventos">[{"id": "itr-2-quota-2026", "data": "2026-10-30", "data_texto": "30/10", "titulo": "ITR: 2ª quota, e entrega em atraso com multa", "titulo_curto": "ITR, 2ª quota", "quem_e_obrigado": "Dono ou possuidor de imóvel rural que parcelou o ITR ou não entregou a DITR 2026", "tipo": "vencimento", "frente": "Gestão contábil rural", "certeza": "confirmado"}, {"id": "cbs-tcu-2026", "data": "2026-10-30", "data_texto": "até 30/10", "titulo": "Reforma: o TCU manda ao Senado o cálculo da alíquota da CBS de 2027", "titulo_curto": "CBS: cálculo no TCU", "quem_e_obrigado": "Ninguém: é um marco. Interessa a quem vende antecipado a safra que será entregue em 2027", "tipo": "marco", "frente": "Reforma tributária", "certeza": "confirmado em fonte secundária"}, {"id": "simples-ibs-cbs-2026", "data": "2026-10-30", "data_texto": "até 30/10", "titulo": "Empresa no Simples: escolha de como pagar IBS e CBS em 2027", "titulo_curto": "Simples: IBS e CBS", "quem_e_obrigado": "Revenda, armazém, transportadora e outras empresas do agro no Simples", "tipo": "prazo", "frente": "Reforma tributária", "certeza": "confirmado em fonte secundária"}, {"id": "cooperativas-regime-2026", "data": "2026-10-31", "data_texto": "até 31/10", "titulo": "Cooperativas: opção pelo regime específico de IBS e CBS para 2027", "titulo_curto": "Cooperativas: regime da reforma", "quem_e_obrigado": "A cooperativa; o cooperado confere se o cadastro dele está certo na lista", "tipo": "prazo", "frente": "Reforma tributária", "certeza": "confirmado em fonte secundária"}, {"id": "mp-1376-votacao", "data": "2026-11-11", "data_texto": "até 11/11", "titulo": "MP 1.376, a renegociação das dívidas rurais: prazo de votação no Congresso", "titulo_curto": "MP 1.376: votação", "quem_e_obrigado": "Ninguém: é um marco. Interessa ao produtor com dívida rural que pretende renegociar", "tipo": "marco", "frente": "Gestão contábil rural", "certeza": "confirmado em fonte secundária"}, {"id": "rebanho-go-2-etapa-2026", "data": "2026-11-30", "data_texto": "01/11 a 30/11", "titulo": "Declaração de rebanho em Goiás, 2ª etapa", "titulo_curto": "Declaração de rebanho", "quem_e_obrigado": "Quem cria bovinos e bubalinos em Goiás", "tipo": "prazo", "frente": "Gestão contábil rural", "certeza": "a confirmar"}, {"id": "itr-3-quota-2026", "data": "2026-11-30", "data_texto": "30/11", "titulo": "ITR: 3ª quota", "titulo_curto": "ITR, 3ª quota", "quem_e_obrigado": "Quem parcelou o ITR de 2026", "tipo": "vencimento", "frente": "Gestão contábil rural", "certeza": "confirmado"}, {"id": "13-1-parcela-2026", "data": "2026-11-30", "data_texto": "até 30/11", "titulo": "13º salário: 1ª parcela", "titulo_curto": "13º, 1ª parcela", "quem_e_obrigado": "Empregador rural", "tipo": "vencimento", "frente": "Gestão contábil rural", "certeza": "confirmado"}, {"id": "cbs-senado-2026", "data": "2026-12-15", "data_texto": "até 15/12", "titulo": "Reforma: o Senado fixa a alíquota de referência da CBS de 2027", "titulo_curto": "CBS: alíquota no Senado", "quem_e_obrigado": "Ninguém: é um marco. Interessa a todo contribuinte da CBS em 2027", "tipo": "marco", "frente": "Reforma tributária", "certeza": "confirmado em fonte secundária"}, {"id": "13-2-parcela-2026", "data": "2026-12-18", "data_texto": "até 20/12 (domingo; na prática, até sexta, 18/12)", "titulo": "13º salário: 2ª parcela", "titulo_curto": "13º, 2ª parcela", "quem_e_obrigado": "Empregador rural", "tipo": "vencimento", "frente": "Gestão contábil rural", "certeza": "confirmado"}, {"id": "itr-4-quota-2026", "data": "2026-12-30", "data_texto": "último dia útil de dezembro", "titulo": "ITR: 4ª e última quota", "titulo_curto": "ITR, 4ª quota", "quem_e_obrigado": "Quem parcelou o ITR de 2026 em quatro quotas", "tipo": "vencimento", "frente": "Gestão contábil rural", "certeza": "a confirmar"}, {"id": "fecha-ano-2026", "data": "2026-12-31", "data_texto": "31/12", "titulo": "Fecha o ano-calendário de 2026", "titulo_curto": "Fecha o ano fiscal", "quem_e_obrigado": "Produtor rural pessoa física", "tipo": "marco", "frente": "Gestão contábil rural", "certeza": "confirmado"}, {"id": "cnpj-produtor-2027", "data": "2027-01-01", "data_texto": "1º/01/2027", "titulo": "CNPJ e documento fiscal para o produtor rural pessoa física", "titulo_curto": "CNPJ do produtor", "quem_e_obrigado": "Produtor rural pessoa física", "tipo": "marco", "frente": "Reforma tributária", "certeza": "confirmado"}, {"id": "cbs-comeca-2027", "data": "2027-01-01", "data_texto": "1º/01/2027", "titulo": "A CBS substitui o PIS e a Cofins; o IBS fica em 0,1%", "titulo_curto": "CBS começa", "quem_e_obrigado": "Contribuintes de IBS e CBS: no agro, o produtor com receita a partir de R$ 3,6 milhões ou quem optar", "tipo": "marco", "frente": "Reforma tributária", "certeza": "confirmado"}, {"id": "itr-fato-gerador-2027", "data": "2027-01-01", "data_texto": "1º/01/2027", "titulo": "ITR de 2027: a foto da terra é tirada em 1º de janeiro", "titulo_curto": "ITR 2027: 1º de janeiro", "quem_e_obrigado": "Dono ou possuidor de imóvel rural", "tipo": "marco", "frente": "Gestão contábil rural", "certeza": "confirmado"}, {"id": "soja-semeadura-fim-2027", "data": "2027-01-02", "data_texto": "2/01", "titulo": "Último dia de semeadura da soja em Goiás (safra 2026/27)", "titulo_curto": "Soja: fim da semeadura", "quem_e_obrigado": "Quem planta soja em Goiás", "tipo": "safra", "frente": "Gestão contábil rural", "certeza": "a confirmar"}, {"id": "funrural-opcao-2027", "data": "2027-02-19", "data_texto": "até 19/02 (o dia 20 cai num sábado)", "titulo": "Funrural de 2027: a opção pela folha se confirma com a guia de janeiro", "titulo_curto": "Funrural: opção de 2027", "quem_e_obrigado": "Produtor rural pessoa física com empregados", "tipo": "prazo", "frente": "Gestão contábil rural", "certeza": "confirmado"}, {"id": "tecnoshow-2027", "data": "2027-04-05", "data_texto": "05 a 09/04", "titulo": "Tecnoshow Comigo, em Rio Verde", "titulo_curto": "Tecnoshow", "quem_e_obrigado": "Ninguém: é um evento", "tipo": "evento", "frente": null, "certeza": "confirmado em fonte secundária"}, {"id": "plano-safra-2027", "data": "2027-07-01", "data_texto": "1º/07 (padrão)", "titulo": "Começa o Plano Safra 2027/28", "titulo_curto": "Plano Safra", "quem_e_obrigado": "Ninguém: é um marco. Interessa a quem toma crédito rural", "tipo": "marco", "frente": "Gestão contábil rural", "certeza": "a confirmar"}, {"id": "credito-presumido-2028", "data": "2027-09-30", "data_texto": "até setembro", "titulo": "Reforma: percentuais do crédito presumido de 2028", "titulo_curto": "Crédito presumido", "quem_e_obrigado": "Ninguém: é um marco. Interessa ao produtor abaixo de R$ 3,6 milhões e a quem compra dele", "tipo": "marco", "frente": "Reforma tributária", "certeza": "confirmado"}]</script>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/v3.js" defer></script>
-<script type="application/json" id="dados-abertura">[{"rotulo": "Na mesa da decisão", "foco": [0.6, 0.45], "largo": "assets/img/ab-trecho-01-2400.webp", "estreito": "assets/img/ab-trecho-01-1600.webp", "video": {"largo": "assets/video/abertura/01-largo.mp4", "estreito": "assets/video/abertura/01-estreito.mp4"}}, {"rotulo": "A caminho do cliente", "foco": [0.5, 0.55], "largo": "assets/img/ab-trecho-02-2400.webp", "estreito": "assets/img/ab-trecho-02-1600.webp", "video": {"largo": "assets/video/abertura/02-largo.mp4", "estreito": "assets/video/abertura/02-estreito.mp4"}}, {"rotulo": "Um aperto de mão na chegada", "foco": [0.36, 0.45], "largo": "assets/img/ab-trecho-03-2400.webp", "estreito": "assets/img/ab-trecho-03-1600.webp", "video": {"largo": "assets/video/abertura/03-largo.mp4", "estreito": "assets/video/abertura/03-estreito.mp4"}}, {"rotulo": "Andando pela fazenda", "foco": [0.42, 0.5], "largo": "assets/img/ab-trecho-04-2400.webp", "estreito": "assets/img/ab-trecho-04-1600.webp", "video": {"largo": "assets/video/abertura/04-largo.mp4", "estreito": "assets/video/abertura/04-estreito.mp4"}}, {"rotulo": "Na lavoura, com o cliente", "foco": [0.5, 0.5], "largo": "assets/img/ab-trecho-05-2400.webp", "estreito": "assets/img/ab-trecho-05-1600.webp", "video": {"largo": "assets/video/abertura/05-largo.mp4", "estreito": "assets/video/abertura/05-estreito.mp4"}}, {"rotulo": "A safra que vem", "foco": [0.5, 0.5], "largo": "assets/img/ab-trecho-06-2400.webp", "estreito": "assets/img/ab-trecho-06-1600.webp", "video": {"largo": "assets/video/abertura/06-largo.mp4", "estreito": "assets/video/abertura/06-estreito.mp4"}}, {"rotulo": "Na fazenda, com a família", "foco": [0.56, 0.42], "largo": "assets/img/ab-trecho-07-2400.webp", "estreito": "assets/img/ab-trecho-07-1600.webp", "video": {"largo": "assets/video/abertura/07-largo.mp4", "estreito": "assets/video/abertura/07-estreito.mp4"}}, {"rotulo": "Na mesa da família", "foco": [0.36, 0.5], "largo": "assets/img/ab-trecho-08-2400.webp", "estreito": "assets/img/ab-trecho-08-1600.webp", "video": {"largo": "assets/video/abertura/08-largo.mp4", "estreito": "assets/video/abertura/08-estreito.mp4"}}, {"rotulo": "Uma conversa na cerca", "foco": [0.45, 0.5], "largo": "assets/img/ab-trecho-09-2400.webp", "estreito": "assets/img/ab-trecho-09-1600.webp", "video": {"largo": "assets/video/abertura/09-largo.mp4", "estreito": "assets/video/abertura/09-estreito.mp4"}}, {"rotulo": "No escritório, em Jataí", "foco": [0.4, 0.45], "largo": "assets/img/ab-trecho-10-2400.webp", "estreito": "assets/img/ab-trecho-10-1600.webp"}]</script>
+<script type="application/json" id="dados-abertura">[{"rotulo": "Na mesa da decisão", "foco": [0.6, 0.45], "largo": "assets/img/ab-trecho-01-2400.webp", "estreito": "assets/img/ab-trecho-01-1600.webp", "video": {"largo": "assets/video/abertura/01-largo.mp4", "estreito": "assets/video/abertura/01-estreito.mp4"}}, {"rotulo": "Com o produtor, na sala dele", "foco": [0.42, 0.45], "largo": "assets/img/ab-trecho-02-2400.webp", "estreito": "assets/img/ab-trecho-02-1600.webp", "video": {"largo": "assets/video/abertura/02-largo.mp4", "estreito": "assets/video/abertura/02-estreito.mp4"}}, {"rotulo": "A caminho do cliente", "foco": [0.5, 0.55], "largo": "assets/img/ab-trecho-03-2400.webp", "estreito": "assets/img/ab-trecho-03-1600.webp", "video": {"largo": "assets/video/abertura/03-largo.mp4", "estreito": "assets/video/abertura/03-estreito.mp4"}}, {"rotulo": "Um aperto de mão na chegada", "foco": [0.36, 0.45], "largo": "assets/img/ab-trecho-04-2400.webp", "estreito": "assets/img/ab-trecho-04-1600.webp", "video": {"largo": "assets/video/abertura/04-largo.mp4", "estreito": "assets/video/abertura/04-estreito.mp4"}}, {"rotulo": "A história contada por quem fez", "foco": [0.8, 0.4], "largo": "assets/img/ab-trecho-05-2400.webp", "estreito": "assets/img/ab-trecho-05-1600.webp", "video": {"largo": "assets/video/abertura/05-largo.mp4", "estreito": "assets/video/abertura/05-estreito.mp4"}}, {"rotulo": "Andando pela fazenda", "foco": [0.42, 0.5], "largo": "assets/img/ab-trecho-06-2400.webp", "estreito": "assets/img/ab-trecho-06-1600.webp", "video": {"largo": "assets/video/abertura/06-largo.mp4", "estreito": "assets/video/abertura/06-estreito.mp4"}}, {"rotulo": "Na lavoura, com o cliente", "foco": [0.5, 0.5], "largo": "assets/img/ab-trecho-07-2400.webp", "estreito": "assets/img/ab-trecho-07-1600.webp", "video": {"largo": "assets/video/abertura/07-largo.mp4", "estreito": "assets/video/abertura/07-estreito.mp4"}}, {"rotulo": "A safra que vem", "foco": [0.5, 0.5], "largo": "assets/img/ab-trecho-08-2400.webp", "estreito": "assets/img/ab-trecho-08-1600.webp", "video": {"largo": "assets/video/abertura/08-largo.mp4", "estreito": "assets/video/abertura/08-estreito.mp4"}}, {"rotulo": "Na fazenda, com a família", "foco": [0.56, 0.42], "largo": "assets/img/ab-trecho-09-2400.webp", "estreito": "assets/img/ab-trecho-09-1600.webp", "video": {"largo": "assets/video/abertura/09-largo.mp4", "estreito": "assets/video/abertura/09-estreito.mp4"}}, {"rotulo": "Na mesa da família", "foco": [0.36, 0.5], "largo": "assets/img/ab-trecho-10-2400.webp", "estreito": "assets/img/ab-trecho-10-1600.webp", "video": {"largo": "assets/video/abertura/10-largo.mp4", "estreito": "assets/video/abertura/10-estreito.mp4"}}, {"rotulo": "Uma conversa na cerca", "foco": [0.45, 0.5], "largo": "assets/img/ab-trecho-11-2400.webp", "estreito": "assets/img/ab-trecho-11-1600.webp", "video": {"largo": "assets/video/abertura/11-largo.mp4", "estreito": "assets/video/abertura/11-estreito.mp4"}}, {"rotulo": "No escritório, em Jataí", "foco": [0.4, 0.45], "largo": "assets/img/ab-trecho-12-2400.webp", "estreito": "assets/img/ab-trecho-12-1600.webp"}]</script>
 </body>
 </html>

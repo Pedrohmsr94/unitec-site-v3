@@ -1,0 +1,165 @@
+/* Unitec, site v3: os detalhes de cuidado (01/12/2026).
+   Referências: uizze (botões que afundam, abas com pílula, cartões de opção, copiar com confirmação) e raivcoo
+   (o símbolo que se desenha, barras que trocam de lugar, a palavra que troca dentro da pílula, cartões que se ligam),
+   com a ideia do Personalité da Unitec: atendimento que é de alguém, cuidado que aparece no detalhe.
+   Tudo discreto; com "reduzir movimento", nada se mexe. */
+
+/* a cor de base do brilho das palavras em negrito: marinho por padrão; as seções escuras trocam para branco */
+:root { --tinta: var(--marinho); }
+
+/* ---------- Botões que afundam no clique ---------- */
+.btn { transition: transform .18s var(--ease), box-shadow .18s var(--ease), background-color .2s var(--ease), color .2s var(--ease); }
+.btn--vermelho, .btn--marinho, .btn--zap { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2), 0 6px 16px -10px rgba(10, 15, 81, .45); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--vermelho:hover, .btn--marinho:hover, .btn--zap:hover { transform: translateY(-1px); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2), 0 10px 22px -12px rgba(10, 15, 81, .55); }
+}
+.btn:active, .btn--vermelho:active, .btn--marinho:active, .btn--zap:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .2), 0 2px 6px -4px rgba(10, 15, 81, .4); transition-duration: .06s; }
+.u-barra-acao a:active, .barra-acao a:active { transform: scale(.97); }
+
+/* ---------- Links: o sublinhado se desenha e a seta sai e volta ---------- */
+.u-link { text-decoration: none; background: linear-gradient(var(--vermelho), var(--vermelho)) left calc(100% - 9px) / 100% 2px no-repeat; }
+.u-link--claro { background-image: linear-gradient(var(--vermelho), var(--vermelho)); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .u-link:hover { animation: u-sublinha .55s var(--ease); }
+  .u-link:hover .ico { animation: u-seta .5s var(--ease); transform: none; }
+}
+@keyframes u-sublinha { 0% { background-size: 100% 2px; background-position: right calc(100% - 9px); } 45% { background-size: 0 2px; background-position: right calc(100% - 9px); } 46% { background-position: left calc(100% - 9px); } 100% { background-size: 100% 2px; background-position: left calc(100% - 9px); } }
+@keyframes u-seta { 0% { transform: none; opacity: 1; } 45% { transform: translateX(10px); opacity: 0; } 46% { transform: translateX(-10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* ---------- Filtros com a pílula que desliza ---------- */
+.u-filtros.com-pilula { position: relative; isolation: isolate; }
+.u-filtros__pilula { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 999px; background: var(--marinho); pointer-events: none; }
+.u-filtros.pronta .u-filtros__pilula { transition: transform .45s cubic-bezier(.3, 1.3, .5, 1), width .45s cubic-bezier(.3, 1.3, .5, 1); }
+.u-filtros.com-pilula .u-filtro[aria-pressed="true"] { background: transparent; border-color: transparent; color: #fff; }
+.u-filtros.com-pilula .u-filtro { transition: color .3s var(--ease), border-color .3s var(--ease); }
+@media (max-width: 760px) {
+  .u-news-corpo__cabeca .u-filtros { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; width: calc(100% + 2 * var(--margem, 16px)); margin-inline: calc(-1 * var(--margem, 16px)); padding: 2px var(--margem, 16px);
+    scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent); }
+  .u-news-corpo__cabeca .u-filtros::-webkit-scrollbar { display: none; }
+  .u-news-corpo__cabeca .u-filtro { flex: none; scroll-snap-align: start; }
+}
+
+/* ---------- O assunto do formulário em cartões ---------- */
+.u-assuntos { margin: 0; padding: 0; border: 0; min-width: 0; }
+.u-assuntos legend { margin-bottom: 10px; padding: 0; font-size: .875rem; font-weight: 800; color: var(--marinho); }
+.u-assuntos__grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.u-assunto { position: relative; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 14px; border: 1.5px solid var(--fio-papel); border-radius: 8px; background: #fff; cursor: pointer;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .15s var(--ease); }
+.u-assunto:hover { border-color: rgba(10, 15, 81, .45); }
+.u-assunto:active { transform: scale(.985); }
+.u-assunto input { position: absolute; opacity: 0; pointer-events: none; }
+.u-assunto__caixa { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1.5px solid rgba(10, 15, 81, .4); border-radius: 50%; transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.u-assunto__ok { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.u-assunto__rotulo { font-size: .9375rem; font-weight: 700; line-height: 1.3; color: var(--marinho); }
+.u-assunto:has(input:checked) { border-color: var(--marinho); background: rgba(10, 15, 81, .04); }
+.u-assunto input:checked + .u-assunto__caixa { background: var(--vermelho); border-color: var(--vermelho); }
+.u-assunto input:checked + .u-assunto__caixa .u-assunto__ok { stroke-dashoffset: 0; transition: stroke-dashoffset .35s var(--ease) .05s; }
+.u-assunto input:focus-visible + .u-assunto__caixa { outline: 2px solid var(--marinho); outline-offset: 3px; }
+@media (max-width: 520px) { .u-assuntos__grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Copiar com um toque ---------- */
+.u-copiar { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 6px; vertical-align: middle; border-radius: 8px; color: currentColor; opacity: .7; transition: background-color .2s var(--ease), opacity .2s var(--ease); }
+.u-copiar:hover, .u-copiar:focus-visible { opacity: 1; background: rgba(127, 127, 127, .14); }
+.u-copiar .ico { width: 16px; height: 16px; }
+.u-copiar__ok { position: absolute; left: 50%; bottom: calc(100% + 4px); display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; background: var(--marinho); color: #fff; font-size: .75rem; font-weight: 800; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, 4px); pointer-events: none; transition: opacity .2s var(--ease), transform .25s var(--ease); }
+.u-copiar__ok .ico { width: 12px; height: 12px; }
+.u-copiar.copiou .u-copiar__ok { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Quem vai te atender ---------- */
+.u-atende { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.u-atende__rostos { display: flex; }
+.u-atende__foto { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--papel); background: var(--papel); }
+.u-atende__foto + .u-atende__foto { margin-left: -12px; }
+.u-atende__texto { display: flex; flex-direction: column; gap: 2px; font-size: .9375rem; line-height: 1.35; color: var(--grafite); }
+.u-atende__texto b { color: var(--marinho); }
+.u-atende__texto small { font-size: .8125rem; color: var(--grafite-2); }
+.u-atende--claro .u-atende__foto { border-color: var(--marinho); }
+.u-atende--claro .u-atende__texto { color: rgba(255, 255, 255, .86); }
+.u-atende--claro .u-atende__texto b { color: #fff; }
+.u-atende--claro .u-atende__texto small { color: rgba(255, 255, 255, .6); }
+
+/* ---------- A palavra que troca dentro da pílula ---------- */
+.u-pilula-frase { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); font-weight: 700; color: #fff; }
+.u-pilula { position: relative; display: inline-flex; height: 44px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .28); transition: width .5s cubic-bezier(.3, 1.2, .5, 1); vertical-align: middle; }
+.u-pilula__item { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 18px 0 12px; white-space: nowrap; color: #fff;
+  opacity: 0; transform: translateY(100%); transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.u-pilula__item svg { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--vermelho); fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.u-pilula__item.ativo { position: relative; opacity: 1; transform: none; }
+.u-pilula__item.saiu { opacity: 0; transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .u-pilula { display: none; } .u-pilula-frase .sr { position: static; width: auto; height: auto; clip: auto; margin: 0; overflow: visible; white-space: normal; } }
+
+/* ---------- A saudação local, na abertura da home ---------- */
+.u-saudacao { margin-bottom: 18px; font-size: .9375rem; font-weight: 700; color: rgba(255, 255, 255, .9); }
+@media (prefers-reduced-motion: no-preference) { .u-saudacao:not([hidden]) { animation: u-surge .8s var(--ease) both; animation-timeline: auto; } }
+
+/* ---------- Os dois regimes trocando de lugar ---------- */
+.u-regimes { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(20px, 3vw, 48px); row-gap: 14px; align-items: center; margin-top: 40px; padding: 24px; border: 1px solid var(--fio-papel); border-radius: 10px; background: #fff; }
+.u-regimes__ano { grid-row: span 2; font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--marinho); min-width: 4.2ch; }
+.u-regime__nome { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: .8125rem; font-weight: 800; color: var(--grafite-2); }
+.u-regime__nome span:last-child { color: var(--vermelho); }
+.u-regime__barra { display: flex; height: 10px; overflow: hidden; border-radius: 999px; background: var(--vermelho); }
+.u-regime__velho { display: block; height: 100%; background: var(--marinho); transition: width .6s cubic-bezier(.3, 1, .4, 1); }
+.u-regime__novo { flex: 1; }
+@media (max-width: 760px) {
+  .u-regimes { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .u-regimes__ano { grid-row: auto; font-size: 2.5rem; }
+}
+
+/* ---------- Como começa: cartões que se ligam pelo fio ---------- */
+.u-comeca { background: var(--papel); padding: var(--secao) 0 0; }
+.u-comeca__lista { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 56px); }
+.u-comeca__lista::before { content: ""; position: absolute; left: 24px; right: 24px; top: 40px; height: 2px; background: var(--vermelho); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease) .2s; }
+.u-comeca__lista.ligado::before { transform: none; }
+.u-comeca__passo { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 24px; border: 1px solid var(--fio-papel); border-radius: 10px; background: #fff; font-size: .9375rem; line-height: 1.5; color: var(--grafite); }
+.u-comeca__passo b { font-size: 1.125rem; line-height: 1.25; color: var(--marinho); }
+.u-comeca__n { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 50%; background: var(--marinho); color: #fff; font-size: .8125rem; font-weight: 800; }
+.u-comeca__acao { margin-top: 32px; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .u-comeca__passo { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--k) * .35s); }
+  .js .u-comeca__lista.ligado .u-comeca__passo { opacity: 1; transform: none; }
+}
+@media (max-width: 900px) {
+  .u-comeca__lista { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .u-comeca__lista::before { left: 38px; right: auto; top: 30px; bottom: 30px; width: 2px; height: auto; transform: scaleY(0); transform-origin: top; }
+  .u-comeca__lista.ligado::before { transform: none; }
+  .u-comeca__passo { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; padding: 18px; }
+  .u-comeca__n { grid-row: span 2; margin: 0; }
+  .u-comeca__acao .btn { width: 100%; justify-content: center; }
+}
+
+/* ---------- Termos explicados na hora ---------- */
+.u-termo { display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: help; text-decoration: underline dotted; text-decoration-color: var(--vermelho); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.u-termo[aria-expanded="true"] { background: rgba(212, 29, 34, .08); border-radius: 3px; }
+.u-termo-balao { position: absolute; z-index: 70; padding: 14px 16px; border-radius: 10px; background: var(--marinho); color: rgba(255, 255, 255, .9); font-size: .9375rem; line-height: 1.5; box-shadow: 0 18px 40px -18px rgba(10, 15, 81, .6); }
+.u-termo-balao b { display: block; margin-bottom: 4px; color: #fff; }
+@media (prefers-reduced-motion: no-preference) { .u-termo-balao:not([hidden]) { animation: u-surge .25s var(--ease) both; animation-timeline: auto; } }
+
+/* ---------- A barra de leitura nas notícias e nos guias ---------- */
+.u-leitura-barra { position: fixed; z-index: 57; left: 0; right: 0; top: var(--faixa-h); height: 3px; background: var(--vermelho); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  .u-leitura-barra { animation: u-le linear both; animation-timeline: scroll(root); }
+}
+@supports not (animation-timeline: scroll()) { .u-leitura-barra { display: none; } }
+@keyframes u-le { to { transform: scaleX(1); } }
+
+/* ---------- A logo se recolhe no topo ao rolar (fica o símbolo) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .u-topo__logo--cor { transition: clip-path .45s var(--ease); clip-path: inset(0 0 0 0); }
+  .u-topo.rolou .u-topo__logo--cor { clip-path: inset(0 81% 21% 0); }
+}
+
+/* ---------- O U da Unitec se desenha no último quadro da prévia do manifesto ---------- */
+.u-crede__u { display: none; }
+@media (min-width: 1000px) {
+  .u-crede__u { position: absolute; right: 0; top: 50%; display: block; width: clamp(180px, 16vw, 260px); transform: translateY(-50%); }
+  .u-crede__frase--fim { position: relative; max-width: none; }
+}
+.u-simbolo { display: block; width: 100%; height: auto; overflow: visible; }
+.u-crede__u .u-simbolo__marinho { fill: #fff; stroke: #fff; stroke-width: 1.2; }
+.u-crede__u .u-simbolo__vermelho { fill: var(--vermelho); stroke: var(--vermelho); stroke-width: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .u-crede.vivo .u-crede__u path { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.6, 0, .3, 1) .3s, fill-opacity .8s var(--ease) 1.9s; }
+  .u-crede.vivo .u-crede__u .u-simbolo__vermelho { transition-delay: 1s, 2.3s; }
+  .u-crede.vivo .u-crede__frase--fim.ativa .u-crede__u path { stroke-dashoffset: 0; fill-opacity: 1; }
+}
