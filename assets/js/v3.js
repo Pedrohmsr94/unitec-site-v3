@@ -638,6 +638,79 @@
     addEventListener('scroll', () => { if (!pedidoT) { pedidoT = true; requestAnimationFrame(desenha); } }, { passive: true });
   }
 
+  /* ---------------- Depoimentos (02/12/2026): as duas gerações da mesma família, um slide por vez ----------------
+     O trilho é rolagem lateral nativa (o dedo passa no celular). Enquanto a seção está na tela, a barra da aba ativa
+     marca o tempo e, quando termina, passa para o próximo. O mouse em cima ou o foco pausam; qualquer toque nos
+     controles para de vez. Com "reduzir movimento", nada passa sozinho. */
+  const depo = $('[data-depo]');
+  if (depo) {
+    const trilho = $('[data-depo-trilho]', depo);
+    const slides = $$('[data-depo-slide]', depo);
+    const abas = $$('[data-depo-aba]', depo);
+    let atual = -1, auto = !reduz, visivelD = false, dentroD = false, indo = -1, relogioD = null;
+    depo.classList.add('vivo');
+    if (auto) depo.classList.add('auto', 'pausado');
+    const pausa = () => depo.classList.toggle('pausado', !visivelD || dentroD);
+    const marca = (i) => {
+      if (i === atual) return;
+      atual = i;
+      slides.forEach((s, k) => {
+        s.classList.toggle('ativo', k === i);
+        s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+        $$('button', s).forEach((b) => (k === i ? b.removeAttribute('tabindex') : b.setAttribute('tabindex', '-1')));
+      });
+      // tira e devolve a classe para a barra do tempo recomeçar do zero
+      abas.forEach((a) => a.classList.remove('ativa'));
+      void depo.offsetWidth;
+      abas.forEach((a, k) => { a.classList.toggle('ativa', k === i); a.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      // no celular as abas rolam de lado: a ativa vem para o meio, sem mexer na rolagem da página
+      const caixa = abas[i].closest('ol');
+      if (caixa && caixa.scrollWidth > caixa.clientWidth + 2) {
+        const li = abas[i].parentElement;
+        caixa.scrollTo({ left: li.offsetLeft - (caixa.clientWidth - li.offsetWidth) / 2, behavior: reduz ? 'auto' : 'smooth' });
+      }
+    };
+    const vai = (i) => {
+      const k = (i + slides.length) % slides.length;
+      indo = k;
+      clearTimeout(relogioD);
+      relogioD = setTimeout(() => { indo = -1; }, 900);
+      trilho.scrollTo({ left: slides[k].offsetLeft, behavior: reduz ? 'auto' : 'smooth' });
+      marca(k);
+    };
+    const para = () => { if (!auto) return; auto = false; depo.classList.remove('auto'); };
+    abas.forEach((a, k) => a.addEventListener('click', () => { para(); vai(k); }));
+    $('[data-depo-ant]', depo).addEventListener('click', () => { para(); vai(atual - 1); });
+    $('[data-depo-prox]', depo).addEventListener('click', () => { para(); vai(atual + 1); });
+    trilho.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); para(); vai(atual + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); para(); vai(atual - 1); }
+    });
+    ['pointerdown', 'wheel', 'touchstart'].forEach((ev) => trilho.addEventListener(ev, para, { passive: true }));
+    // quem decide o slide atual é a posição do trilho (o dedo ou a seta); durante uma ida programada, espera chegar
+    let pedidoDp = false;
+    trilho.addEventListener('scroll', () => {
+      if (pedidoDp) return;
+      pedidoDp = true;
+      requestAnimationFrame(() => {
+        pedidoDp = false;
+        const k = Math.max(0, Math.min(slides.length - 1, Math.round(trilho.scrollLeft / Math.max(1, trilho.clientWidth))));
+        if (indo >= 0) { if (k === indo) indo = -1; return; }
+        marca(k);
+      });
+    }, { passive: true });
+    // a barra da aba ativa chegou ao fim: o próximo
+    abas.forEach((a, k) => $('i', a).addEventListener('animationend', () => { if (auto && k === atual) vai(atual + 1); }));
+    depo.addEventListener('mouseenter', () => { dentroD = true; pausa(); });
+    depo.addEventListener('mouseleave', () => { dentroD = false; pausa(); });
+    depo.addEventListener('focusin', () => { dentroD = true; pausa(); });
+    depo.addEventListener('focusout', (e) => { if (!depo.contains(e.relatedTarget)) { dentroD = false; pausa(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visivelD = es.some((e) => e.isIntersecting); pausa(); }, { threshold: 0.4 }).observe(trilho);
+    // o vídeo de exemplo: mostra onde o depoimento em vídeo entra
+    $$('[data-depo-play]', depo).forEach((b) => b.addEventListener('click', () => { para(); b.closest('[data-depo-video]').classList.toggle('aviso'); }));
+    marca(0);
+  }
+
   /* ---------------- three.js sob demanda ---------------- */
   const conexao = navigator.connection || {};
   const temWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();

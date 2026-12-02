@@ -242,3 +242,107 @@
 /* as paradas ficam por cima da linha do caminho (a animação de entrada cria um contexto de empilhamento próprio) */
 .u-caminho__trilha::before, .u-caminho__trilha::after { z-index: 0; }
 .u-caminho__parada { position: relative; z-index: 1; }
+
+/* =====================================================================================
+   Depoimentos (02/12/2026): as duas gerações da mesma família, um slide por vez.
+   O trilho é uma rolagem lateral nativa com encaixe (o dedo passa no celular); as abas embaixo mostram as famílias e,
+   enquanto a seção está na tela, uma barra fina marca o tempo até o próximo. Passar o mouse ou focar pausa; tocar em
+   qualquer controle para de vez. Com "reduzir movimento", nada passa sozinho e tudo aparece parado.
+   ===================================================================================== */
+.u-depo { position: relative; --tinta: var(--marinho); background: #fff; padding: calc(var(--curva-h) + clamp(44px, 5vw, 88px)) 0 clamp(64px, 8vw, 120px); }
+.u-depo__cabeca { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(32px, 5vw, 80px); align-items: end; }
+.u-depo__titulo { max-width: 15ch; }
+.u-depo__intro .u-lead { margin-top: 0; }
+.u-depo__nota { max-width: 46ch; margin-top: 16px; padding: 10px 14px; border-left: 2px solid var(--vermelho); background: rgba(212, 29, 34, .05); font-size: .9375rem; line-height: 1.5; color: var(--grafite); }
+
+.u-depo__trilho { position: relative; display: flex; margin-top: clamp(36px, 5vw, 64px); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 12px; }
+.u-depo__trilho::-webkit-scrollbar { display: none; }
+.u-depo__trilho:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 6px; }
+.u-depo__slide { flex: 0 0 100%; display: grid; grid-template-columns: minmax(250px, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: center; padding: 4px; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* o quadro do vídeo: vertical, como vídeo gravado no celular */
+.u-depo__video { position: relative; display: grid; align-content: space-between; width: 100%; max-width: 400px; aspect-ratio: 4 / 5; margin: 0; padding: 22px; overflow: hidden; border-radius: 12px; background: var(--marinho) url(curvas-nivel.svg) 50% 100% / cover no-repeat; color: #fff; }
+.u-depo__rostos { position: relative; display: flex; justify-content: center; gap: 34px; margin-top: 12%; }
+.u-depo__rostos::before { content: ""; position: absolute; left: calc(50% - 26px); top: 52%; width: 52px; height: 2px; background: var(--vermelho); }
+.u-depo__rostos svg { width: clamp(64px, 6.4vw, 92px); height: auto; aspect-ratio: 32 / 36; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.u-depo__quadro { display: grid; gap: 2px; margin-top: auto; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.u-depo__quadro small { font-size: .875rem; font-weight: 700; color: rgba(255, 255, 255, .72); }
+.u-depo__play { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 16px; padding: 0 18px 0 7px; border: 0; border-radius: 999px; background: #fff; color: var(--marinho); font: inherit; font-size: .9375rem; font-weight: 800; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.u-depo__play small { font-weight: 700; color: var(--grafite-2); }
+.u-depo__play-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--vermelho); }
+.u-depo__play-ico svg { width: 18px; height: 18px; fill: #fff; margin-left: 2px; }
+.u-depo__play:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -14px rgba(0, 0, 0, .6); }
+.u-depo__play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.u-depo__aviso { position: absolute; left: 22px; right: 22px; bottom: 86px; padding: 12px 14px; border-radius: 8px; background: rgba(7, 10, 51, .9); font-size: .9375rem; line-height: 1.45; color: #fff; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.u-depo__video.aviso .u-depo__aviso { opacity: 1; transform: none; }
+
+/* as duas falas: quem construiu (chapéu) e quem vai continuar (boné), ligadas pela linha */
+.u-depo__falas { position: relative; padding-block: 8px; }
+.u-depo__fala { position: relative; margin: 0; padding-left: 78px; }
+.u-depo__fala + .u-depo__fala { margin-top: 34px; }
+.u-depo__ico { position: absolute; left: 0; top: 0; width: 58px; height: 64px; padding: 7px 9px; border: 1.5px solid var(--marinho); border-radius: 14px; background: #fff; fill: none; stroke: var(--marinho); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.u-depo__fala--continua .u-depo__ico { background: var(--marinho); stroke: #fff; }
+.u-depo__fio { position: absolute; left: 3px; top: 64px; width: 52px; height: calc(100% - 64px + 34px); overflow: visible; }
+.u-depo__fio path { fill: none; stroke: var(--vermelho); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.u-depo__quem { font-size: .9375rem; font-weight: 800; color: var(--vermelho); }
+.u-depo__quem span { font-weight: 700; color: var(--grafite-2); }
+.u-depo__quem span::before { content: "·"; margin: 0 8px; color: var(--grafite-2); }
+.u-depo__texto { margin-top: 6px; font-size: clamp(1.375rem, .95rem + 1.55vw, 2.25rem); font-weight: 300; line-height: 1.2; letter-spacing: -.02em; color: var(--marinho); text-wrap: pretty; }
+.u-depo__familia { display: grid; gap: 2px; margin: 30px 0 0 78px; padding-top: 16px; border-top: 1px solid var(--fio); }
+.u-depo__familia b { font-size: 1.125rem; color: var(--marinho); }
+.u-depo__familia i { font-style: normal; font-weight: 700; color: var(--vermelho); }
+.u-depo__familia span { font-size: .9375rem; color: var(--grafite-2); }
+
+/* as famílias embaixo, com a barra do tempo, e as setas */
+.u-depo__navega { display: flex; align-items: flex-start; gap: 24px; margin-top: clamp(28px, 4vw, 48px); }
+.u-depo__abas { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.u-depo__aba { position: relative; display: grid; gap: 2px; width: 100%; padding: 16px 2px 4px; border: 0; background: none; text-align: left; font: inherit; color: var(--grafite-2); cursor: pointer; }
+.u-depo__aba i { position: absolute; left: 0; right: 0; top: 0; height: 2px; overflow: hidden; background: var(--fio); }
+.u-depo__aba i::after { content: ""; position: absolute; inset: 0; background: var(--vermelho); transform-origin: left center; transform: scaleX(0); }
+.u-depo__aba.ativa i::after { transform: scaleX(1); }
+.u-depo__aba .tab { font-size: .8125rem; font-weight: 800; color: var(--vermelho); }
+.u-depo__aba b { font-size: 1rem; color: var(--marinho); }
+.u-depo__aba small { font-size: .875rem; }
+.u-depo__aba:hover b, .u-depo__aba.ativa b { text-decoration: underline; text-decoration-color: var(--vermelho); text-underline-offset: 4px; }
+.u-depo__aba:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 4px; }
+.u-depo__setas { display: flex; gap: 8px; }
+.u-depo__seta { display: grid; place-items: center; width: 48px; height: 48px; border: 1.5px solid var(--marinho); border-radius: 12px; background: #fff; color: var(--marinho); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.u-depo__seta:hover { background: var(--marinho); color: #fff; }
+.u-depo__seta .ico { width: 20px; height: 20px; }
+.u-depo__seta--volta .ico { transform: rotate(180deg); }
+.u-depo__seta:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .u-depo.vivo .u-depo__fala, .u-depo.vivo .u-depo__familia { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .u-depo.vivo .u-depo__slide:not(.ativo) .u-depo__fala, .u-depo.vivo .u-depo__slide:not(.ativo) .u-depo__familia { opacity: 0; transform: translateY(14px); }
+  .u-depo.vivo .u-depo__slide.ativo .u-depo__fala--construiu { transition-delay: .12s; }
+  .u-depo.vivo .u-depo__slide.ativo .u-depo__fala--continua { transition-delay: .85s; }
+  .u-depo.vivo .u-depo__slide.ativo .u-depo__familia { transition-delay: 1.25s; }
+  .u-depo.vivo .u-depo__fio path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1); }
+  .u-depo.vivo .u-depo__slide.ativo .u-depo__fio path { stroke-dashoffset: 0; transition-delay: .45s; }
+  .u-depo.auto .u-depo__aba.ativa i::after { animation: u-depo-anda 9s linear forwards; }
+  .u-depo.auto.pausado .u-depo__aba.ativa i::after { animation-play-state: paused; }
+}
+@keyframes u-depo-anda { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (max-width: 900px) {
+  .u-depo__cabeca { grid-template-columns: minmax(0, 1fr); }
+  .u-depo__slide { grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
+  .u-depo__video { max-width: none; aspect-ratio: 16 / 10; padding: 18px; }
+  .u-depo__rostos { margin-top: 2%; gap: 26px; }
+  .u-depo__rostos svg { width: 58px; }
+  .u-depo__aviso { bottom: 76px; left: 18px; right: 18px; }
+  .u-depo__navega { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+  .u-depo__setas { justify-content: flex-end; }
+  .u-depo__abas { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; gap: 12px; margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); }
+  .u-depo__abas::-webkit-scrollbar { display: none; }
+  .u-depo__abas li { flex: 0 0 auto; scroll-snap-align: start; }
+  .u-depo__aba { width: auto; min-width: 168px; }
+}
+@media (max-width: 560px) {
+  .u-depo__fala { padding-left: 62px; }
+  .u-depo__ico { width: 48px; height: 54px; padding: 6px 7px; border-radius: 12px; }
+  .u-depo__fio { left: 0; top: 54px; width: 48px; height: calc(100% - 54px + 34px); }
+  .u-depo__familia { margin-left: 62px; }
+  .u-depo__video { aspect-ratio: 4 / 3.4; }
+}
