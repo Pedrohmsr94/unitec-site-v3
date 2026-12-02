@@ -11,7 +11,7 @@
    A reforma
    ===================================================================================== */
 .u-reforma { position: relative; background: var(--papel); color: var(--grafite); padding: clamp(56px, 7vw, 112px) 0 clamp(64px, 8vw, 120px); }
-.u-reforma__grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 6vw, 112px); align-items: start; }
+.u-reforma__grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 6vw, 112px); align-items: center; }
 .u-reforma__frase { max-width: 16ch; font-size: clamp(2.375rem, 1.3rem + 4vw, 5rem); font-weight: 300; line-height: 1.0; letter-spacing: -.036em; color: var(--marinho); text-wrap: balance; }
 .u-reforma__frase b { font-weight: 800; }
 .u-reforma .u-lead { max-width: 46ch; margin-top: 26px; }
