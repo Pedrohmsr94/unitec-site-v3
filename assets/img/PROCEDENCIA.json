@@ -87,6 +87,18 @@
     "origem": "real",
     "nota": "Equipe da Unitec a caminho do armazém, Fazenda Condor, 14/10/2026."
   },
+  "recorte-renata": {
+    "origem": "real",
+    "nota": "Renata Oliveira, recorte da foto da Unitec."
+  },
+  "recorte-antonio": {
+    "origem": "real",
+    "nota": "Antônio, recorte da foto da Unitec."
+  },
+  "recorte-fred": {
+    "origem": "real",
+    "nota": "Fred, recorte da foto da Unitec."
+  },
   "campo-silos": {
     "origem": "ia",
     "nota": "Higgsfield, 22/10/2026. Imagem ilustrativa."

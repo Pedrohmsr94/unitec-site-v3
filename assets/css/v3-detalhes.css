@@ -150,7 +150,7 @@
 /* ---------- O título da abertura abre já arrumado (01/12/2026) ----------
    Quebras fixas por tamanho de tela e sem o equilíbrio automático de linhas, que no Safari do iPhone montava uma palavra
    por linha antes de se ajustar. A entrada das palavras espera a fonte (a classe "fontes" vem do script do <head>). */
-.u-abertura .u-display, .u-porteira-topo .u-display { text-wrap: wrap; }
+.u-abertura .u-display, .u-mf-topo .u-display { text-wrap: wrap; }
 .u-q-cel { display: none; }
 @media (max-width: 760px) {
   .u-q-cel { display: inline; }
@@ -160,7 +160,7 @@
   .js:not(.fontes) .u-entra .u-l > span,
   .js:not(.fontes) .u-abertura .u-abertura__lead,
   .js:not(.fontes) .u-abertura .u-abertura__acoes,
-  .js:not(.fontes) .u-porteira-topo .u-abertura__lead { animation-play-state: paused; }
+  .js:not(.fontes) .u-mf-topo__lead, .js:not(.fontes) .u-mf-topo__meta, .js:not(.fontes) .u-mf-descer { animation-play-state: paused; }
 }
 
 /* ---------- A entrada da prévia do manifesto (01/12/2026) ----------

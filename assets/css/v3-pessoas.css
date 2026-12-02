@@ -1,0 +1,154 @@
+/* =====================================================================================
+   Pessoas (página nova, 02/12/2026). A direção com a Renata no meio, a equipe pelo que cada grupo cuida na fazenda
+   (um assunto aberto por vez, com <details>, que funciona sem JS), a régua do tempo de casa e a visita ao escritório.
+   As curvas de nível atrás dos retratos são um arquivo só (curvas-nivel.svg, gerado por scripts/curvas_nivel.py).
+   ===================================================================================== */
+
+/* ---------- 1. Abertura: título e o mural de retratos ---------- */
+.u-ps-topo { position: relative; overflow: clip; background: var(--papel); padding: calc(var(--faixa-h) + var(--topo-h) + clamp(36px, 4vw, 64px)) 0 clamp(72px, 8vw, 120px); }
+.u-ps-topo__grade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px clamp(32px, 6vw, 112px); align-items: center; }
+.u-ps-topo__titulo { max-width: 11ch; margin-top: 4px; font-size: clamp(2.75rem, 1.3rem + 5.2vw, 6.5rem); color: var(--marinho); text-wrap: wrap; }
+.u-ps-topo__lead { max-width: 46ch; margin-top: 28px; font-size: var(--f-lead); line-height: 1.55; color: var(--grafite); }
+.u-ps-atalhos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.u-ps-atalhos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(10, 15, 81, .3); border-radius: 999px; font-size: .9375rem; font-weight: 800; color: var(--marinho); text-decoration: none; transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
+.u-ps-atalhos a:hover { background: var(--marinho); border-color: var(--marinho); color: #fff; }
+
+.u-ps-mural { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; height: clamp(440px, 46vw, 700px); overflow: clip;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%); }
+.u-ps-mural__col { display: grid; align-content: start; gap: 14px; }
+.u-ps-mural__col:last-child { margin-top: 64px; }
+.u-ps-mural__foto { display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 8px; background: var(--aco); }
+.u-ps-mural__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .u-ps-mural__foto { animation: u-surge .9s var(--ease) both; }
+  .js .u-ps-mural__col:first-child .u-ps-mural__foto:nth-child(1) { animation-delay: .35s; }
+  .js .u-ps-mural__col:last-child .u-ps-mural__foto:nth-child(1) { animation-delay: .47s; }
+  .js .u-ps-mural__col:first-child .u-ps-mural__foto:nth-child(2) { animation-delay: .59s; }
+  .js .u-ps-mural__col:last-child .u-ps-mural__foto:nth-child(2) { animation-delay: .71s; }
+  .js .u-ps-mural__foto:nth-child(n+3) { animation-delay: .83s; }
+  @supports (animation-timeline: scroll()) {
+    .u-ps-mural__col:first-child { animation: u-ps-sobe linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .u-ps-mural__col:last-child { animation: u-ps-desce linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  }
+}
+@keyframes u-ps-sobe { from { transform: translateY(0); } to { transform: translateY(-16%); } }
+@keyframes u-ps-desce { from { transform: translateY(-10%); } to { transform: translateY(4%); } }
+
+/* ---------- Cabeçalhos das seções ---------- */
+.u-ps-cabeca { max-width: 780px; }
+.u-ps-titulo { font-size: clamp(2.25rem, 1.15rem + 3.8vw, 4.5rem); font-weight: 300; line-height: 1.02; letter-spacing: -.035em; color: var(--marinho); text-wrap: balance; }
+.u-ps-titulo b { font-weight: 800; }
+.u-ps-cabeca--clara .u-ps-titulo, .u-ps-titulo--claro { color: #fff; }
+.u-ps-lead { max-width: 52ch; margin-top: 22px; font-size: var(--f-lead); line-height: 1.55; color: var(--grafite); }
+.u-ps-cabeca--clara .u-ps-lead, .u-ps-visita .u-ps-lead { color: rgba(255, 255, 255, .84); }
+
+/* ---------- 2. A direção: a Renata no meio ---------- */
+.u-ps-direcao { position: relative; background: var(--marinho); color: rgba(255, 255, 255, .86); padding: calc(var(--curva-h) + clamp(40px, 5vw, 80px)) 0 clamp(72px, 8vw, 128px); }
+.u-ps-lideres { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; margin-top: clamp(48px, 6vw, 88px); }
+.u-ps-lider__foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--marinho-2) url(curvas-nivel.svg) 50% 100% / cover no-repeat; transition: background-position .9s var(--ease); }
+.u-ps-lider__foto::after { content: ""; position: absolute; inset: auto 0 0 0; height: 34%; background: linear-gradient(0deg, rgba(10, 15, 81, .55), rgba(10, 15, 81, 0)); pointer-events: none; }
+.u-ps-lider__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform .7s var(--ease); }
+.u-ps-lider:hover .u-ps-lider__foto img { transform: scale(1.035); }
+.u-ps-lider:hover .u-ps-lider__foto { background-position: 50% 92%; }
+.u-ps-lider--meio .u-ps-lider__foto { background-color: var(--marinho-3); }
+.u-ps-lider__geracao { margin-top: 20px; font-size: .8125rem; font-weight: 800; letter-spacing: .02em; color: #ff8a8d; }
+.u-ps-lider__nome { margin-top: 4px; font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: #fff; }
+.u-ps-lider__cargo { margin-top: 6px; font-size: .9375rem; line-height: 1.45; color: rgba(255, 255, 255, .7); }
+.u-ps-lider__frase { margin-top: 18px; padding-left: 16px; border-left: 2px solid var(--vermelho); font-size: clamp(1.1875rem, 1rem + .6vw, 1.5rem); font-weight: 300; line-height: 1.3; color: #fff; }
+.u-ps-lider__bio { max-width: 48ch; margin-top: 14px; font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, .8); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .u-ps-lider__foto img { animation: u-ps-ergue linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes u-ps-ergue { from { translate: 0 7%; } to { translate: 0 0; } }
+
+/* ---------- 3. Quem cuida de quê ---------- */
+.u-ps-cuidados { position: relative; background: #fff; padding: calc(var(--curva-h) + clamp(40px, 5vw, 80px)) 0 clamp(72px, 8vw, 128px); }
+.u-ps-assuntos { margin-top: clamp(40px, 5vw, 72px); border-top: 2px solid var(--marinho); }
+.u-ps-assunto { border-bottom: 1px solid var(--fio); interpolate-size: allow-keywords; }
+.u-ps-assunto__cab { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto 36px; align-items: center; gap: 18px; padding: 24px 0; cursor: pointer; list-style: none; }
+.u-ps-assunto__cab::-webkit-details-marker { display: none; }
+.u-ps-assunto__cab:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 4px; }
+.u-ps-assunto__n { align-self: start; padding-top: 7px; font-size: .875rem; font-weight: 800; color: var(--vermelho); }
+.u-ps-assunto__titulo { display: grid; gap: 6px; font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); font-weight: 800; line-height: 1.2; letter-spacing: -.012em; color: var(--marinho); }
+.u-ps-assunto__titulo small { max-width: 62ch; font-size: 1rem; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--grafite); }
+.u-ps-assunto__rostos { display: flex; padding-left: 14px; }
+.u-ps-mini { display: block; width: 40px; height: 50px; margin-left: -14px; overflow: hidden; border: 2px solid #fff; border-radius: 9px; background: var(--marinho-2); box-shadow: 0 6px 12px -8px rgba(10, 15, 81, .6); transition: margin .4s var(--ease); }
+.u-ps-mini img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.u-ps-mini--letra { display: grid; place-items: center; font-size: 1.125rem; font-weight: 800; color: #fff; }
+.u-ps-assunto__cab:hover .u-ps-mini { margin-left: -4px; }
+.u-ps-assunto__abre { position: relative; width: 36px; height: 36px; border: 1.5px solid var(--marinho); border-radius: 10px; transition: background-color .3s var(--ease); }
+.u-ps-assunto__abre::before, .u-ps-assunto__abre::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: var(--marinho); transition: transform .35s var(--ease), background-color .3s var(--ease); }
+.u-ps-assunto__abre::after { transform: rotate(90deg); }
+.u-ps-assunto[open] .u-ps-assunto__abre { background: var(--marinho); }
+.u-ps-assunto[open] .u-ps-assunto__abre::before, .u-ps-assunto[open] .u-ps-assunto__abre::after { background: #fff; }
+.u-ps-assunto[open] .u-ps-assunto__abre::after { transform: rotate(0deg); }
+.u-ps-assunto__cab:hover .u-ps-assunto__titulo { color: var(--marinho-3); }
+
+.u-ps-pessoas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px; padding: 4px 0 40px 70px; }
+.u-ps-pessoa__foto { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 8px; background: var(--marinho-2) url(curvas-nivel.svg) 50% 100% / cover no-repeat; }
+.u-ps-pessoa__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; transition: transform .6s var(--ease); }
+.u-ps-pessoa:hover .u-ps-pessoa__foto img { transform: scale(1.04); }
+.u-ps-pessoa__sem { display: grid; place-items: center; width: 100%; height: 100%; font-size: clamp(3rem, 2rem + 3vw, 4.75rem); font-weight: 300; color: rgba(255, 255, 255, .92); }
+.u-ps-pessoa__nome { margin-top: 14px; font-size: 1.125rem; font-weight: 800; line-height: 1.25; color: var(--marinho); }
+.u-ps-pessoa__cargo { margin-top: 3px; font-size: .875rem; font-weight: 700; line-height: 1.4; color: var(--vermelho); }
+.u-ps-pessoa__bio { margin-top: 8px; font-size: .9375rem; line-height: 1.55; color: var(--grafite); }
+@media (prefers-reduced-motion: no-preference) {
+  .u-ps-assunto::details-content { height: 0; overflow: clip; transition: height .5s var(--ease), content-visibility .5s allow-discrete; }
+  .u-ps-assunto[open]::details-content { height: auto; }
+  .u-ps-assunto[open] .u-ps-pessoa { animation: u-surge .6s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 80ms); }
+}
+
+/* ---------- 4. Gente que fica, gente que chega ---------- */
+.u-ps-tempo { position: relative; background: var(--papel); padding: calc(var(--curva-h) + clamp(40px, 5vw, 80px)) 0 clamp(72px, 8vw, 128px); }
+.u-ps-regua { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: clamp(64px, 8vw, 112px); padding-top: 30px; }
+.u-ps-regua::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--marinho); transform-origin: left center; }
+.u-ps-regua__ano { position: relative; display: grid; align-content: start; gap: 10px; padding-right: 10px; }
+.u-ps-regua__marca { position: absolute; left: 0; top: -38px; width: 2px; height: 18px; background: var(--vermelho); }
+.u-ps-regua__ano b { font-size: clamp(1.25rem, .95rem + 1vw, 2rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--marinho); }
+.u-ps-regua__ano:first-child b { color: var(--vermelho); }
+.u-ps-regua__nomes { display: grid; gap: 3px; font-size: .9375rem; line-height: 1.35; color: var(--grafite); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .u-ps-regua::before { transform: scaleX(0); transition: transform 1.6s cubic-bezier(.65, 0, .35, 1); }
+  .js .u-ps-tempo.vista .u-ps-regua::before { transform: scaleX(1); }
+  .js .u-ps-regua__ano { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 120ms + 200ms); }
+  .js .u-ps-tempo.vista .u-ps-regua__ano { opacity: 1; transform: none; }
+}
+
+/* ---------- 5. O escritório ---------- */
+.u-ps-visita { position: relative; background: var(--marinho); color: rgba(255, 255, 255, .86); padding: calc(var(--curva-h) + clamp(40px, 5vw, 80px)) 0 calc(var(--curva-h) + clamp(88px, 10vw, 150px)); }
+.u-ps-visita__grade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px clamp(32px, 6vw, 96px); align-items: center; }
+.u-ps-visita__foto img { width: 100%; height: auto; border-radius: 6px; }
+.u-ps-visita__endereco { margin-top: 18px; font-size: 1rem; font-weight: 700; color: #fff; }
+.u-ps-visita__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 34px; }
+.u-ps-visita :focus-visible { outline-color: #fff; }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1000px) {
+  .u-ps-topo__grade { grid-template-columns: minmax(0, 1fr); }
+  .u-ps-mural { grid-template-columns: repeat(4, minmax(0, 1fr)); height: auto; -webkit-mask-image: none; mask-image: none; }
+  .u-ps-mural__col { display: contents; }
+  .u-ps-mural__foto:nth-child(n+3) { display: none; }
+  .u-ps-mural__col:last-child { margin-top: 0; }
+  .u-ps-visita__grade { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .u-ps-lideres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .u-ps-lider--meio { grid-column: 1 / -1; order: -1; }
+  .u-ps-lider:not(.u-ps-lider--meio) .u-ps-lider__bio { font-size: .9375rem; }
+  .u-ps-assunto__cab { grid-template-columns: 34px minmax(0, 1fr) 36px; gap: 12px; }
+  .u-ps-assunto__rostos { display: none; }
+  .u-ps-pessoas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; padding: 0 0 32px; }
+  .u-ps-regua { grid-auto-flow: row; gap: 18px; margin-top: 40px; padding: 0 0 0 30px; }
+  .u-ps-regua::before { top: 0; bottom: 0; right: auto; width: 2px; height: auto; transform-origin: center top; }
+  .js .u-ps-regua::before { transform: scaleY(0); }
+  .js .u-ps-tempo.vista .u-ps-regua::before { transform: scaleY(1); }
+  .u-ps-regua__ano { grid-template-columns: 64px minmax(0, 1fr); align-items: baseline; padding-right: 0; }
+  .u-ps-regua__marca { left: -30px; top: .55em; width: 18px; height: 2px; }
+  .u-ps-regua__nomes { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .u-ps-visita__acoes .btn { width: 100%; }
+}
+@media (max-width: 420px) {
+  .u-ps-lideres { grid-template-columns: minmax(0, 1fr); }
+}

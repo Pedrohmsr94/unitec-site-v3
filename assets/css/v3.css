@@ -485,7 +485,7 @@ body { background: var(--papel); }
 @media (prefers-reduced-motion: no-preference) {
   .js .u-entra .u-l { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
   .js .u-entra .u-l > span { display: inline-block; transform: translateY(108%); animation: u-palavra 1s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 75ms + 120ms); }
-  .js .u-abertura .u-abertura__lead, .js .u-abertura .u-abertura__acoes, .js .u-porteira-topo .u-abertura__lead { animation: u-surge .9s var(--ease) both; animation-delay: .62s; }
+  .js .u-abertura .u-abertura__lead, .js .u-abertura .u-abertura__acoes { animation: u-surge .9s var(--ease) both; animation-delay: .62s; }
   .js .u-abertura .u-abertura__acoes { animation-delay: .78s; }
   .js .u-selo { animation: u-selo 1.3s var(--ease) .5s both; }
   .js .u-abertura__curva .u-curva__fio, .js .u-rodape__fio { stroke-dasharray: 1; stroke-dashoffset: 1; }

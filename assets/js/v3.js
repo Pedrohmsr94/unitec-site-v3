@@ -216,49 +216,6 @@
     filtra(inicial && filtros.some((f) => f.dataset.filtro === inicial) ? inicial : 'todas', false);
   }
 
-  /* ---------------- Manifesto: o fio vermelho desce com a leitura ---------------- */
-  const fio = $('[data-fio]');
-  const trecho = $('[data-fio-trecho]');
-  if (fio && trecho) {
-    const caminho = $('path', fio);
-    const frases = $$('[data-frase]');
-    let total = 0;
-    // o fio passa por dentro de cada círculo e faz uma curva entre um e outro, alternando o lado
-    function monta() {
-      const r = trecho.getBoundingClientRect();
-      fio.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
-      const nos = frases.map((f) => { const b = $('.u-frase__no', f).getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; });
-      if (!nos.length) return;
-      const amp = Math.min(56, r.width * 0.06);
-      let d = `M${nos[0][0]} 0 L${nos[0][0]} ${nos[0][1]}`;
-      for (let i = 1; i < nos.length; i++) {
-        const [x0, y0] = nos[i - 1], [x1, y1] = nos[i], h = y1 - y0, lado = i % 2 ? 1 : -1;
-        d += ` C${x0 + amp * lado} ${y0 + h * 0.35}, ${x1 + amp * lado} ${y1 - h * 0.35}, ${x1} ${y1}`;
-      }
-      const ultimo = nos[nos.length - 1];
-      d += ` C${ultimo[0]} ${ultimo[1] + 60}, ${ultimo[0] + amp} ${r.height - 40}, ${ultimo[0] + amp} ${r.height}`;
-      caminho.setAttribute('d', d);
-      total = caminho.getTotalLength();
-      if (!reduz) caminho.style.strokeDasharray = `${total}`;
-    }
-    function desenha() {
-      if (reduz || !total) return;
-      const r = trecho.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
-      caminho.style.strokeDashoffset = `${total * (1 - p)}`;
-      frases.forEach((f) => { const b = $('.u-frase__no', f).getBoundingClientRect(); f.classList.toggle('tocada', b.top < innerHeight * 0.6); });
-    }
-    monta(); desenha();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { monta(); desenha(); });
-    addEventListener('resize', () => { monta(); desenha(); });
-    addEventListener('scroll', () => requestAnimationFrame(desenha), { passive: true });
-    if (reduz || !('IntersectionObserver' in window)) frases.forEach((f) => f.classList.add('vista', 'tocada'));
-    else {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-      frases.forEach((f) => io.observe(f));
-    }
-  }
-
   /* ---------------- Frases que se montam: palavra por palavra, com foco e subida (01/12/2026) ---------------- */
   // cada palavra vira um span com o índice; o leitor de tela lê a frase inteira pelo aria-label
   $$('[data-palavras]').forEach((el) => {
@@ -540,6 +497,147 @@
     }
   });
 
+  /* ================= Manifesto (02/12/2026): o texto acende na altura da leitura, o índice do método se preenche,
+     a linha desce de 1991 até a próxima geração e o ano troca ao lado. A rolagem é sempre do leitor. ================= */
+
+  // blocos que se montam uma vez, quando entram na tela (ficha, pares, casos, mesa, fecho)
+  const vistas = $$('[data-mf-vista]');
+  if (vistas.length) {
+    if (reduz || !('IntersectionObserver' in window)) vistas.forEach((v) => v.classList.add('vista'));
+    else {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -16% 0px', threshold: 0.12 });
+      vistas.forEach((v) => io.observe(v));
+    }
+  }
+
+  // o texto: cada palavra acende quando a linha de leitura (74% da tela) passa por ela, da esquerda para a direita
+  const ler = $('[data-mf-ler]');
+  if (ler && !reduz) {
+    const pals = [];
+    const parte = (no) => [...no.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((t) => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+          const s = document.createElement('span');
+          s.className = 'u-mf-pal'; s.textContent = t;
+          frag.appendChild(s); pals.push(s);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) parte(c);
+    });
+    parte(ler);
+    ler.closest('.u-mf-texto').classList.add('vivo');
+    let marcas = [], pedidoL = false;
+    const mede = () => {
+      const base = ler.getBoundingClientRect(), w = base.width || 1;
+      marcas = pals.map((s) => { const r = s.getBoundingClientRect(); return r.top + scrollY + ((r.left - base.left) / w) * r.height * 0.9; });
+    };
+    const acende = () => {
+      pedidoL = false;
+      const linha = scrollY + innerHeight * 0.74;
+      for (let i = 0; i < pals.length; i++) pals[i].classList.toggle('lida', marcas[i] < linha);
+    };
+    mede(); acende();
+    (window.unitecFontes || Promise.resolve()).then(() => { mede(); acende(); });
+    addEventListener('resize', () => { mede(); acende(); });
+    addEventListener('scroll', () => { if (!pedidoL) { pedidoL = true; requestAnimationFrame(acende); } }, { passive: true });
+  }
+
+  // o método: o índice marca o tempo que está sendo lido e preenche a barra de cada um
+  const metodo = $('[data-mf-metodo]');
+  if (metodo) {
+    const caps = $$('[data-mf-cap]', metodo);
+    const itens = $$('[data-mf-indice] li', metodo);
+    let pedidoM = false;
+    const marca = () => {
+      pedidoM = false;
+      const linha = innerHeight * 0.45;
+      let ativo = 0;
+      caps.forEach((c, k) => {
+        const r = c.getBoundingClientRect();
+        if (r.top < linha) ativo = k;
+        const p = Math.min(1, Math.max(0, (linha - r.top) / Math.max(1, r.height)));
+        if (itens[k]) itens[k].style.setProperty('--p', p.toFixed(3));
+      });
+      itens.forEach((li, k) => {
+        li.classList.toggle('ativo', k === ativo);
+        li.classList.toggle('feito', k < ativo);
+        const a = $('a', li);
+        if (k === ativo) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+      });
+    };
+    marca();
+    addEventListener('scroll', () => { if (!pedidoM) { pedidoM = true; requestAnimationFrame(marca); } }, { passive: true });
+    addEventListener('resize', marca);
+  }
+
+  // a linha: o fio passa por cada marco fazendo curva de nível; até 2026 é cheio, depois é tracejado (o horizonte).
+  // O vermelho desce com a leitura, o marco alcançado acende e o ano grande troca, dígito por dígito.
+  const linhaMf = $('[data-mf-linha]');
+  if (linhaMf) {
+    const trilho = $('[data-mf-trilho]', linhaMf);
+    const svg = $('svg', trilho);
+    const [base, futuro, luz] = $$('path', svg);
+    const marcos = $$('[data-mf-marco]', linhaMf);
+    const ano = $('[data-mf-ano]', linhaMf);
+    const fitas = ano ? $$('.u-mf-ano__fita', ano) : [];
+    const iAgora = Math.max(0, marcos.findIndex((mk) => mk.dataset.ano === '2026'));
+    let nosY = [], amostras = [], total = 0, pedidoT = false, anoAtual = '';
+    linhaMf.classList.add('vivo');
+    const mostraAno = (a) => {
+      if (!ano || a === anoAtual) return;
+      anoAtual = a;
+      if (/^\d{4}$/.test(a)) { ano.classList.remove('palavra'); fitas.forEach((f, i) => f.style.setProperty('--d', a[i])); }
+      else ano.classList.add('palavra');
+    };
+    const monta = () => {
+      const r = trilho.getBoundingClientRect();
+      const W = svg.clientWidth || 48, H = r.height, x = 22;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      nosY = marcos.map((mk) => { const b = $('.u-mf-marco__no', mk).getBoundingClientRect(); return b.top + b.height / 2 - r.top; });
+      const seg = [];
+      let y0 = 0;
+      nosY.forEach((y, i) => {
+        const h = y - y0, lado = i % 2 ? 1 : -1;
+        seg.push(`C${x + 15 * lado} ${(y0 + h * 0.35).toFixed(1)}, ${x + 15 * lado} ${(y - h * 0.35).toFixed(1)}, ${x} ${y.toFixed(1)}`);
+        y0 = y;
+      });
+      const cauda = `L${x} ${H.toFixed(1)}`;
+      base.setAttribute('d', `M${x} 0 ${seg.slice(0, iAgora + 1).join(' ')}`);
+      futuro.setAttribute('d', `M${x} ${nosY[iAgora].toFixed(1)} ${seg.slice(iAgora + 1).join(' ')} ${cauda}`);
+      luz.setAttribute('d', `M${x} 0 ${seg.join(' ')} ${cauda}`);
+      total = luz.getTotalLength();
+      // tabela comprimento x altura, para achar quanto do fio fica acima da linha de leitura
+      amostras = [];
+      for (let i = 0; i <= 240; i++) { const l = (total * i) / 240; amostras.push([l, luz.getPointAtLength(l).y]); }
+      if (reduz) { luz.style.strokeDasharray = 'none'; }
+      else { luz.style.strokeDasharray = `${total}`; }
+    };
+    const desenha = () => {
+      pedidoT = false;
+      const r = trilho.getBoundingClientRect();
+      const yLeitura = innerHeight * 0.55 - r.top;
+      if (!reduz && total) {
+        let l = 0;
+        for (const [ll, yy] of amostras) { if (yy <= yLeitura) l = ll; else break; }
+        luz.style.strokeDashoffset = `${total - l}`;
+      }
+      let k = -1;
+      nosY.forEach((y, i) => { if (y <= yLeitura) k = i; });
+      marcos.forEach((mk, i) => { mk.classList.toggle('ativo', i === k); mk.classList.toggle('passou', i < k); });
+      mostraAno(marcos[Math.max(0, k)].dataset.ano);
+    };
+    monta(); desenha();
+    (window.unitecFontes || Promise.resolve()).then(() => { monta(); desenha(); });
+    addEventListener('load', () => { monta(); desenha(); });
+    addEventListener('resize', () => { monta(); desenha(); });
+    addEventListener('scroll', () => { if (!pedidoT) { pedidoT = true; requestAnimationFrame(desenha); } }, { passive: true });
+  }
+
   /* ---------------- three.js sob demanda ---------------- */
   const conexao = navigator.connection || {};
   const temWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
@@ -594,7 +692,16 @@
     const io = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      modulo('relevo').then((m) => { const c = m.iniciar(secao, tela); if (c) c.progresso(0.45); }).catch(() => {});
+      modulo('relevo').then((m) => {
+        const c = m.iniciar(secao, tela);
+        if (!c) return;
+        if (!secao.hasAttribute('data-relevo-rolagem')) { c.progresso(0.45); return; }
+        // no manifesto, a curva vermelha do relevo sobe enquanto a abertura sai da tela
+        let pedidoR = false;
+        const sobe = () => { pedidoR = false; const r = secao.getBoundingClientRect(); c.progresso(0.32 + 0.58 * Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)))); };
+        sobe();
+        addEventListener('scroll', () => { if (!pedidoR) { pedidoR = true; requestAnimationFrame(sobe); } }, { passive: true });
+      }).catch(() => {});
     }, { rootMargin: '200px 0px' });
     io.observe(secao);
   });
