@@ -175,3 +175,10 @@
   .js:not(.fontes) .u-abertura .u-abertura__acoes,
   .js:not(.fontes) .u-porteira-topo .u-abertura__lead { animation-play-state: paused; }
 }
+
+/* ---------- A entrada da prévia do manifesto (01/12/2026) ----------
+   O mapa e o manifesto são marinho: em vez do corte reto onde as curvas de nível começavam, a curva da marca com o fio
+   vermelho e, embaixo dela, um esfumaçado do marinho para o relevo. */
+.u-crede > .u-passagem { z-index: 3; }
+.u-crede__entrada { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: clamp(200px, 30vh, 340px); pointer-events: none;
+  background: linear-gradient(180deg, var(--marinho) 0, var(--marinho) calc(var(--curva-h) * .7), rgba(10, 15, 81, .72) 48%, rgba(10, 15, 81, .3) 74%, rgba(10, 15, 81, 0) 100%); }
