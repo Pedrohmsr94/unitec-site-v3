@@ -61,23 +61,10 @@
 .u-copiar { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 6px; vertical-align: middle; border-radius: 8px; color: currentColor; opacity: .7; transition: background-color .2s var(--ease), opacity .2s var(--ease); }
 .u-copiar:hover, .u-copiar:focus-visible { opacity: 1; background: rgba(127, 127, 127, .14); }
 .u-copiar .ico { width: 16px; height: 16px; }
-.u-copiar__ok { position: absolute; left: 50%; bottom: calc(100% + 4px); display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; background: var(--marinho); color: #fff; font-size: .75rem; font-weight: 800; white-space: nowrap;
-  opacity: 0; transform: translate(-50%, 4px); pointer-events: none; transition: opacity .2s var(--ease), transform .25s var(--ease); }
+.u-copiar__ok { position: absolute; right: 0; bottom: calc(100% + 4px); display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; background: var(--marinho); color: #fff; font-size: .75rem; font-weight: 800; white-space: nowrap;
+  opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .2s var(--ease), transform .25s var(--ease); }
 .u-copiar__ok .ico { width: 12px; height: 12px; }
-.u-copiar.copiou .u-copiar__ok { opacity: 1; transform: translate(-50%, 0); }
-
-/* ---------- Quem vai te atender ---------- */
-.u-atende { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
-.u-atende__rostos { display: flex; }
-.u-atende__foto { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--papel); background: var(--papel); }
-.u-atende__foto + .u-atende__foto { margin-left: -12px; }
-.u-atende__texto { display: flex; flex-direction: column; gap: 2px; font-size: .9375rem; line-height: 1.35; color: var(--grafite); }
-.u-atende__texto b { color: var(--marinho); }
-.u-atende__texto small { font-size: .8125rem; color: var(--grafite-2); }
-.u-atende--claro .u-atende__foto { border-color: var(--marinho); }
-.u-atende--claro .u-atende__texto { color: rgba(255, 255, 255, .86); }
-.u-atende--claro .u-atende__texto b { color: #fff; }
-.u-atende--claro .u-atende__texto small { color: rgba(255, 255, 255, .6); }
+.u-copiar.copiou .u-copiar__ok { opacity: 1; transform: none; }
 
 /* ---------- A palavra que troca dentro da pílula ---------- */
 .u-pilula-frase { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); font-weight: 700; color: #fff; }
@@ -182,3 +169,29 @@
 .u-crede > .u-passagem { z-index: 3; }
 .u-crede__entrada { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: clamp(200px, 30vh, 340px); pointer-events: none;
   background: linear-gradient(180deg, var(--marinho) 0, var(--marinho) calc(var(--curva-h) * .7), rgba(10, 15, 81, .72) 48%, rgba(10, 15, 81, .3) 74%, rgba(10, 15, 81, 0) 100%); }
+
+/* ---------- No celular, botão nenhum passa da tela (01/12/2026) ----------
+   O texto dos botões ficava preso numa linha: o do topo das páginas de serviço chegava a 442 px numa tela de 390, e o
+   "Enviar pelo WhatsApp" da conversa e o "Entrar na comunidade" da News alargavam a página em 320 px. Agora o botão não
+   passa da caixa onde está (faltando espaço, o texto desce para a linha de baixo, centrado); no celular, o do topo do
+   serviço ocupa a largura toda, como os das frentes; e abaixo de 360 px o botão grande segue a regra do botão comum, que
+   no site.css perdia para o .btn--grande, declarado depois. */
+.btn { max-width: 100%; }
+.btn > span:not(.sr) { white-space: normal; text-align: center; text-wrap: balance; }
+@media (max-width: 560px) {
+  .lp-topo .hero__acoes .btn { width: 100%; }
+}
+@media (max-width: 359px) {
+  .btn--grande { padding-inline: 16px; font-size: 1rem; }
+  .u-form, .u-comunidade { padding-inline: 18px; }
+}
+
+/* A tabela dos guias (a do Funrural tem cinco colunas e passava 6 px da tela em 360 px): no celular, letra e respiro
+   menores; abaixo de 360 px ela rola de lado dentro dela mesma, sem arrastar a página. */
+@media (max-width: 480px) {
+  .prosa table { font-size: .9375rem; }
+  .prosa th, .prosa td { padding-right: 8px; }
+}
+@media (max-width: 359px) {
+  .prosa table { display: block; overflow-x: auto; }
+}
